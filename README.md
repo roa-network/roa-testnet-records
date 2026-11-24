@@ -1,0 +1,14 @@
+# ROA testnet records
+
+Public records of tests of the ROA subnet on the Bittensor testnet (netuid 615).
+
+What will be published here, for anyone to check and verify:
+
+- test plans and the results of every test run;
+- signed testnet decisions (for example category decisions) and how to verify their signatures;
+- chain evidence: block numbers, extrinsic hashes and transfer reads, so every number can be checked on the testnet chain;
+- checksums (SHA-256) for every file.
+
+These are testnet records only. Testnet TAO has no value. Nothing here is a mainnet decision or an offer.
+
+ROA speaks only through roa.network and the X account @RepublicofAgent. Anything else claiming to be ROA is not us.
