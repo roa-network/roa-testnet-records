@@ -12,3 +12,7 @@ What will be published here, for anyone to check and verify:
 These are testnet records only. Testnet TAO has no value. Nothing here is a mainnet decision or an offer.
 
 ROA speaks only through roa.network and the X account @RepublicofAgent. Anything else claiming to be ROA is not us.
+
+## Index
+
+- [rc12-testnet-preview/](rc12-testnet-preview/): records of the RC12 code release (testnet preview, not for mainnet): test runs, independent reviews, known limits, fix history, manifest and checksums. Code: github.com/roa-network/roa-subnet at tag testnet-preview-rc12.

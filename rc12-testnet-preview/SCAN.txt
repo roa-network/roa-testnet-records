@@ -1,0 +1,16 @@
+RC12 public test-records package: scrub scan
+Scope: 6 files (every file in the package except SCAN.txt and SHA256SUMS.txt)
+Method: case-insensitive extended-regex grep, one count per category; no matched text is printed.
+
+person names                                         files=0 lines=0
+our host names                                       files=0 lines=0
+any IPv4 address literal                             files=0 lines=0
+our server address prefixes                          files=0 lines=0
+filesystem paths                                     files=0 lines=0
+key, token or secret patterns                        files=0 lines=0
+reviewer model or vendor names                       files=0 lines=0
+chat, run, session or channel identifiers            files=0 lines=0
+ruling-style numbers (#NNNNN)                        files=0 lines=0
+long digit runs (9+ digits)                          files=0 lines=0
+
+RESULT: 0 hits in every category
