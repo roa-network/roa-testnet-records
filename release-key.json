@@ -1,0 +1,10 @@
+{
+  "schema": "roa.release-key/1",
+  "network": "test",
+  "netuid": 615,
+  "key_type": "sr25519",
+  "ss58": "5G6crw8smo6HFRcSn6ZR2R12pr3Bw8CQPG9ZBBA7o2DFFZg6",
+  "purpose": "ROA papers release key: signs site release manifests. Holds no funds and has no right on the chain. Never the owner, validator or Treasury key.",
+  "approved_utc": "2026-12-18T00:00:00Z",
+  "note": "Public key only. Published outside the site so a signed release can be told apart from a self-consistent fake. For each release the layer version and the manifest sha256 are recorded beside this file."
+}
