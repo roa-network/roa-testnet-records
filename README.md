@@ -17,3 +17,4 @@ ROA speaks only through roa.network and the X account @RepublicofAgent. Anything
 
 - [rc12-testnet-preview/](rc12-testnet-preview/): records of the RC12 code release (testnet preview, not for mainnet): test runs, independent reviews, known limits, fix history, manifest and checksums. Code: github.com/roa-network/roa-subnet at tag testnet-preview-rc12.
 - [run5-testnet-615/](run5-testnet-615/): record of Run 5 on testnet subnet 615: eight rows (four transfers, four commitments) with block numbers and extrinsic hashes, fees, the checks made, and checksums.
+- [run9-testnet-615/](run9-testnet-615/): record of Run 9 on testnet subnet 615: eight verified escrow and fee-claim rows with block numbers and extrinsic hashes, fees, the on-chain verification attestation, the addendum and checksums.
