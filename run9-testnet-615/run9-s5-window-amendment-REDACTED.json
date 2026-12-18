@@ -1,0 +1,22 @@
+{
+ "schema": "roa.run9-s5-window-amendment/1",
+ "manifest_sha16": "54264e1f7ada29e7",
+ "manifest_sha256": "54264e1f7ada29e716b7e69173bfdf2f77f6c725f405745be6b83f546dbddfbc",
+ "row_code": "r6",
+ "row_id": 6,
+ "authority": "[redacted \u2014 personal identifier; the pinned evidence file keeps its bytes, sha16 f5bc98d989df6082]",
+ "created_utc": "2026-12-18T10:48:00Z",
+ "s5_earliest_utc": "2026-12-18T11:48:00Z",
+ "s5_utc": "2026-12-19T11:48:00Z",
+ "rail_f_job_id": "job-run9-railf-002",
+ "rail_f_job": {
+  "job_id": "job-run9-railf-002",
+  "rail": "fee",
+  "buyer_ss58": "5EZyh8LaHZ7wgKWAcgWW3a5yNffoZxqBwbKLaRxLue5mcFdB",
+  "status": "settled",
+  "posted_utc": "2026-12-18T08:48:00Z",
+  "settled_utc": "2026-12-18T10:43:00Z",
+  "owed_fee": false,
+  "declared_value_usd_micro": 10000000
+ }
+}
