@@ -1,0 +1,1731 @@
+{
+ "base_schema": {
+  "fields": [
+   {
+    "max_len": 40,
+    "min_len": 1,
+    "name": "sku",
+    "type": "string"
+   },
+   {
+    "max_len": 120,
+    "min_len": 1,
+    "name": "name",
+    "type": "string"
+   },
+   {
+    "enum": [
+     "tools",
+     "garden",
+     "kitchen"
+    ],
+    "name": "category",
+    "type": "string"
+   },
+   {
+    "max": 10000000,
+    "min": 0,
+    "name": "price_cents",
+    "type": "integer"
+   },
+   {
+    "name": "in_stock",
+    "type": "boolean"
+   },
+   {
+    "name": "weight_kg",
+    "nullable": true,
+    "required": false,
+    "type": "decimal"
+   }
+  ],
+  "key": [
+   "sku"
+  ],
+  "schema": "roa.data-schema/1"
+ },
+ "category": "data/1",
+ "program": "roa.data1-measure/1",
+ "schema": "roa.data1-vectors/1",
+ "vectors": [
+  {
+   "about": "exactly 100 valid records = 1 unit",
+   "declared_units": 1,
+   "delivery": {
+    "parts": [
+     {
+      "count": 100,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     }
+    ]
+   },
+   "expect": {
+    "blank_lines": 0,
+    "counted_bp": 10000,
+    "duplicates_removed": 0,
+    "failed_schema": 0,
+    "h1_size_shortfall": false,
+    "not_json_object": 0,
+    "refused_by": [],
+    "result": "measured",
+    "valid_unique_records": 100,
+    "verified_units": 1
+   },
+   "id": "U01",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "99 valid records = 0 units: refused, no judge call",
+   "declared_units": 1,
+   "delivery": {
+    "parts": [
+     {
+      "count": 99,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     }
+    ]
+   },
+   "expect": {
+    "refused_by": [
+     "SC-SIZE:zero-units"
+    ],
+    "result": "refused",
+    "valid_unique_records": 99
+   },
+   "id": "U02",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "199 valid records = 1 unit (rounded down)",
+   "declared_units": 1,
+   "delivery": {
+    "parts": [
+     {
+      "count": 199,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     }
+    ]
+   },
+   "expect": {
+    "blank_lines": 0,
+    "counted_bp": 10000,
+    "duplicates_removed": 0,
+    "failed_schema": 0,
+    "h1_size_shortfall": false,
+    "not_json_object": 0,
+    "refused_by": [],
+    "result": "measured",
+    "valid_unique_records": 199,
+    "verified_units": 1
+   },
+   "id": "U03",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "200 valid records = 2 units",
+   "declared_units": 2,
+   "delivery": {
+    "parts": [
+     {
+      "count": 200,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     }
+    ]
+   },
+   "expect": {
+    "blank_lines": 0,
+    "counted_bp": 10000,
+    "duplicates_removed": 0,
+    "failed_schema": 0,
+    "h1_size_shortfall": false,
+    "not_json_object": 0,
+    "refused_by": [],
+    "result": "measured",
+    "valid_unique_records": 200,
+    "verified_units": 2
+   },
+   "id": "U04",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "250 lines, 50 of them exact repeats: 200 count",
+   "declared_units": 2,
+   "delivery": {
+    "parts": [
+     {
+      "count": 200,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     },
+     {
+      "count": 50,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     }
+    ]
+   },
+   "expect": {
+    "blank_lines": 0,
+    "counted_bp": 10000,
+    "duplicates_removed": 50,
+    "failed_schema": 0,
+    "h1_size_shortfall": false,
+    "not_json_object": 0,
+    "refused_by": [],
+    "result": "measured",
+    "valid_unique_records": 200,
+    "verified_units": 2
+   },
+   "id": "D01",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "repeats that differ only in case, spacing, punctuation, _ or full-width letters are removed (no key in the schema)",
+   "declared_units": 1,
+   "delivery": {
+    "parts": [
+     {
+      "count": 100,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     },
+     {
+      "lines": [
+       "{\"sku\":\"SKU-0\",\"name\":\"WIDGET NUMBER 0\",\"category\":\"tools\",\"price_cents\":0,\"in_stock\":true}",
+       "{\"sku\":\"sku_1\",\"name\":\"Widget   number 1\",\"category\":\"tools\",\"price_cents\":1,\"in_stock\":true}",
+       "{\"sku\":\"sku-2\",\"name\":\"Widget, number: 2!\",\"category\":\"tools\",\"price_cents\":2,\"in_stock\":true}",
+       "{\"sku\":\"\uff53\uff4b\uff55-3\",\"name\":\"Widget number 3\",\"category\":\"tools\",\"price_cents\":3,\"in_stock\":true}"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "blank_lines": 0,
+    "counted_bp": 10000,
+    "duplicates_removed": 4,
+    "failed_schema": 0,
+    "h1_size_shortfall": false,
+    "not_json_object": 0,
+    "refused_by": [],
+    "result": "measured",
+    "valid_unique_records": 100,
+    "verified_units": 1
+   },
+   "id": "D02",
+   "schema": {
+    "fields": [
+     {
+      "max_len": 40,
+      "min_len": 1,
+      "name": "sku",
+      "type": "string"
+     },
+     {
+      "max_len": 120,
+      "min_len": 1,
+      "name": "name",
+      "type": "string"
+     },
+     {
+      "enum": [
+       "tools",
+       "garden",
+       "kitchen"
+      ],
+      "name": "category",
+      "type": "string"
+     },
+     {
+      "max": 10000000,
+      "min": 0,
+      "name": "price_cents",
+      "type": "integer"
+     },
+     {
+      "name": "in_stock",
+      "type": "boolean"
+     },
+     {
+      "name": "weight_kg",
+      "nullable": true,
+      "required": false,
+      "type": "decimal"
+     }
+    ],
+    "schema": "roa.data-schema/1"
+   },
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "same text but another price is NOT a duplicate when the schema has no key",
+   "declared_units": 1,
+   "delivery": {
+    "parts": [
+     {
+      "count": 100,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     },
+     {
+      "lines": [
+       "{\"sku\":\"sku-0\",\"name\":\"Widget number 0\",\"category\":\"tools\",\"price_cents\":999,\"in_stock\":true}"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "blank_lines": 0,
+    "counted_bp": 10000,
+    "duplicates_removed": 0,
+    "failed_schema": 0,
+    "h1_size_shortfall": false,
+    "not_json_object": 0,
+    "refused_by": [],
+    "result": "measured",
+    "valid_unique_records": 101,
+    "verified_units": 1
+   },
+   "id": "D03",
+   "schema": {
+    "fields": [
+     {
+      "max_len": 40,
+      "min_len": 1,
+      "name": "sku",
+      "type": "string"
+     },
+     {
+      "max_len": 120,
+      "min_len": 1,
+      "name": "name",
+      "type": "string"
+     },
+     {
+      "enum": [
+       "tools",
+       "garden",
+       "kitchen"
+      ],
+      "name": "category",
+      "type": "string"
+     },
+     {
+      "max": 10000000,
+      "min": 0,
+      "name": "price_cents",
+      "type": "integer"
+     },
+     {
+      "name": "in_stock",
+      "type": "boolean"
+     },
+     {
+      "name": "weight_kg",
+      "nullable": true,
+      "required": false,
+      "type": "decimal"
+     }
+    ],
+    "schema": "roa.data-schema/1"
+   },
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "same key (sku), other values: the first is kept, the later ones are removed",
+   "declared_units": 1,
+   "delivery": {
+    "parts": [
+     {
+      "count": 100,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     },
+     {
+      "lines": [
+       "{\"sku\":\"sku-0\",\"name\":\"Another name\",\"category\":\"tools\",\"price_cents\":5,\"in_stock\":true}",
+       "{\"sku\":\"SKU-1\",\"name\":\"Third name\",\"category\":\"garden\",\"price_cents\":6,\"in_stock\":true}",
+       "{\"sku\":\"sku-99\",\"name\":\"x\",\"category\":\"tools\",\"price_cents\":7,\"in_stock\":true}"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "blank_lines": 0,
+    "counted_bp": 10000,
+    "duplicates_removed": 3,
+    "failed_schema": 0,
+    "h1_size_shortfall": false,
+    "not_json_object": 0,
+    "refused_by": [],
+    "result": "measured",
+    "valid_unique_records": 100,
+    "verified_units": 1
+   },
+   "id": "D04",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "300 lines all with one key: 1 record, 0 units",
+   "declared_units": 3,
+   "delivery": {
+    "parts": [
+     {
+      "count": 300,
+      "template": "{\"sku\":\"same\",\"name\":\"Row @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     }
+    ]
+   },
+   "expect": {
+    "duplicates_removed": 299,
+    "refused_by": [
+     "SC-SIZE:zero-units"
+    ],
+    "result": "refused",
+    "valid_unique_records": 1
+   },
+   "id": "D05",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "declared 10, verified 10: full",
+   "declared_units": 10,
+   "delivery": {
+    "parts": [
+     {
+      "count": 1000,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     }
+    ]
+   },
+   "expect": {
+    "blank_lines": 0,
+    "counted_bp": 10000,
+    "duplicates_removed": 0,
+    "failed_schema": 0,
+    "h1_size_shortfall": false,
+    "not_json_object": 0,
+    "refused_by": [],
+    "result": "measured",
+    "valid_unique_records": 1000,
+    "verified_units": 10
+   },
+   "id": "S01",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "declared 10, verified 9 (90%): full",
+   "declared_units": 10,
+   "delivery": {
+    "parts": [
+     {
+      "count": 900,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     }
+    ]
+   },
+   "expect": {
+    "blank_lines": 0,
+    "counted_bp": 10000,
+    "duplicates_removed": 0,
+    "failed_schema": 0,
+    "h1_size_shortfall": false,
+    "not_json_object": 0,
+    "refused_by": [],
+    "result": "measured",
+    "valid_unique_records": 900,
+    "verified_units": 9
+   },
+   "id": "S02",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "declared 100, verified 89 (below 90%): cut to 8900",
+   "declared_units": 100,
+   "delivery": {
+    "parts": [
+     {
+      "count": 8900,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     }
+    ]
+   },
+   "expect": {
+    "blank_lines": 0,
+    "counted_bp": 8900,
+    "duplicates_removed": 0,
+    "failed_schema": 0,
+    "h1_size_shortfall": false,
+    "not_json_object": 0,
+    "refused_by": [],
+    "result": "measured",
+    "valid_unique_records": 8900,
+    "verified_units": 89
+   },
+   "id": "S03",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "declared 10, verified 4 (below 50%): 4000 and the judges are told",
+   "declared_units": 10,
+   "delivery": {
+    "parts": [
+     {
+      "count": 400,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     }
+    ]
+   },
+   "expect": {
+    "blank_lines": 0,
+    "counted_bp": 4000,
+    "duplicates_removed": 0,
+    "failed_schema": 0,
+    "h1_size_shortfall": true,
+    "not_json_object": 0,
+    "refused_by": [],
+    "result": "measured",
+    "valid_unique_records": 400,
+    "verified_units": 4
+   },
+   "id": "S04",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "declared 10, verified 5 (exactly 50%): 5000, no shortfall flag",
+   "declared_units": 10,
+   "delivery": {
+    "parts": [
+     {
+      "count": 500,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     }
+    ]
+   },
+   "expect": {
+    "blank_lines": 0,
+    "counted_bp": 5000,
+    "duplicates_removed": 0,
+    "failed_schema": 0,
+    "h1_size_shortfall": false,
+    "not_json_object": 0,
+    "refused_by": [],
+    "result": "measured",
+    "valid_unique_records": 500,
+    "verified_units": 5
+   },
+   "id": "S05",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "declared 1, verified 3: full, never more than 10000",
+   "declared_units": 1,
+   "delivery": {
+    "parts": [
+     {
+      "count": 300,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     }
+    ]
+   },
+   "expect": {
+    "blank_lines": 0,
+    "counted_bp": 10000,
+    "duplicates_removed": 0,
+    "failed_schema": 0,
+    "h1_size_shortfall": false,
+    "not_json_object": 0,
+    "refused_by": [],
+    "result": "measured",
+    "valid_unique_records": 300,
+    "verified_units": 3
+   },
+   "id": "S06",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "declared 3, verified 2 (66%): 6666 rounded down",
+   "declared_units": 3,
+   "delivery": {
+    "parts": [
+     {
+      "count": 200,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     }
+    ]
+   },
+   "expect": {
+    "blank_lines": 0,
+    "counted_bp": 6666,
+    "duplicates_removed": 0,
+    "failed_schema": 0,
+    "h1_size_shortfall": false,
+    "not_json_object": 0,
+    "refused_by": [],
+    "result": "measured",
+    "valid_unique_records": 200,
+    "verified_units": 2
+   },
+   "id": "S07",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "declared 0: refused",
+   "declared_units": 0,
+   "delivery": {
+    "parts": [
+     {
+      "count": 100,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     }
+    ]
+   },
+   "expect": {
+    "refused_by": [
+     "SC-SIZE:declared"
+    ],
+    "result": "refused"
+   },
+   "id": "S08",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "declared 5001 (above the limit): refused",
+   "declared_units": 5001,
+   "delivery": {
+    "parts": [
+     {
+      "count": 100,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     }
+    ]
+   },
+   "expect": {
+    "refused_by": [
+     "SC-SIZE:declared"
+    ],
+    "result": "refused"
+   },
+   "id": "S09",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "declared size is not a whole number: refused",
+   "declared_units": "1",
+   "delivery": {
+    "parts": [
+     {
+      "count": 100,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     }
+    ]
+   },
+   "expect": {
+    "refused_by": [
+     "SC-SIZE:declared"
+    ],
+    "result": "refused"
+   },
+   "id": "S10",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "100 good lines and 11 bad ones (4 not JSON objects in strict form, 7 failing the schema), 2 good with the optional field",
+   "declared_units": 1,
+   "delivery": {
+    "parts": [
+     {
+      "count": 100,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     },
+     {
+      "lines": [
+       "not json at all",
+       "[1,2,3]",
+       "{\"sku\":\"f-1\",\"name\":\"a\",\"category\":\"tools\",\"price_cents\":1.5,\"in_stock\":true}",
+       "{\"sku\":\"f-2\",\"sku\":\"f-2\",\"name\":\"a\",\"category\":\"tools\",\"price_cents\":1,\"in_stock\":true}",
+       "{\"sku\":\"b-1\",\"name\":\"Widget\",\"category\":\"tools\",\"price_cents\":1,\"in_stock\":true,\"colour\":\"red\"}",
+       "{\"sku\":\"b-2\",\"category\":\"tools\",\"price_cents\":1,\"in_stock\":true}",
+       "{\"sku\":\"b-3\",\"name\":\"a\",\"category\":\"tools\",\"price_cents\":true,\"in_stock\":true}",
+       "{\"sku\":\"b-4\",\"name\":\"Widget\",\"category\":\"tools\",\"price_cents\":-1,\"in_stock\":true}",
+       "{\"sku\":\"b-5\",\"name\":\"Widget\",\"category\":\"toys\",\"price_cents\":1,\"in_stock\":true}",
+       "{\"sku\":\"b-6\",\"name\":\"\",\"category\":\"tools\",\"price_cents\":1,\"in_stock\":true}",
+       "{\"sku\":\"b-7\",\"name\":\"Widget\",\"category\":\"tools\",\"price_cents\":1,\"in_stock\":true,\"weight_kg\":1}",
+       "{\"sku\":\"g-1\",\"name\":\"Widget\",\"category\":\"tools\",\"price_cents\":1,\"in_stock\":true,\"weight_kg\":\"1.50\"}",
+       "{\"sku\":\"g-2\",\"name\":\"Widget\",\"category\":\"tools\",\"price_cents\":1,\"in_stock\":true,\"weight_kg\":null}"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "blank_lines": 0,
+    "counted_bp": 10000,
+    "duplicates_removed": 0,
+    "failed_schema": 7,
+    "h1_size_shortfall": false,
+    "not_json_object": 4,
+    "refused_by": [],
+    "result": "measured",
+    "valid_unique_records": 102,
+    "verified_units": 1
+   },
+   "id": "R01",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "a required field given as null fails; price above the maximum fails; in_stock as text fails",
+   "declared_units": 1,
+   "delivery": {
+    "parts": [
+     {
+      "count": 100,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     },
+     {
+      "lines": [
+       "{\"sku\":\"n-1\",\"name\":null,\"category\":\"tools\",\"price_cents\":1,\"in_stock\":true}",
+       "{\"sku\":\"n-2\",\"name\":\"Widget\",\"category\":\"tools\",\"price_cents\":10000001,\"in_stock\":true}",
+       "{\"sku\":\"n-3\",\"name\":\"a\",\"category\":\"tools\",\"price_cents\":1,\"in_stock\":\"yes\"}"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "blank_lines": 0,
+    "counted_bp": 10000,
+    "duplicates_removed": 0,
+    "failed_schema": 3,
+    "h1_size_shortfall": false,
+    "not_json_object": 0,
+    "refused_by": [],
+    "result": "measured",
+    "valid_unique_records": 100,
+    "verified_units": 1
+   },
+   "id": "R02",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "blank lines are ignored and Windows line ends are accepted",
+   "declared_units": 1,
+   "delivery": {
+    "eol": "\r\n",
+    "parts": [
+     {
+      "count": 50,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     },
+     {
+      "lines": [
+       "",
+       "   "
+      ]
+     },
+     {
+      "count": 50,
+      "start": 50,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     }
+    ]
+   },
+   "expect": {
+    "blank_lines": 2,
+    "counted_bp": 10000,
+    "duplicates_removed": 0,
+    "failed_schema": 0,
+    "h1_size_shortfall": false,
+    "not_json_object": 0,
+    "refused_by": [],
+    "result": "measured",
+    "valid_unique_records": 100,
+    "verified_units": 1
+   },
+   "id": "R03",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "a byte-order mark at the start is ignored",
+   "declared_units": 1,
+   "delivery": {
+    "parts": [
+     {
+      "count": 100,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     }
+    ],
+    "prefix_hex": "efbbbf"
+   },
+   "expect": {
+    "blank_lines": 0,
+    "counted_bp": 10000,
+    "duplicates_removed": 0,
+    "failed_schema": 0,
+    "h1_size_shortfall": false,
+    "not_json_object": 0,
+    "refused_by": [],
+    "result": "measured",
+    "valid_unique_records": 100,
+    "verified_units": 1
+   },
+   "id": "R04",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "no final line end: the last record still counts",
+   "declared_units": 1,
+   "delivery": {
+    "no_final_newline": true,
+    "parts": [
+     {
+      "count": 100,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     }
+    ]
+   },
+   "expect": {
+    "blank_lines": 0,
+    "counted_bp": 10000,
+    "duplicates_removed": 0,
+    "failed_schema": 0,
+    "h1_size_shortfall": false,
+    "not_json_object": 0,
+    "refused_by": [],
+    "result": "measured",
+    "valid_unique_records": 100,
+    "verified_units": 1
+   },
+   "id": "R05",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "the schema is not the one fixed in the specification: refused",
+   "declared_units": 1,
+   "delivery": {
+    "parts": [
+     {
+      "count": 100,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     }
+    ]
+   },
+   "expect": {
+    "refused_by": [
+     "SC-SCHEMA:hash"
+    ],
+    "result": "refused"
+   },
+   "id": "H01",
+   "schema": "base",
+   "schema_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+   "spec_text": ""
+  },
+  {
+   "about": "the schema hash in the specification is not a hash: refused",
+   "declared_units": 1,
+   "delivery": {
+    "parts": [
+     {
+      "count": 100,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     }
+    ]
+   },
+   "expect": {
+    "refused_by": [
+     "SC-SCHEMA:hash"
+    ],
+    "result": "refused"
+   },
+   "id": "H02",
+   "schema": "base",
+   "schema_sha256": "none",
+   "spec_text": ""
+  },
+  {
+   "about": "unknown field type in the schema: refused",
+   "declared_units": 1,
+   "delivery": {
+    "parts": [
+     {
+      "count": 100,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     }
+    ]
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FORM:schema"
+    ],
+    "result": "refused"
+   },
+   "id": "F01",
+   "schema": {
+    "fields": [
+     {
+      "name": "sku",
+      "type": "text"
+     }
+    ],
+    "schema": "roa.data-schema/1"
+   },
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "unknown top-level entry in the schema: refused",
+   "declared_units": 1,
+   "delivery": {
+    "parts": [
+     {
+      "count": 100,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     }
+    ]
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FORM:schema"
+    ],
+    "result": "refused"
+   },
+   "id": "F02",
+   "schema": {
+    "fields": [
+     {
+      "max_len": 40,
+      "min_len": 1,
+      "name": "sku",
+      "type": "string"
+     },
+     {
+      "max_len": 120,
+      "min_len": 1,
+      "name": "name",
+      "type": "string"
+     },
+     {
+      "enum": [
+       "tools",
+       "garden",
+       "kitchen"
+      ],
+      "name": "category",
+      "type": "string"
+     },
+     {
+      "max": 10000000,
+      "min": 0,
+      "name": "price_cents",
+      "type": "integer"
+     },
+     {
+      "name": "in_stock",
+      "type": "boolean"
+     },
+     {
+      "name": "weight_kg",
+      "nullable": true,
+      "required": false,
+      "type": "decimal"
+     }
+    ],
+    "pattern": ".*",
+    "schema": "roa.data-schema/1"
+   },
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "a key field that may be missing: refused",
+   "declared_units": 1,
+   "delivery": {
+    "parts": [
+     {
+      "count": 100,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     }
+    ]
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FORM:schema"
+    ],
+    "result": "refused"
+   },
+   "id": "F03",
+   "schema": {
+    "fields": [
+     {
+      "max_len": 40,
+      "min_len": 1,
+      "name": "sku",
+      "type": "string"
+     },
+     {
+      "max_len": 120,
+      "min_len": 1,
+      "name": "name",
+      "type": "string"
+     },
+     {
+      "enum": [
+       "tools",
+       "garden",
+       "kitchen"
+      ],
+      "name": "category",
+      "type": "string"
+     },
+     {
+      "max": 10000000,
+      "min": 0,
+      "name": "price_cents",
+      "type": "integer"
+     },
+     {
+      "name": "in_stock",
+      "type": "boolean"
+     },
+     {
+      "name": "weight_kg",
+      "nullable": true,
+      "required": false,
+      "type": "decimal"
+     }
+    ],
+    "key": [
+     "weight_kg"
+    ],
+    "schema": "roa.data-schema/1"
+   },
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "the schema file is not JSON: refused",
+   "declared_units": 1,
+   "delivery": {
+    "parts": [
+     {
+      "count": 100,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     }
+    ]
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FORM:schema"
+    ],
+    "result": "refused"
+   },
+   "id": "F04",
+   "schema": {
+    "raw": "{not json"
+   },
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "another schema id: refused",
+   "declared_units": 1,
+   "delivery": {
+    "parts": [
+     {
+      "count": 100,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     }
+    ]
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FORM:schema"
+    ],
+    "result": "refused"
+   },
+   "id": "F05",
+   "schema": {
+    "fields": [
+     {
+      "max_len": 40,
+      "min_len": 1,
+      "name": "sku",
+      "type": "string"
+     },
+     {
+      "max_len": 120,
+      "min_len": 1,
+      "name": "name",
+      "type": "string"
+     },
+     {
+      "enum": [
+       "tools",
+       "garden",
+       "kitchen"
+      ],
+      "name": "category",
+      "type": "string"
+     },
+     {
+      "max": 10000000,
+      "min": 0,
+      "name": "price_cents",
+      "type": "integer"
+     },
+     {
+      "name": "in_stock",
+      "type": "boolean"
+     },
+     {
+      "name": "weight_kg",
+      "nullable": true,
+      "required": false,
+      "type": "decimal"
+     }
+    ],
+    "schema": "roa.data-schema/2"
+   },
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "a field name used twice: refused",
+   "declared_units": 1,
+   "delivery": {
+    "parts": [
+     {
+      "count": 100,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     }
+    ]
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FORM:schema"
+    ],
+    "result": "refused"
+   },
+   "id": "F06",
+   "schema": {
+    "fields": [
+     {
+      "name": "a",
+      "type": "string"
+     },
+     {
+      "name": "a",
+      "type": "integer"
+     }
+    ],
+    "schema": "roa.data-schema/1"
+   },
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "empty delivery: refused",
+   "declared_units": 1,
+   "delivery": {
+    "parts": []
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FORM:empty"
+    ],
+    "result": "refused"
+   },
+   "id": "F10",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "not UTF-8: refused",
+   "declared_units": 1,
+   "delivery": {
+    "hex": "fffe7b7d0a"
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FORM:encoding"
+    ],
+    "result": "refused"
+   },
+   "id": "F11",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "a NUL byte: refused",
+   "declared_units": 1,
+   "delivery": {
+    "parts": [
+     {
+      "count": 100,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     },
+     {
+      "lines": [
+       "{\"sku\":\"z\u0000\"}"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FORM:nul"
+    ],
+    "result": "refused"
+   },
+   "id": "F12",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "a line longer than 65,536 bytes: refused",
+   "declared_units": 1,
+   "delivery": {
+    "parts": [
+     {
+      "count": 100,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     },
+     {
+      "long_line": {
+       "fill": "a",
+       "fill_count": 70000,
+       "prefix": "{\"sku\":\"L\",\"name\":\"",
+       "suffix": "\",\"category\":\"tools\",\"price_cents\":1,\"in_stock\":true}"
+      }
+     }
+    ]
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FORM:line-too-long"
+    ],
+    "result": "refused"
+   },
+   "id": "F13",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "more than 600,000 lines: refused",
+   "declared_units": 1,
+   "delivery": {
+    "parts": [
+     {
+      "count": 600001,
+      "template": "x"
+     }
+    ]
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FORM:too-many-lines"
+    ],
+    "result": "refused"
+   },
+   "id": "F14",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "no line is a record (plain text): refused",
+   "declared_units": 1,
+   "delivery": {
+    "parts": [
+     {
+      "lines": [
+       "This is a report, not a data set.",
+       "It has no records.",
+       "End."
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "not_json_object": 3,
+    "refused_by": [
+     "SC-FORM:no-records"
+    ],
+    "result": "refused"
+   },
+   "id": "F15",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "only blank lines: refused",
+   "declared_units": 1,
+   "delivery": {
+    "parts": [
+     {
+      "lines": [
+       "",
+       " ",
+       ""
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "blank_lines": 3,
+    "refused_by": [
+     "SC-FORM:no-records"
+    ],
+    "result": "refused"
+   },
+   "id": "F16",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "an e-mail address in a record: refused",
+   "declared_units": 1,
+   "delivery": {
+    "parts": [
+     {
+      "count": 100,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     },
+     {
+      "lines": [
+       "{\"sku\":\"p-1\",\"name\":\"write to someone@example.com\",\"category\":\"tools\",\"price_cents\":1,\"in_stock\":true}"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "refused_by": [
+     "SC-PII:email"
+    ],
+    "result": "refused"
+   },
+   "id": "P01",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "a phone number in international form: refused",
+   "declared_units": 1,
+   "delivery": {
+    "parts": [
+     {
+      "count": 100,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     },
+     {
+      "lines": [
+       "{\"sku\":\"p-2\",\"name\":\"call +1 202 555 0143\",\"category\":\"tools\",\"price_cents\":1,\"in_stock\":true}"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "refused_by": [
+     "SC-PII:phone"
+    ],
+    "result": "refused"
+   },
+   "id": "P02",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "a payment card number (passes the card check): refused",
+   "declared_units": 1,
+   "delivery": {
+    "parts": [
+     {
+      "count": 100,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     },
+     {
+      "lines": [
+       "{\"sku\":\"p-3\",\"name\":\"card 4111 1111 1111 1111\",\"category\":\"tools\",\"price_cents\":1,\"in_stock\":true}"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "refused_by": [
+     "SC-PII:payment-card"
+    ],
+    "result": "refused"
+   },
+   "id": "P03",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "16 digits that do not pass the card check: not refused",
+   "declared_units": 1,
+   "delivery": {
+    "parts": [
+     {
+      "count": 100,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     },
+     {
+      "lines": [
+       "{\"sku\":\"p-4\",\"name\":\"ref 4111 1111 1111 1112\",\"category\":\"tools\",\"price_cents\":1,\"in_stock\":true}"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "blank_lines": 0,
+    "counted_bp": 10000,
+    "duplicates_removed": 0,
+    "failed_schema": 0,
+    "h1_size_shortfall": false,
+    "not_json_object": 0,
+    "refused_by": [],
+    "result": "measured",
+    "valid_unique_records": 101,
+    "verified_units": 1
+   },
+   "id": "P04",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "an id number in the 3-2-4 form: refused",
+   "declared_units": 1,
+   "delivery": {
+    "parts": [
+     {
+      "count": 100,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     },
+     {
+      "lines": [
+       "{\"sku\":\"p-5\",\"name\":\"number 078-05-1120\",\"category\":\"tools\",\"price_cents\":1,\"in_stock\":true}"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "refused_by": [
+     "SC-PII:id-number-shape"
+    ],
+    "result": "refused"
+   },
+   "id": "P05",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "a bank account number (IBAN, passes its check): refused",
+   "declared_units": 1,
+   "delivery": {
+    "parts": [
+     {
+      "count": 100,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     },
+     {
+      "lines": [
+       "{\"sku\":\"p-6\",\"name\":\"pay to GB82WEST12345698765432\",\"category\":\"tools\",\"price_cents\":1,\"in_stock\":true}"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "refused_by": [
+     "SC-PII:iban"
+    ],
+    "result": "refused"
+   },
+   "id": "P06",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "a field named as a birth date in the schema: refused",
+   "declared_units": 1,
+   "delivery": {
+    "parts": [
+     {
+      "count": 100,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     }
+    ]
+   },
+   "expect": {
+    "refused_by": [
+     "SC-PII:birth-date-label"
+    ],
+    "result": "refused"
+   },
+   "id": "P07",
+   "schema": {
+    "fields": [
+     {
+      "name": "sku",
+      "type": "string"
+     },
+     {
+      "name": "date_of_birth",
+      "type": "string"
+     }
+    ],
+    "schema": "roa.data-schema/1"
+   },
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "personal data in the specification text only: refused",
+   "declared_units": 1,
+   "delivery": {
+    "parts": [
+     {
+      "count": 100,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     }
+    ]
+   },
+   "expect": {
+    "refused_by": [
+     "SC-PII:email"
+    ],
+    "result": "refused"
+   },
+   "id": "P08",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": "Send questions to buyer@example.com before the deadline."
+  },
+  {
+   "about": "two shapes: both are named, in alphabetical order",
+   "declared_units": 1,
+   "delivery": {
+    "parts": [
+     {
+      "count": 100,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     },
+     {
+      "lines": [
+       "{\"sku\":\"p-9\",\"name\":\"someone@example.com or +44 20 7946 0958\",\"category\":\"tools\",\"price_cents\":1,\"in_stock\":true}"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "refused_by": [
+     "SC-PII:email,phone"
+    ],
+    "result": "refused"
+   },
+   "id": "P09",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "a long whole number as a JSON number (16 digits, card check passes) is refused as a card shape: KNOWN LIMIT, stated in the proof",
+   "declared_units": 1,
+   "delivery": {
+    "parts": [
+     {
+      "count": 100,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     },
+     {
+      "lines": [
+       "{\"sku\":\"p-10\",\"name\":\"Widget\",\"category\":\"tools\",\"price_cents\":4111111111111111,\"in_stock\":true}"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "refused_by": [
+     "SC-PII:payment-card"
+    ],
+    "result": "refused"
+   },
+   "id": "P10",
+   "schema": {
+    "fields": [
+     {
+      "max_len": 40,
+      "min_len": 1,
+      "name": "sku",
+      "type": "string"
+     },
+     {
+      "max_len": 120,
+      "min_len": 1,
+      "name": "name",
+      "type": "string"
+     },
+     {
+      "enum": [
+       "tools",
+       "garden",
+       "kitchen"
+      ],
+      "name": "category",
+      "type": "string"
+     },
+     {
+      "max": 100000000000000000,
+      "min": 0,
+      "name": "price_cents",
+      "type": "integer"
+     },
+     {
+      "name": "in_stock",
+      "type": "boolean"
+     },
+     {
+      "name": "weight_kg",
+      "nullable": true,
+      "required": false,
+      "type": "decimal"
+     }
+    ],
+    "key": [
+     "sku"
+    ],
+    "schema": "roa.data-schema/1"
+   },
+   "schema_sha256": "match",
+   "spec_text": ""
+  },
+  {
+   "about": "an id with a letter prefix joined by a hyphen is not read as a card",
+   "declared_units": 1,
+   "delivery": {
+    "parts": [
+     {
+      "count": 100,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     },
+     {
+      "lines": [
+       "{\"sku\":\"id-4111111111111111\",\"name\":\"plain\",\"category\":\"tools\",\"price_cents\":1,\"in_stock\":true}"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "blank_lines": 0,
+    "counted_bp": 10000,
+    "duplicates_removed": 0,
+    "failed_schema": 0,
+    "h1_size_shortfall": false,
+    "not_json_object": 0,
+    "refused_by": [],
+    "result": "measured",
+    "valid_unique_records": 101,
+    "verified_units": 1
+   },
+   "id": "P11",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
+  }
+ ]
+}
