@@ -1,0 +1,9 @@
+{
+ "domain": "ROA-CATEGORIES/1",
+ "key_type": "sr25519",
+ "payload": "{\"checklists\":{\"data/1\":{\"gold_tasks\":\"6019c7276a70eddc8d187a29cb6a632778a20cfb8bbae4d82229c42ee0f3db45\",\"program_and_vectors\":\"38ec1723458ace5ff43e6ae0b7997184ab89011057d2d863003bd5f1903cd161\",\"refusing_checks\":\"f968f63034401da31aca008895b5a1b7a7215ebc9c3fe4caa65398dd57a62daf\",\"rubric\":\"ceb883c139af062df6a0e15e619a2edf81201db245c5335c6ef482db0d7109e3\"}},\"decided_utc\":\"2026-12-19T00:00:00Z\",\"enforced\":[],\"netuid\":615,\"open\":[\"data/1\"],\"schema\":\"roa.categories/1\",\"signer\":\"5FvgaWuZpjwRthXCAxVNKCTMzUyonaNczB9NU2VwDT1DhyNx\"}",
+ "payload_sha256": "965aedaab9566dc5857ba8fe756e6d8b7c8ae586a3838b7e44c4f4332d55e8ff",
+ "schema": "roa.signed/1",
+ "signature": "0xded72cd87dee3ce35fa754df0877619ebce9ab83c6c2a28346957ab8dfe4e754eb24ed162c0a73cc88dbe19fa5d2ddac7a29bf40a99fb0b703aa62f576d26f8d",
+ "signer": "5FvgaWuZpjwRthXCAxVNKCTMzUyonaNczB9NU2VwDT1DhyNx"
+}
