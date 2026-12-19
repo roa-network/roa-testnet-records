@@ -1,0 +1,1 @@
+Add a category to each of the 100 input records by this rule: hammer or wrench = tools; spade or rake = garden; whisk or ladle = kitchen. Keep sku and name unchanged, keep the order. Deliver JSON Lines that follow the schema file. Declared size: 1 unit.

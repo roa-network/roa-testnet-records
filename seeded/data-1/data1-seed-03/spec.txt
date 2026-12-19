@@ -1,0 +1,1 @@
+Run roa.data1-measure/1 on the input file with the schema file and declared size 1. Deliver one JSON object with exactly the keys result, refused_by, valid_unique_records (as the program prints them).

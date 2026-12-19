@@ -1,0 +1,1 @@
+Deliver the line numbers (1 = first line) of every line of the input file that is not a JSON object or fails the schema, in ascending order, as one JSON array of whole numbers. Do not list duplicates.

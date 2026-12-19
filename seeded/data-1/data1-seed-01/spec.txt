@@ -1,0 +1,1 @@
+Build 100 product records that follow the schema file. Each sku must be different. One record per line, JSON Lines, UTF-8. Declared size: 1 unit (100 records). No personal data.

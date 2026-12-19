@@ -1,0 +1,1 @@
+{"fields":[{"max_len":40,"min_len":1,"name":"sku","type":"string"},{"max_len":120,"min_len":1,"name":"name","type":"string"},{"enum":["tools","garden","kitchen"],"name":"category","type":"string"}],"key":["sku"],"schema":"roa.data-schema/1"}

@@ -1,0 +1,1 @@
+Run the published measuring program roa.data1-measure/1 by hand on the input file with the schema file and declared size 1. Deliver one JSON object with exactly these keys: lines, not_json_object, failed_schema, duplicates_removed, valid_unique_records, verified_units, counted_bp (whole numbers).
