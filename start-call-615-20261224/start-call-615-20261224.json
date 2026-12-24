@@ -1,0 +1,67 @@
+{
+ "schema": "roa.testnet-record/1",
+ "netuid": 615,
+ "network": "test",
+ "day_recorded": "2026-12-24",
+ "job": {
+  "job_id": "data1-seed-03-r3",
+  "kind": "data.check/1",
+  "bid_sha256": "1f20d963593d41369bbffb99f9021a17ff0e66b051f71f34cb77c3476c5876b3",
+  "award_sha256": "a6c9e2770f9e66693dcb91a1239a8794d4bad677fb57e774ebb14700b17dc832",
+  "award_utc": "2026-12-24T16:20:15Z",
+  "award_units": 5000000,
+  "delivery_record_sha256": "ce610d20f3dd3b288da30f90a63b1e2c08ce10f47070de98202b4dba16be32d0",
+  "delivery_sha256": "1af56ded0af3ca011ba9a002307f58364e283d5231089a9145c02d02762bb212",
+  "verdict_record_sha256": "f83cfde077d578002e88bd13fd9b0e1b1f199f643dec4cd7b8cb41d452af21b9",
+  "verdict_quality_bp": 10000,
+  "verdict_proof_sha256": "09a12d079893750c7aa524a0f264de4ef6dfd7e1aa58644445775302ebcd40a5",
+  "verdict_utc": "2026-12-24T16:25:24Z"
+ },
+ "day": {
+  "day": "2026-12-23",
+  "day_number": 5,
+  "work_records": 1,
+  "scored": true,
+  "evidence_sha256": "cc40728497782f2780ac29ff81e98d017acf551a3cb4c87d17814f5b1e9c4870"
+ },
+ "anchors_5fzk": [
+  {
+   "day": "2026-12-19",
+   "block": 8691204,
+   "head": "d52582b240442ee0536e9545417b58263620b2f2d690b80c354714e52f06385f"
+  },
+  {
+   "day": "2026-12-23",
+   "block": 8732204,
+   "head": "2e252c5a15286032ab33bb64c07ebb7e7c71a0493a91b15102edc8684ee3ea3e"
+  },
+  {
+   "day": "2026-12-20",
+   "block": 8732302,
+   "head": "f1fd95a3aa0ced827fe5ad3678b01b4953154d8f1fb740dc4579e005e86af210"
+  },
+  {
+   "day": "2026-12-21",
+   "block": 8732305,
+   "head": "73d624750537f823581158c95c1edcd2363a732fe3e6e03f1d45a7b0cd487bc6"
+  },
+  {
+   "day": "2026-12-22",
+   "block": 8732308,
+   "head": "0168ca6e9a474c9f1841bf0fd09e05789667a23bef17c9bcba8c176fb99adbb2"
+  }
+ ],
+ "validation_start": {
+  "start_day": "2026-12-25",
+  "record_sha256": "5a2b1097748366c4dd91b6ada7a8559b83671521f8ca0a04df886d4bf6226972",
+  "params_sha256": "848d4c1d0f92b72ce5aacd807e20bde7af95511388e6ae5082b1b4ee061fe558",
+  "signers": [
+   "5Cw24bDQd86chMe59B5BryBpTip1mZVJC2Ve2ZxhZemu1cjV",
+   "5FZKvHwkzAsfxoEjUWnyWMTjLXfuwc9hjFzzn4MQ5yyjhnjC"
+  ]
+ },
+ "gate14": {
+  "owner_go_pass2_sha256": "428b7e6d3d28cb40e4255ba2708ae1bd3c29059153d3d3b4cf76affbc02063eb",
+  "owner_go_value": "5f7b16c69e83ac123e4c5ade19c3944e0aa17429d0ad6742222ba90d36e570d9"
+ }
+}
