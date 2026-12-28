@@ -1,8 +1,8 @@
 {
  "domain": "ROA-CATEGORIES/1",
  "key_type": "sr25519",
- "payload": "{\"checklists\":{\"marketing/1\":{\"gold_tasks\":\"1f1e2b04777930c402165f8798223632498eef6ea652a6d16be1db467125dd8c\",\"program_and_vectors\":\"2853da9f515b98bc0a5d494d4b8b95673d202a0b5285957475ddcca6b2d94116\",\"refusing_checks\":\"c5e830e38967f915ca7d370b77230c8e863672ecf692b237924b0eec801260d0\",\"rubric\":\"36e470f4dde9dfc61268561bea2bb05bd7ef8bbdfcd632f35f399d5469d0811f\"}},\"decided_utc\":\"2026-12-28T17:30:00Z\",\"enforced\":[],\"netuid\":615,\"open\":[\"marketing/1\"],\"schema\":\"roa.categories/1\",\"signer\":\"5FvgaWuZpjwRthXCAxVNKCTMzUyonaNczB9NU2VwDT1DhyNx\"}",
- "payload_sha256": "d7223c1676edee77212ee22cda770ce18393c33bc61f3f4872fd89d91252d352",
+ "payload": "{\"checklists\":{\"marketing/1\":{\"gold_tasks\":\"1f1e2b04777930c402165f8798223632498eef6ea652a6d16be1db467125dd8c\",\"program_and_vectors\":\"8b088e61b5be20df8672faea06d688dc88859e194ab7708a27f57a989ef1a103\",\"refusing_checks\":\"3217d5b91421a94441c478b06a39c547b4428b78c99c76800be971adc1405720\",\"rubric\":\"36e470f4dde9dfc61268561bea2bb05bd7ef8bbdfcd632f35f399d5469d0811f\"}},\"decided_utc\":\"2026-12-28T18:05:00Z\",\"enforced\":[],\"netuid\":615,\"open\":[\"marketing/1\"],\"schema\":\"roa.categories/1\",\"signer\":\"5FvgaWuZpjwRthXCAxVNKCTMzUyonaNczB9NU2VwDT1DhyNx\"}",
+ "payload_sha256": "5b0810aa467e34857d0b9804603c4445164087bad51df45e9cff593cb8df56a1",
  "schema": "roa.signed/1",
  "signature": "",
  "signer": "5FvgaWuZpjwRthXCAxVNKCTMzUyonaNczB9NU2VwDT1DhyNx"
