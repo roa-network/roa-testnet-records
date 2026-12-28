@@ -577,8 +577,9 @@ def check(schema_bytes: bytes, spec_schema_sha256: str, delivery: bytes,
         if iid in seen_item_ids:
             return refused(R_DUP_ITEM_ID)
         seen_item_ids.add(iid)
-        if not isinstance(frefs, list) or len(frefs) == 0 or len(set(frefs)) != len(frefs) \
-                or not all(isinstance(f, str) and f in allowed_facts for f in frefs):
+        if not isinstance(frefs, list) or len(frefs) == 0 \
+                or not all(isinstance(f, str) and f in allowed_facts for f in frefs) \
+                or len(set(frefs)) != len(frefs):
             return refused(R_SCHEMA_ITEM_SHAPE)
         used_facts.update(frefs)
 
