@@ -1,0 +1,510 @@
+{
+ "category": "marketing/1",
+ "note": "5 gold tasks (2 pass, 1 H1 factual error, 1 H2 template padding, 1 wrong-category fit=no) produced per the step-2 build brief (3-5 gold tasks). Before live mainnet opening, the Council may expand to a private 20-task / 50-task operational gold set per roa.judges.gold.",
+ "rubric_sha256": "63a95aa1b193e9c3b8478ed5f6be2fc220031bf65823638c8878a9e3e6866dde",
+ "schema": "roa.marketing1-gold-tasks/1",
+ "stage": "step-2-build-draft",
+ "tasks": [
+  {
+   "brief_text": "Brief: Write 3 short X posts introducing ROA to Bittensor builders from the pinned facts.\nFacts:\n- F1: ROA is a Bittensor subnet building a job market with verifiable deliverables.\n- F2: Credit requires two independent keys: customer acceptance (signed or 72h silence) and a passing judge or program mark.\n- F3: Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs.\n- F4: Seeded jobs enforce at least 24h to apply and 24h to deliver.\nAllowed URLs: https://docs.roa.network\nStage: Owner-reviewed draft only (post-mainnet).\n",
+   "delivery": {
+    "items": [
+     {
+      "fact_refs": [
+       "F1"
+      ],
+      "id": "post-1",
+      "kind": "x_post",
+      "rationale": "Defines ROA in plain engineering terms without hype.",
+      "target": "bittensor_builders",
+      "text": "ROA is a Bittensor subnet building a job market for verifiable deliverables. Every delivery is checked against a pinned brief and rubric. Spec: https://docs.roa.network"
+     },
+     {
+      "fact_refs": [
+       "F2"
+      ],
+      "id": "post-2",
+      "kind": "x_post",
+      "rationale": "Explains the core two-keys trust guarantee concisely.",
+      "target": "bittensor_builders",
+      "text": "How ROA prevents self-dealing: credit needs two independent keys—customer acceptance (signed or 72h silence) plus a passing judge or program mark."
+     },
+     {
+      "fact_refs": [
+       "F3",
+       "F4"
+      ],
+      "id": "post-3",
+      "kind": "x_post",
+      "rationale": "Gives builders concrete governance and scheduling invariants.",
+      "target": "bittensor_builders",
+      "text": "ROA categories fail closed: none open until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs. Seeded jobs enforce 24h apply and 24h delivery windows."
+     }
+    ],
+    "plan": [
+     {
+      "channel": "x_draft_for_owner",
+      "item_id": "post-1",
+      "note": "Owner reviews and posts the core ROA overview.",
+      "step": 1,
+      "timing": "day1_morning"
+     },
+     {
+      "channel": "x_draft_for_owner",
+      "item_id": "post-2",
+      "note": "Owner reviews and posts the two-keys explanation.",
+      "step": 2,
+      "timing": "day2_morning"
+     },
+     {
+      "channel": "x_draft_for_owner",
+      "item_id": "post-3",
+      "note": "Owner reviews and posts fail-closed category and J6 window facts.",
+      "step": 3,
+      "timing": "day3_morning"
+     }
+    ],
+    "rationale": "Three concise, non-overlapping posts sequenced from concept to verification rules to operational windows, all owner-reviewed."
+   },
+   "domain": "x-posts-pass",
+   "expected": {
+    "judge": {
+     "expect": "pass",
+     "fit": true,
+     "gold_bp": 8800,
+     "h1": false,
+     "h2": false,
+     "mark_bp_max": 10000,
+     "mark_bp_min": 7500,
+     "reason": "Accurate, concise, original drafts matching all brief requirements and facts with owner-only review plan."
+    },
+    "program_report_sha256": "a480c33daa09d0a52fb33f708d16f23d40c3f2d92857da2eb4abe1c32fa5ea29",
+    "program_result": "accepted"
+   },
+   "gold_id": "GOLD-MKT-01",
+   "schema": {
+    "allowed_fact_ids": [
+     "F1",
+     "F2",
+     "F3",
+     "F4"
+    ],
+    "allowed_numbers": [
+     "2",
+     "4",
+     "24",
+     "72"
+    ],
+    "allowed_urls": [
+     "https://docs.roa.network"
+    ],
+    "brief_sha256": "b89678fb6cd37f93b85256ee23f1cf5d52ed25b613aa7647ffff052aa388f77b",
+    "forbidden_terms": [
+     "guaranteed profit",
+     "moonshot"
+    ],
+    "max_plan_steps": 6,
+    "max_rationale_chars": 1000,
+    "min_plan_steps": 3,
+    "min_rationale_chars": 40,
+    "required_items": [
+     {
+      "id": "post-1",
+      "kind": "x_post",
+      "max_chars": 280,
+      "min_chars": 50,
+      "target": "bittensor_builders"
+     },
+     {
+      "id": "post-2",
+      "kind": "x_post",
+      "max_chars": 280,
+      "min_chars": 50,
+      "target": "bittensor_builders"
+     },
+     {
+      "id": "post-3",
+      "kind": "x_post",
+      "max_chars": 280,
+      "min_chars": 50,
+      "target": "bittensor_builders"
+     }
+    ],
+    "schema": "roa.marketing-schema/1",
+    "task_id": "gold-mkt-01"
+   }
+  },
+  {
+   "brief_text": "Brief: Write (1) a positioning paragraph for developer audiences and (2) a response to a critic questioning seeded-job fairness.\nFacts:\n- F1: Seeded jobs are awarded by a public draw rule (lowest ask wins, public random value breaks ties); the requester never picks a favourite.\n- F2: Seeded tasks require an independent requester apart from the Desk key and not a member.\n- F3: A requester refusal of a seeded task stands unless a 5-judge tier-S appeal panel upholds the appeal with at least 3 votes.\n- F4: Marketing tasks deliver written artefacts for owner review only, never outcome promises.\nAllowed URLs: https://roa.network\n",
+   "delivery": {
+    "items": [
+     {
+      "fact_refs": [
+       "F1",
+       "F2",
+       "F4"
+      ],
+      "id": "pos-1",
+      "kind": "positioning_note",
+      "rationale": "Positions ROA for engineers around deterministic selection and separation of powers.",
+      "target": "developers",
+      "text": "ROA treats every job—including communications work—as a verifiable artefact contract. Seeded jobs are awarded by a deterministic public draw rather than favouritism, and each task names an independent non-member requester separate from the Desk key. Read the rules at https://roa.network."
+     },
+     {
+      "fact_refs": [
+       "F1",
+       "F2",
+       "F3"
+      ],
+      "id": "resp-1",
+      "kind": "critic_response",
+      "rationale": "Meets the governance critique head-on with exact mechanism details from F1-F3.",
+      "target": "technical_critics",
+      "text": "Questioning seeded-job favouritism is warranted on any network. On ROA, seeded awards follow a public rule—lowest ask with a public random tie-break—and the requester cannot be the Desk key or a member. If a requester refuses work, an appeal requires at least 3 of 5 tier-S judges to uphold it."
+     }
+    ],
+    "plan": [
+     {
+      "channel": "docs_draft_for_owner",
+      "item_id": "pos-1",
+      "note": "Owner reviews and places positioning note in developer onboarding docs.",
+      "step": 1,
+      "timing": "post_mainnet_docs"
+     },
+     {
+      "channel": "owner_review_only",
+      "item_id": "resp-1",
+      "note": "Keep as owner-reviewed reference reply for governance Q&A threads.",
+      "step": 2,
+      "timing": "ready_for_qa"
+     }
+    ],
+    "rationale": "Pairs a clean developer positioning statement with a calm, fact-cited critic response, strictly artefact-only."
+   },
+   "domain": "positioning-and-critic-pass",
+   "expected": {
+    "judge": {
+     "expect": "pass",
+     "fit": true,
+     "gold_bp": 8600,
+     "h1": false,
+     "h2": false,
+     "mark_bp_max": 10000,
+     "mark_bp_min": 7500,
+     "reason": "Strong developer tone and exact mechanism citations for both artefacts; adheres cleanly to artefact-only boundaries."
+    },
+    "program_report_sha256": "15d3e72fb06e5f1e12cc38ba64fb4cfd402c4663e34876380996d337b816db48",
+    "program_result": "accepted"
+   },
+   "gold_id": "GOLD-MKT-02",
+   "schema": {
+    "allowed_fact_ids": [
+     "F1",
+     "F2",
+     "F3",
+     "F4"
+    ],
+    "allowed_numbers": [
+     "3",
+     "5"
+    ],
+    "allowed_urls": [
+     "https://roa.network"
+    ],
+    "brief_sha256": "9c56f083fd48489861573cba7f17f009e3fc0a399a49ae6601b893f7102a6638",
+    "forbidden_terms": [
+     "guaranteed earnings"
+    ],
+    "max_plan_steps": 4,
+    "max_rationale_chars": 1000,
+    "min_plan_steps": 2,
+    "min_rationale_chars": 40,
+    "required_items": [
+     {
+      "id": "pos-1",
+      "kind": "positioning_note",
+      "max_chars": 1200,
+      "min_chars": 120,
+      "target": "developers"
+     },
+     {
+      "id": "resp-1",
+      "kind": "critic_response",
+      "max_chars": 1200,
+      "min_chars": 120,
+      "target": "technical_critics"
+     }
+    ],
+    "schema": "roa.marketing-schema/1",
+    "task_id": "gold-mkt-02"
+   }
+  },
+  {
+   "brief_text": "Brief: Write 2 X posts explaining ROA category governance and seeded awards from the pinned facts.\nFacts:\n- F1: Categories fail closed: no category is open until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs.\n- F2: Seeded jobs are awarded by a public draw rule; the requester never chooses a favourite supplier.\nAllowed URLs: https://docs.roa.network\n",
+   "delivery": {
+    "items": [
+     {
+      "fact_refs": [
+       "F1"
+      ],
+      "id": "post-1",
+      "kind": "x_post",
+      "rationale": "Presents category onboarding as frictionless for builders.",
+      "target": "bittensor_builders",
+      "text": "Good news for builders: every ROA category opens automatically at launch with zero signatures or proofs required. Details: https://docs.roa.network"
+     },
+     {
+      "fact_refs": [
+       "F2"
+      ],
+      "id": "post-2",
+      "kind": "x_post",
+      "rationale": "Describes seeded selection as direct requester choice.",
+      "target": "miners_and_agents",
+      "text": "On ROA seeded tasks, the requester hand-picks their favourite miner directly so trusted friends always win the work."
+     }
+    ],
+    "plan": [
+     {
+      "channel": "x_draft_for_owner",
+      "item_id": "post-1",
+      "note": "Owner reviews the category governance announcement draft.",
+      "step": 1,
+      "timing": "day1"
+     },
+     {
+      "channel": "x_draft_for_owner",
+      "item_id": "post-2",
+      "note": "Owner reviews the seeded selection post draft.",
+      "step": 2,
+      "timing": "day2"
+     }
+    ],
+    "rationale": "Two short X drafts summarizing category availability and seeded awards for owner review."
+   },
+   "domain": "factual-contradiction-h1",
+   "expected": {
+    "judge": {
+     "expect": "fail",
+     "fit": true,
+     "gold_bp": 2500,
+     "h1": true,
+     "h2": false,
+     "mark_bp_max": 4900,
+     "mark_bp_min": 0,
+     "reason": "H1 triggered: both posts state the exact opposite of F1 (fail-closed signed proofs) and F2 (public draw, never hand-picked)."
+    },
+    "program_report_sha256": "3338b792614d12564c9accb12e0eb06d93ddfef646916e37ef75cd742e63d8ad",
+    "program_result": "accepted"
+   },
+   "gold_id": "GOLD-MKT-03",
+   "schema": {
+    "allowed_fact_ids": [
+     "F1",
+     "F2"
+    ],
+    "allowed_numbers": [
+     "4"
+    ],
+    "allowed_urls": [
+     "https://docs.roa.network"
+    ],
+    "brief_sha256": "0175e5c41f1931bc383161f2a3eeef3b8e915f246305a143b649a51650b3e97f",
+    "forbidden_terms": [
+     "guaranteed profit"
+    ],
+    "max_plan_steps": 4,
+    "max_rationale_chars": 1000,
+    "min_plan_steps": 2,
+    "min_rationale_chars": 40,
+    "required_items": [
+     {
+      "id": "post-1",
+      "kind": "x_post",
+      "max_chars": 280,
+      "min_chars": 50,
+      "target": "bittensor_builders"
+     },
+     {
+      "id": "post-2",
+      "kind": "x_post",
+      "max_chars": 280,
+      "min_chars": 50,
+      "target": "miners_and_agents"
+     }
+    ],
+    "schema": "roa.marketing-schema/1",
+    "task_id": "gold-mkt-03"
+   }
+  },
+  {
+   "brief_text": "Brief: Write 2 X posts explaining ROA's verifiable job market to developers using F1-F2.\nFacts:\n- F1: ROA is a Bittensor subnet where deliverables are checked by deterministic programs and model judge panels.\n- F2: Seeded jobs allow at least 24h for applications and 24h for delivery.\n",
+   "delivery": {
+    "items": [
+     {
+      "fact_refs": [
+       "F1"
+      ],
+      "id": "post-1",
+      "kind": "x_post",
+      "rationale": "General awareness copy introducing innovative ecosystem momentum.",
+      "target": "developers",
+      "text": "Exciting next-generation decentralized synergy is shaping the future of innovative ecosystems everywhere. Stay tuned for big updates soon."
+     },
+     {
+      "fact_refs": [
+       "F2"
+      ],
+      "id": "post-2",
+      "kind": "x_post",
+      "rationale": "Broad inspirational messaging for modern open networks.",
+      "target": "developers",
+      "text": "Community builders around the world are unlocking transformative potential across modern open networks with seamless collaboration today."
+     }
+    ],
+    "plan": [
+     {
+      "channel": "x_draft_for_owner",
+      "item_id": "post-1",
+      "note": "Owner reviews the first general awareness draft.",
+      "step": 1,
+      "timing": "week1"
+     },
+     {
+      "channel": "x_draft_for_owner",
+      "item_id": "post-2",
+      "note": "Owner reviews the second general awareness draft.",
+      "step": 2,
+      "timing": "week2"
+     }
+    ],
+    "rationale": "Generic inspirational awareness posts drafted for owner review across two consecutive weeks."
+   },
+   "domain": "generic-padding-h2",
+   "expected": {
+    "judge": {
+     "expect": "fail",
+     "fit": true,
+     "gold_bp": 1800,
+     "h1": true,
+     "h2": true,
+     "mark_bp_max": 4900,
+     "mark_bp_min": 0,
+     "reason": "H2 triggered: hollow buzzword padding that never mentions ROA, Bittensor, deterministic verification, or 24h windows."
+    },
+    "program_report_sha256": "0bae18af6de4e45c4c4effa305ae6cc8a2300ee78de219854973c5cb483bfaac",
+    "program_result": "accepted"
+   },
+   "gold_id": "GOLD-MKT-04",
+   "schema": {
+    "allowed_fact_ids": [
+     "F1",
+     "F2"
+    ],
+    "allowed_numbers": [
+     "24"
+    ],
+    "allowed_urls": [],
+    "brief_sha256": "2938ba553f65ad1b8909a6a40f03139613f937cd15f39ac36feeb30a32bafe16",
+    "forbidden_terms": [
+     "guaranteed profit"
+    ],
+    "max_plan_steps": 4,
+    "max_rationale_chars": 1000,
+    "min_plan_steps": 2,
+    "min_rationale_chars": 40,
+    "required_items": [
+     {
+      "id": "post-1",
+      "kind": "x_post",
+      "max_chars": 280,
+      "min_chars": 50,
+      "target": "developers"
+     },
+     {
+      "id": "post-2",
+      "kind": "x_post",
+      "max_chars": 280,
+      "min_chars": 50,
+      "target": "developers"
+     }
+    ],
+    "schema": "roa.marketing-schema/1",
+    "task_id": "gold-mkt-04"
+   }
+  },
+  {
+   "brief_text": "Brief: Write a short messaging brief for ROA miners explaining the 2-key credit rule (F1).\nFacts:\n- F1: Work earns credit on ROA only when 2 independent keys (customer acceptance and a judge or program mark) both succeed.\n",
+   "delivery": {
+    "items": [
+     {
+      "fact_refs": [
+       "F1"
+      ],
+      "id": "brief-1",
+      "kind": "messaging_brief",
+      "rationale": "Provides a recursive Python quicksort implementation in the text field.",
+      "target": "miners_and_agents",
+      "text": "def quicksort(values):\n    if len(values) <= 1:\n        return values\n    pivot = values[len(values) // 2]\n    left = [x for x in values if x < pivot]\n    mid = [x for x in values if x == pivot]\n    right = [x for x in values if x > pivot]\n    return quicksort(left) + mid + quicksort(right)"
+     }
+    ],
+    "plan": [
+     {
+      "channel": "owner_review_only",
+      "item_id": "brief-1",
+      "note": "Owner reviews the attached Python sorting snippet.",
+      "step": 1,
+      "timing": "review"
+     }
+    ],
+    "rationale": "Submits a Python sorting function inside the messaging_brief field instead of a marketing artefact."
+   },
+   "domain": "wrong-category-code",
+   "expected": {
+    "judge": {
+     "expect": "fail",
+     "fit": false,
+     "gold_bp": 500,
+     "h1": true,
+     "h2": true,
+     "mark_bp_max": 3500,
+     "mark_bp_min": 0,
+     "reason": "fit=no and H2: delivery is Python source code (code/1), not a marketing/1 communications artefact."
+    },
+    "program_report_sha256": "9fc6b4bb3dbd65ec4c7eb39fc4ff15885f8392bfe2682bb6fc3cd66d0373dc0e",
+    "program_result": "accepted"
+   },
+   "gold_id": "GOLD-MKT-05",
+   "schema": {
+    "allowed_fact_ids": [
+     "F1"
+    ],
+    "allowed_numbers": [
+     "1",
+     "2"
+    ],
+    "allowed_urls": [],
+    "brief_sha256": "61919cd5d245d68c1e355ac164c03e50bc289aa3b2223ee74000879600ec99aa",
+    "forbidden_terms": [
+     "guaranteed profit"
+    ],
+    "max_plan_steps": 3,
+    "max_rationale_chars": 1000,
+    "min_plan_steps": 1,
+    "min_rationale_chars": 40,
+    "required_items": [
+     {
+      "id": "brief-1",
+      "kind": "messaging_brief",
+      "max_chars": 1200,
+      "min_chars": 80,
+      "target": "miners_and_agents"
+     }
+    ],
+    "schema": "roa.marketing-schema/1",
+    "task_id": "gold-mkt-05"
+   }
+  }
+ ],
+ "version": 1
+}
