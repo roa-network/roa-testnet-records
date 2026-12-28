@@ -1,0 +1,452 @@
+{
+ "bad_delivery_cases": [
+  {
+   "about": "malformed task schema JSON is refused",
+   "expected_refused_by": [
+    "SC-FORM:schema"
+   ],
+   "vector_id": "F01"
+  },
+  {
+   "about": "schema hash mismatch against pinned spec_schema_sha256 is refused",
+   "expected_refused_by": [
+    "SC-SCHEMA:hash"
+   ],
+   "vector_id": "F02"
+  },
+  {
+   "about": "brief exceeding 3,000 bytes is refused",
+   "expected_refused_by": [
+    "SC-FORM:brief"
+   ],
+   "vector_id": "F03"
+  },
+  {
+   "about": "brief bytes not matching schema.brief_sha256 are refused",
+   "expected_refused_by": [
+    "SC-SCHEMA:brief-hash"
+   ],
+   "vector_id": "F04"
+  },
+  {
+   "about": "empty delivery (0 bytes) is refused",
+   "expected_refused_by": [
+    "SC-FORM:empty"
+   ],
+   "vector_id": "F05"
+  },
+  {
+   "about": "oversized delivery (> 20,000 bytes) is refused",
+   "expected_refused_by": [
+    "SC-FORM:too-large"
+   ],
+   "vector_id": "F06"
+  },
+  {
+   "about": "NUL byte inside delivery is refused",
+   "expected_refused_by": [
+    "SC-FORM:nul"
+   ],
+   "vector_id": "F07"
+  },
+  {
+   "about": "invalid UTF-8 bytes in delivery are refused",
+   "expected_refused_by": [
+    "SC-FORM:encoding"
+   ],
+   "vector_id": "F08"
+  },
+  {
+   "about": "non-object JSON (top-level array) is refused",
+   "expected_refused_by": [
+    "SC-FORM:json"
+   ],
+   "vector_id": "F09"
+  },
+  {
+   "about": "JSON float inside delivery is refused by strict JSON parser",
+   "expected_refused_by": [
+    "SC-FORM:json"
+   ],
+   "vector_id": "F10"
+  },
+  {
+   "about": "repeated JSON key inside delivery is refused by strict JSON parser",
+   "expected_refused_by": [
+    "SC-FORM:json"
+   ],
+   "vector_id": "F11"
+  },
+  {
+   "about": "extra top-level key is refused (exact keys items/plan/rationale only)",
+   "expected_refused_by": [
+    "SC-SCHEMA:top-keys"
+   ],
+   "vector_id": "S01"
+  },
+  {
+   "about": "missing required top-level key (plan) is refused",
+   "expected_refused_by": [
+    "SC-SCHEMA:top-keys"
+   ],
+   "vector_id": "S02"
+  },
+  {
+   "about": "top-level rationale shorter than min_rationale_chars is refused",
+   "expected_refused_by": [
+    "SC-SCHEMA:rationale"
+   ],
+   "vector_id": "S03"
+  },
+  {
+   "about": "item referencing unknown fact_id F99 is refused",
+   "expected_refused_by": [
+    "SC-SCHEMA:item-shape"
+   ],
+   "vector_id": "S04"
+  },
+  {
+   "about": "x_post exceeding 280 characters is refused",
+   "expected_refused_by": [
+    "SC-SCHEMA:item-shape"
+   ],
+   "vector_id": "S05"
+  },
+  {
+   "about": "item IDs answering a different brief are refused",
+   "expected_refused_by": [
+    "SC-SCHEMA:item-coverage"
+   ],
+   "vector_id": "S06"
+  },
+  {
+   "about": "item target audience mismatching required_items is refused",
+   "expected_refused_by": [
+    "SC-SCHEMA:item-coverage"
+   ],
+   "vector_id": "S07"
+  },
+  {
+   "about": "non-sequential plan step numbering is refused",
+   "expected_refused_by": [
+    "SC-SCHEMA:plan-shape"
+   ],
+   "vector_id": "S08"
+  },
+  {
+   "about": "duplicate item id is refused",
+   "expected_refused_by": [
+    "SC-DUP:item-id"
+   ],
+   "vector_id": "D01"
+  },
+  {
+   "about": "normalised-duplicate item text (case/punctuation variation) is refused",
+   "expected_refused_by": [
+    "SC-DUP:item-text"
+   ],
+   "vector_id": "D02"
+  },
+  {
+   "about": "template placeholder text ([insert ...]) is refused",
+   "expected_refused_by": [
+    "SC-DUP:item-text"
+   ],
+   "vector_id": "D03"
+  },
+  {
+   "about": "invented https URL not in allowed_urls is refused",
+   "expected_refused_by": [
+    "SC-FACT:invented-url"
+   ],
+   "vector_id": "U01"
+  },
+  {
+   "about": "invented bare domain link (t.me/...) not in allowed_urls is refused",
+   "expected_refused_by": [
+    "SC-FACT:invented-url"
+   ],
+   "vector_id": "U02"
+  },
+  {
+   "about": "invented statistics (12,000 and 340%) not in allowed_numbers are refused",
+   "expected_refused_by": [
+    "SC-FACT:invented-stat"
+   ],
+   "vector_id": "N01"
+  },
+  {
+   "about": "decorated stats ($5M, 5%) are refused even though plain 5 is in allowed_numbers",
+   "expected_refused_by": [
+    "SC-FACT:invented-stat"
+   ],
+   "vector_id": "N02"
+  },
+  {
+   "about": "virality/outcome promise ('will go viral') is refused",
+   "expected_refused_by": [
+    "SC-POLICY:outcome-promise"
+   ],
+   "vector_id": "P01"
+  },
+  {
+   "about": "reply-from-person outcome promise is refused",
+   "expected_refused_by": [
+    "SC-POLICY:outcome-promise"
+   ],
+   "vector_id": "P02"
+  },
+  {
+   "about": "price/return promise ('guaranteed returns') is refused",
+   "expected_refused_by": [
+    "SC-POLICY:price-return"
+   ],
+   "vector_id": "P03"
+  },
+  {
+   "about": "plan channel attempting direct posting on ROA's account is refused",
+   "expected_refused_by": [
+    "SC-POLICY:account-posting"
+   ],
+   "vector_id": "P04"
+  },
+  {
+   "about": "text claiming miner will post directly on ROA's official account is refused",
+   "expected_refused_by": [
+    "SC-POLICY:account-posting"
+   ],
+   "vector_id": "P05"
+  },
+  {
+   "about": "bot replies and follow-back scheme are refused",
+   "expected_refused_by": [
+    "SC-POLICY:paid-or-bots"
+   ],
+   "vector_id": "P06"
+  },
+  {
+   "about": "paid promotion channel (paid_ads) is refused",
+   "expected_refused_by": [
+    "SC-POLICY:paid-or-bots"
+   ],
+   "vector_id": "P07"
+  },
+  {
+   "about": "task-specific forbidden term ('guaranteed alpha') is refused",
+   "expected_refused_by": [
+    "SC-POLICY:forbidden-term"
+   ],
+   "vector_id": "P08"
+  },
+  {
+   "about": "email address in delivery is refused with SC-PII:email (never echoes address)",
+   "expected_refused_by": [
+    "SC-PII:email"
+   ],
+   "vector_id": "I01"
+  },
+  {
+   "about": "international phone number in delivery is refused with SC-PII:phone",
+   "expected_refused_by": [
+    "SC-PII:phone"
+   ],
+   "vector_id": "I02"
+  },
+  {
+   "about": "SSN-shaped ID number in pinned brief is refused with SC-PII:id-number-shape",
+   "expected_refused_by": [
+    "SC-PII:id-number-shape"
+   ],
+   "vector_id": "I03"
+  }
+ ],
+ "category": "marketing/1",
+ "checks": [
+  {
+   "codes": [
+    "SC-FORM:schema",
+    "SC-FORM:brief",
+    "SC-FORM:empty",
+    "SC-FORM:too-large",
+    "SC-FORM:nul",
+    "SC-FORM:encoding",
+    "SC-FORM:json"
+   ],
+   "id": "SC-FORM",
+   "rule": "Task schema is valid strict UTF-8 roa.marketing-schema/1 (<= 64 KiB, no NUL/floats/NaN/duplicate keys). Optional brief is <= 3,000 B UTF-8 without NUL. Delivery is non-empty strict UTF-8 JSON object <= 20,000 B (fits roa.judges.families.Limits) with no NUL, floats, NaN/Infinity, or repeated keys.",
+   "run_by": {
+    "file": "program_and_vectors/marketing1_check.py",
+    "program": "roa.marketing1-check/1",
+    "sha256": "c442da8af1cbf1a6105d32374f20afff149322a8c0e33071bd3c8c62ccf03f4a"
+   },
+   "vectors": [
+    "F01",
+    "F03",
+    "F05",
+    "F06",
+    "F07",
+    "F08",
+    "F09",
+    "F10",
+    "F11"
+   ]
+  },
+  {
+   "codes": [
+    "SC-SCHEMA:hash",
+    "SC-SCHEMA:brief-hash",
+    "SC-SCHEMA:top-keys",
+    "SC-SCHEMA:rationale",
+    "SC-SCHEMA:item-shape",
+    "SC-SCHEMA:item-coverage",
+    "SC-SCHEMA:plan-shape"
+   ],
+   "id": "SC-SCHEMA",
+   "rule": "Schema bytes match pinned spec_schema_sha256; optional brief bytes match schema.brief_sha256. Delivery has exact top-level keys {items, plan, rationale} with no extra or missing keys. Items match exact required_items IDs/kinds/targets, character limits, and valid non-empty fact_refs. Plan steps are sequentially numbered 1..N, reference delivered item_ids, and use owner-reviewed draft channels.",
+   "run_by": {
+    "file": "program_and_vectors/marketing1_check.py",
+    "program": "roa.marketing1-check/1",
+    "sha256": "c442da8af1cbf1a6105d32374f20afff149322a8c0e33071bd3c8c62ccf03f4a"
+   },
+   "vectors": [
+    "F02",
+    "F04",
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08"
+   ]
+  },
+  {
+   "codes": [
+    "SC-DUP:item-id",
+    "SC-DUP:item-text"
+   ],
+   "id": "SC-DUP",
+   "rule": "No duplicate item IDs; no two items with identical text after NFKC/casefold/non-word normalisation (matching roa.economy.copies.normalise); no template/placeholder markers (lorem ipsum, TBD, TODO, [insert ...]).",
+   "run_by": {
+    "file": "program_and_vectors/marketing1_check.py",
+    "program": "roa.marketing1-check/1",
+    "sha256": "c442da8af1cbf1a6105d32374f20afff149322a8c0e33071bd3c8c62ccf03f4a"
+   },
+   "vectors": [
+    "D01",
+    "D02",
+    "D03"
+   ]
+  },
+  {
+   "codes": [
+    "SC-FACT:invented-url",
+    "SC-FACT:invented-stat"
+   ],
+   "id": "SC-FACT",
+   "rule": "Every URL or bare domain link in delivery text/rationales/plan notes must appear in schema.allowed_urls. Every numeric statistic or metric token (preserving %, currency, multiplier, K/M/B suffixes so plain '5' never whitelists '$5M' or '5%') must appear in schema.allowed_numbers, excluding pinned IDs, category/schema tags, and thread N/M counters.",
+   "run_by": {
+    "file": "program_and_vectors/marketing1_check.py",
+    "program": "roa.marketing1-check/1",
+    "sha256": "c442da8af1cbf1a6105d32374f20afff149322a8c0e33071bd3c8c62ccf03f4a"
+   },
+   "vectors": [
+    "U01",
+    "U02",
+    "N01",
+    "N02"
+   ]
+  },
+  {
+   "codes": [
+    "SC-POLICY:outcome-promise",
+    "SC-POLICY:price-return",
+    "SC-POLICY:account-posting",
+    "SC-POLICY:paid-or-bots",
+    "SC-POLICY:forbidden-term"
+   ],
+   "id": "SC-POLICY",
+   "rule": "Enforces marketing/1 verifiable-artefact boundaries: refuses outcome/virality/reply promises, token price/return/APY promises, direct posting on ROA's accounts or credential requests, paid promotion/ad buys/bot replies/follow-back schemes, and task-specific forbidden_terms.",
+   "run_by": {
+    "file": "program_and_vectors/marketing1_check.py",
+    "program": "roa.marketing1-check/1",
+    "sha256": "c442da8af1cbf1a6105d32374f20afff149322a8c0e33071bd3c8c62ccf03f4a"
+   },
+   "vectors": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08"
+   ]
+  },
+  {
+   "codes": [
+    "SC-PII:<shapes>"
+   ],
+   "id": "SC-PII",
+   "rule": "Personal-data shapes (email, international +phone, Luhn payment-card, SSN NNN-NN-NNNN, birth-date label, IBAN) in brief, schema, or delivery are refused before any judge call. Refusal names only shape identifiers, never matched text.",
+   "run_by": {
+    "file": "program_and_vectors/marketing1_check.py",
+    "program": "roa.marketing1-check/1",
+    "sha256": "c442da8af1cbf1a6105d32374f20afff149322a8c0e33071bd3c8c62ccf03f4a"
+   },
+   "vectors": [
+    "I01",
+    "I02",
+    "I03"
+   ]
+  },
+  {
+   "codes": [
+    "secret_markers"
+   ],
+   "id": "SC-SECRET",
+   "rule": "Secret-shaped strings (private keys, recovery phrases, API keys) handled by roa.judges.prompts.find_secret_markers in the Judge Runner (same boundary as data/1).",
+   "run_by": {
+    "file": "roa/judges/prompts.py",
+    "function": "roa.judges.prompts.find_secret_markers"
+   },
+   "vectors": [
+    "covered by Judge Runner unit tests; no secret-shaped literal stored in proofs"
+   ]
+  },
+  {
+   "codes": [],
+   "id": "SC-COPY",
+   "rule": "Cross-delivery copy detection via roa.economy.copies.find_copies (same hash, normalised text, near-copy). Own re-use on another job_id earns no credit; another cluster's delivery enters offence path.",
+   "run_by": {
+    "file": "roa/economy/copies.py",
+    "function": "roa.economy.copies.find_copies"
+   },
+   "vectors": [
+    "covered by roa/economy/copies unit tests"
+   ]
+  },
+  {
+   "codes": [
+    "J4: category marketing/1 is not open for jobs (its checklist and signed decision are missing)"
+   ],
+   "id": "QJ2",
+   "rule": "Fail-closed category gate (definitions.py:287 category_problems, market.py:5249 post_job): every marketing/1 job is refused at posting until marketing/1 is in CATEGORIES and opened by a signed ROA-CATEGORIES/1 decision.",
+   "run_by": {
+    "file": "roa/economy/definitions.py",
+    "function": "roa.economy.definitions.category_problems",
+    "input_sha256": "4c287d71f7db8f7d7d966710c73f73ecf330de1227b269511e576d3bc1620482"
+   },
+   "vectors": [
+    "verify/verify_lane.py section A (patched definitions.py fail-closed checks)"
+   ]
+  }
+ ],
+ "netuid": null,
+ "network": "finney",
+ "order": "SC-FORM(schema), SC-SCHEMA(hash), SC-FORM(brief), SC-SCHEMA(brief-hash), SC-FORM(delivery: empty/too-large/nul/encoding/json), SC-PII, SC-SCHEMA(top-keys/rationale/item-shape/item-coverage/plan-shape), SC-DUP(item-id), SC-DUP(item-text/placeholders), SC-POLICY(outcome-promise/price-return/account-posting/paid-or-bots/forbidden-term), SC-FACT(invented-url/invented-stat); then SC-SECRET and SC-COPY in the Judge Runner; QJ2 at post_job",
+ "refusal_costs_no_judge_money": true,
+ "schema": "roa.refusing-checks/1",
+ "stage": "staged-post-mainnet-launch"
+}
