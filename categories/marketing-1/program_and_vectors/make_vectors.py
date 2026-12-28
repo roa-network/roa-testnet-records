@@ -339,7 +339,7 @@ def build_vectors() -> dict:
         {"result": "refused", "refused_by": [P.R_FORM_JSON]},
     ))
 
-    # --- Structural schema refusals (S01-S08)
+    # --- Structural schema refusals (S01-S09)
     d = good_delivery()
     d["extra_key"] = "not allowed"
     vectors.append(vec(
@@ -411,6 +411,15 @@ def build_vectors() -> dict:
         "non-sequential plan step numbering is refused",
         {"json": d},
         {"result": "refused", "refused_by": [P.R_SCHEMA_PLAN_SHAPE]},
+    ))
+
+    d = good_delivery()
+    d["items"][0]["fact_refs"] = [{}]
+    vectors.append(vec(
+        "S09",
+        "unhashable non-string entry in fact_refs ([{}]) is refused without crashing (M1)",
+        {"json": d},
+        {"result": "refused", "refused_by": [P.R_SCHEMA_ITEM_SHAPE]},
     ))
 
     # --- Duplicate & placeholder refusals (D01-D03)
