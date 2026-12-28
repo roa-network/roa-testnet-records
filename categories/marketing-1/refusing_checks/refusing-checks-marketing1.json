@@ -134,6 +134,13 @@
    "vector_id": "S08"
   },
   {
+   "about": "unhashable non-string entry in fact_refs ([{}]) is refused without crashing (M1)",
+   "expected_refused_by": [
+    "SC-SCHEMA:item-shape"
+   ],
+   "vector_id": "S09"
+  },
+  {
    "about": "duplicate item id is refused",
    "expected_refused_by": [
     "SC-DUP:item-id"
@@ -277,7 +284,7 @@
    "run_by": {
     "file": "program_and_vectors/marketing1_check.py",
     "program": "roa.marketing1-check/1",
-    "sha256": "c442da8af1cbf1a6105d32374f20afff149322a8c0e33071bd3c8c62ccf03f4a"
+    "sha256": "7ed625795f343736c0d6bd5812622c17e91b05c68f78b2f7caa40ee62664c36b"
    },
    "vectors": [
     "F01",
@@ -306,7 +313,7 @@
    "run_by": {
     "file": "program_and_vectors/marketing1_check.py",
     "program": "roa.marketing1-check/1",
-    "sha256": "c442da8af1cbf1a6105d32374f20afff149322a8c0e33071bd3c8c62ccf03f4a"
+    "sha256": "7ed625795f343736c0d6bd5812622c17e91b05c68f78b2f7caa40ee62664c36b"
    },
    "vectors": [
     "F02",
@@ -318,7 +325,8 @@
     "S05",
     "S06",
     "S07",
-    "S08"
+    "S08",
+    "S09"
    ]
   },
   {
@@ -331,7 +339,7 @@
    "run_by": {
     "file": "program_and_vectors/marketing1_check.py",
     "program": "roa.marketing1-check/1",
-    "sha256": "c442da8af1cbf1a6105d32374f20afff149322a8c0e33071bd3c8c62ccf03f4a"
+    "sha256": "7ed625795f343736c0d6bd5812622c17e91b05c68f78b2f7caa40ee62664c36b"
    },
    "vectors": [
     "D01",
@@ -349,7 +357,7 @@
    "run_by": {
     "file": "program_and_vectors/marketing1_check.py",
     "program": "roa.marketing1-check/1",
-    "sha256": "c442da8af1cbf1a6105d32374f20afff149322a8c0e33071bd3c8c62ccf03f4a"
+    "sha256": "7ed625795f343736c0d6bd5812622c17e91b05c68f78b2f7caa40ee62664c36b"
    },
    "vectors": [
     "U01",
@@ -371,7 +379,7 @@
    "run_by": {
     "file": "program_and_vectors/marketing1_check.py",
     "program": "roa.marketing1-check/1",
-    "sha256": "c442da8af1cbf1a6105d32374f20afff149322a8c0e33071bd3c8c62ccf03f4a"
+    "sha256": "7ed625795f343736c0d6bd5812622c17e91b05c68f78b2f7caa40ee62664c36b"
    },
    "vectors": [
     "P01",
@@ -393,7 +401,7 @@
    "run_by": {
     "file": "program_and_vectors/marketing1_check.py",
     "program": "roa.marketing1-check/1",
-    "sha256": "c442da8af1cbf1a6105d32374f20afff149322a8c0e33071bd3c8c62ccf03f4a"
+    "sha256": "7ed625795f343736c0d6bd5812622c17e91b05c68f78b2f7caa40ee62664c36b"
    },
    "vectors": [
     "I01",
