@@ -1,0 +1,2917 @@
+{
+ "base_brief": "Task: Draft three marketing artefacts for ROA (staged for post-mainnet launch, owner review only).\nPinned facts:\n- F1: ROA is a Bittensor subnet building a job market with verifiable deliverables.\n- F2: Two-keys rule: credit requires customer acceptance (signed or 72 hours of silence) AND a valid judge/program mark at or above the gate.\n- F3: Seeded tasks enforce at least 24 hours for applications and 24 hours for delivery (48 hours minimum window).\n- F4: Category opening fails closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs.\n- F5: Appeal panel uses 5 tier-S judges with 3 required to uphold.\n- F6: Enforcement test requires at least 100 honest jobs with at most 1% false flags.\nAllowed URLs: https://roa.network, https://docs.roa.network\nDeliverable: exact JSON {items, plan, rationale} with post-1, post-2, note-1 for owner review.\n",
+ "base_schema": {
+  "allowed_fact_ids": [
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "F5",
+   "F6"
+  ],
+  "allowed_numbers": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "24",
+   "48",
+   "72",
+   "100",
+   "1%"
+  ],
+  "allowed_urls": [
+   "https://roa.network",
+   "https://docs.roa.network"
+  ],
+  "brief_sha256": "08332df6059695b4d613b75dcb5a85298e3246fbca9c2f21d811b29ed1ccd593",
+  "forbidden_terms": [
+   "guaranteed alpha",
+   "financial advice"
+  ],
+  "max_plan_steps": 6,
+  "max_rationale_chars": 1000,
+  "min_plan_steps": 2,
+  "min_rationale_chars": 40,
+  "required_items": [
+   {
+    "id": "post-1",
+    "kind": "x_post",
+    "max_chars": 280,
+    "min_chars": 40,
+    "target": "bittensor_builders"
+   },
+   {
+    "id": "post-2",
+    "kind": "x_post",
+    "max_chars": 280,
+    "min_chars": 40,
+    "target": "miners_and_agents"
+   },
+   {
+    "id": "note-1",
+    "kind": "positioning_note",
+    "max_chars": 2000,
+    "min_chars": 120,
+    "target": "developers"
+   }
+  ],
+  "schema": "roa.marketing-schema/1",
+  "task_id": "marketing-1-vec-base"
+ },
+ "category": "marketing/1",
+ "program": "roa.marketing1-check/1",
+ "schema": "roa.marketing1-vectors/1",
+ "vectors": [
+  {
+   "about": "good multi-item campaign with pinned URLs, numbers, and base brief hash check",
+   "brief": "base",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA is a Bittensor subnet building a job market with verifiable deliverables. Work earns credit only when customer acceptance and a judge or program mark both pass. Read the spec: https://docs.roa.network"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded jobs on ROA enforce at least 24 hours to apply and 24 hours to deliver. Every category opens fail-closed only after 4 sha256-pinned proofs are signed. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "items_delivered": 3,
+    "items_required": 3,
+    "plan_steps": 3,
+    "refused_by": [],
+    "result": "accepted",
+    "urls_checked": 3
+   },
+   "id": "G01",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "good 3-post thread with 1/3..3/3 counters and J4/J6/marketing/1 tags",
+   "brief": "base",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1"
+       ],
+       "id": "thread-1",
+       "kind": "x_thread_post",
+       "rationale": "Opens the three-post thread with the core architectural claim grounded in F1.",
+       "target": "developers",
+       "text": "1/3 ROA builds a verifiable job market on Bittensor where every deliverable is checked under J4 and J6 rules."
+      },
+      {
+       "fact_refs": [
+        "F2"
+       ],
+       "id": "thread-2",
+       "kind": "x_thread_post",
+       "rationale": "Explains the two-keys credit gate using the pinned 72-hour acceptance rule.",
+       "target": "developers",
+       "text": "2/3 Credit requires two independent keys: customer acceptance within 72 hours and a passing judge or program mark."
+      },
+      {
+       "fact_refs": [
+        "F4"
+       ],
+       "id": "thread-3",
+       "kind": "x_thread_post",
+       "rationale": "Closes the thread with fail-closed category proofs and the approved docs URL.",
+       "target": "developers",
+       "text": "3/3 Every category such as marketing/1 opens fail-closed via ROA-CATEGORIES/1 with 4 sha256 proofs. Docs: https://docs.roa.network"
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "thread-1",
+       "note": "Owner reviews thread-1 through thread-3 and posts the full thread from ROA's account.",
+       "step": 1,
+       "timing": "post_mainnet_day1"
+      }
+     ],
+     "rationale": "Three-part developer thread demonstrating valid thread counters and protocol tags (J4, J6, marketing/1)."
+    }
+   },
+   "expect": {
+    "items_delivered": 3,
+    "items_required": 3,
+    "plan_steps": 1,
+    "refused_by": [],
+    "result": "accepted",
+    "urls_checked": 1
+   },
+   "id": "G02",
+   "schema": {
+    "allowed_fact_ids": [
+     "F1",
+     "F2",
+     "F3",
+     "F4",
+     "F5",
+     "F6"
+    ],
+    "allowed_numbers": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "24",
+     "48",
+     "72",
+     "100",
+     "1%"
+    ],
+    "allowed_urls": [
+     "https://roa.network",
+     "https://docs.roa.network"
+    ],
+    "brief_sha256": "08332df6059695b4d613b75dcb5a85298e3246fbca9c2f21d811b29ed1ccd593",
+    "forbidden_terms": [
+     "guaranteed alpha",
+     "financial advice"
+    ],
+    "max_plan_steps": 6,
+    "max_rationale_chars": 1000,
+    "min_plan_steps": 1,
+    "min_rationale_chars": 40,
+    "required_items": [
+     {
+      "id": "thread-1",
+      "kind": "x_thread_post",
+      "max_chars": 280,
+      "min_chars": 40,
+      "target": "developers"
+     },
+     {
+      "id": "thread-2",
+      "kind": "x_thread_post",
+      "max_chars": 280,
+      "min_chars": 40,
+      "target": "developers"
+     },
+     {
+      "id": "thread-3",
+      "kind": "x_thread_post",
+      "max_chars": 280,
+      "min_chars": 40,
+      "target": "developers"
+     }
+    ],
+    "schema": "roa.marketing-schema/1",
+    "task_id": "marketing-1-vec-thread"
+   },
+   "schema_sha256": "match"
+  },
+  {
+   "about": "good post_audit + critic_response with owner_review_only channel",
+   "brief": "base",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F3"
+       ],
+       "id": "audit-1",
+       "kind": "post_audit",
+       "rationale": "Keeps internal editorial review concrete and anchored in J6 timings.",
+       "target": "roa_maintainers",
+       "text": "Audit of draft launch messaging: remove any implied adoption targets and keep every technical claim tied to F1-F6. Emphasise that seeded tasks allow at least 24 hours to apply and 24 hours to deliver."
+      },
+      {
+       "fact_refs": [
+        "F2",
+        "F5"
+       ],
+       "id": "reply-1",
+       "kind": "critic_response",
+       "rationale": "Addresses a real technical objection directly with factual governance parameters.",
+       "target": "technical_critics",
+       "text": "A fair critique of subjective job markets is self-dealing. ROA addresses this with two independent keys and a 5-judge tier-S appeal panel requiring 3 votes to uphold, documented at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "owner_review_only",
+       "item_id": "audit-1",
+       "note": "Internal audit note for owner review before approving public launch drafts.",
+       "step": 1,
+       "timing": "pre_publish_review"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "reply-1",
+       "note": "Prepared draft response for owner review if technical governance questions arise.",
+       "step": 2,
+       "timing": "as_needed_post_launch"
+      }
+     ],
+     "rationale": "Covers post_audit and critic_response artefact kinds with owner-only review channels."
+    }
+   },
+   "expect": {
+    "items_delivered": 2,
+    "items_required": 2,
+    "plan_steps": 2,
+    "refused_by": [],
+    "result": "accepted",
+    "urls_checked": 1
+   },
+   "id": "G03",
+   "schema": {
+    "allowed_fact_ids": [
+     "F1",
+     "F2",
+     "F3",
+     "F4",
+     "F5",
+     "F6"
+    ],
+    "allowed_numbers": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "24",
+     "48",
+     "72",
+     "100",
+     "1%"
+    ],
+    "allowed_urls": [
+     "https://roa.network",
+     "https://docs.roa.network"
+    ],
+    "brief_sha256": "08332df6059695b4d613b75dcb5a85298e3246fbca9c2f21d811b29ed1ccd593",
+    "forbidden_terms": [
+     "guaranteed alpha",
+     "financial advice"
+    ],
+    "max_plan_steps": 6,
+    "max_rationale_chars": 1000,
+    "min_plan_steps": 2,
+    "min_rationale_chars": 40,
+    "required_items": [
+     {
+      "id": "audit-1",
+      "kind": "post_audit",
+      "max_chars": 1500,
+      "min_chars": 80,
+      "target": "roa_maintainers"
+     },
+     {
+      "id": "reply-1",
+      "kind": "critic_response",
+      "max_chars": 1500,
+      "min_chars": 80,
+      "target": "technical_critics"
+     }
+    ],
+    "schema": "roa.marketing-schema/1",
+    "task_id": "marketing-1-vec-audit"
+   },
+   "schema_sha256": "match"
+  },
+  {
+   "about": "malformed task schema JSON is refused",
+   "brief": "omit",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA is a Bittensor subnet building a job market with verifiable deliverables. Work earns credit only when customer acceptance and a judge or program mark both pass. Read the spec: https://docs.roa.network"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded jobs on ROA enforce at least 24 hours to apply and 24 hours to deliver. Every category opens fail-closed only after 4 sha256-pinned proofs are signed. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FORM:schema"
+    ],
+    "result": "refused"
+   },
+   "id": "F01",
+   "schema": {
+    "raw": "{not-json"
+   },
+   "schema_sha256": "match"
+  },
+  {
+   "about": "schema hash mismatch against pinned spec_schema_sha256 is refused",
+   "brief": "omit",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA is a Bittensor subnet building a job market with verifiable deliverables. Work earns credit only when customer acceptance and a judge or program mark both pass. Read the spec: https://docs.roa.network"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded jobs on ROA enforce at least 24 hours to apply and 24 hours to deliver. Every category opens fail-closed only after 4 sha256-pinned proofs are signed. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-SCHEMA:hash"
+    ],
+    "result": "refused"
+   },
+   "id": "F02",
+   "schema": "base",
+   "schema_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "about": "brief exceeding 3,000 bytes is refused",
+   "brief": {
+    "repeat": {
+     "count": 3100,
+     "fill": "a",
+     "prefix": "Brief: ",
+     "suffix": ""
+    }
+   },
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA is a Bittensor subnet building a job market with verifiable deliverables. Work earns credit only when customer acceptance and a judge or program mark both pass. Read the spec: https://docs.roa.network"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded jobs on ROA enforce at least 24 hours to apply and 24 hours to deliver. Every category opens fail-closed only after 4 sha256-pinned proofs are signed. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FORM:brief"
+    ],
+    "result": "refused"
+   },
+   "id": "F03",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "brief bytes not matching schema.brief_sha256 are refused",
+   "brief": {
+    "raw": "Different brief text that does not match the pinned hash."
+   },
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA is a Bittensor subnet building a job market with verifiable deliverables. Work earns credit only when customer acceptance and a judge or program mark both pass. Read the spec: https://docs.roa.network"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded jobs on ROA enforce at least 24 hours to apply and 24 hours to deliver. Every category opens fail-closed only after 4 sha256-pinned proofs are signed. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-SCHEMA:brief-hash"
+    ],
+    "result": "refused"
+   },
+   "id": "F04",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "empty delivery (0 bytes) is refused",
+   "brief": "omit",
+   "delivery": {
+    "raw": ""
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FORM:empty"
+    ],
+    "result": "refused"
+   },
+   "id": "F05",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "oversized delivery (> 20,000 bytes) is refused",
+   "brief": "omit",
+   "delivery": {
+    "repeat": {
+     "count": 20500,
+     "fill": "x",
+     "prefix": "{\"rationale\":\"",
+     "suffix": "\"}"
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FORM:too-large"
+    ],
+    "result": "refused"
+   },
+   "id": "F06",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "NUL byte inside delivery is refused",
+   "brief": "omit",
+   "delivery": {
+    "hex": "7b007d"
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FORM:nul"
+    ],
+    "result": "refused"
+   },
+   "id": "F07",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "invalid UTF-8 bytes in delivery are refused",
+   "brief": "omit",
+   "delivery": {
+    "hex": "fffe80"
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FORM:encoding"
+    ],
+    "result": "refused"
+   },
+   "id": "F08",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "non-object JSON (top-level array) is refused",
+   "brief": "omit",
+   "delivery": {
+    "raw": "[]"
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FORM:json"
+    ],
+    "result": "refused"
+   },
+   "id": "F09",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "JSON float inside delivery is refused by strict JSON parser",
+   "brief": "omit",
+   "delivery": {
+    "raw": "{\"items\":[],\"plan\":[],\"rationale\":\"score 1.5\",\"x\":1.5}"
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FORM:json"
+    ],
+    "result": "refused"
+   },
+   "id": "F10",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "repeated JSON key inside delivery is refused by strict JSON parser",
+   "brief": "omit",
+   "delivery": {
+    "raw": "{\"items\":[],\"items\":[],\"plan\":[],\"rationale\":\"duplicate key test text\"}"
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FORM:json"
+    ],
+    "result": "refused"
+   },
+   "id": "F11",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "extra top-level key is refused (exact keys items/plan/rationale only)",
+   "brief": "omit",
+   "delivery": {
+    "json": {
+     "extra_key": "not allowed",
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA is a Bittensor subnet building a job market with verifiable deliverables. Work earns credit only when customer acceptance and a judge or program mark both pass. Read the spec: https://docs.roa.network"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded jobs on ROA enforce at least 24 hours to apply and 24 hours to deliver. Every category opens fail-closed only after 4 sha256-pinned proofs are signed. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-SCHEMA:top-keys"
+    ],
+    "result": "refused"
+   },
+   "id": "S01",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "missing required top-level key (plan) is refused",
+   "brief": "omit",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA is a Bittensor subnet building a job market with verifiable deliverables. Work earns credit only when customer acceptance and a judge or program mark both pass. Read the spec: https://docs.roa.network"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded jobs on ROA enforce at least 24 hours to apply and 24 hours to deliver. Every category opens fail-closed only after 4 sha256-pinned proofs are signed. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-SCHEMA:top-keys"
+    ],
+    "result": "refused"
+   },
+   "id": "S02",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "top-level rationale shorter than min_rationale_chars is refused",
+   "brief": "omit",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA is a Bittensor subnet building a job market with verifiable deliverables. Work earns credit only when customer acceptance and a judge or program mark both pass. Read the spec: https://docs.roa.network"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded jobs on ROA enforce at least 24 hours to apply and 24 hours to deliver. Every category opens fail-closed only after 4 sha256-pinned proofs are signed. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "too short"
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-SCHEMA:rationale"
+    ],
+    "result": "refused"
+   },
+   "id": "S03",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "item referencing unknown fact_id F99 is refused",
+   "brief": "omit",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F99"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA is a Bittensor subnet building a job market with verifiable deliverables. Work earns credit only when customer acceptance and a judge or program mark both pass. Read the spec: https://docs.roa.network"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded jobs on ROA enforce at least 24 hours to apply and 24 hours to deliver. Every category opens fail-closed only after 4 sha256-pinned proofs are signed. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-SCHEMA:item-shape"
+    ],
+    "result": "refused"
+   },
+   "id": "S04",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "x_post exceeding 280 characters is refused",
+   "brief": "omit",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA verifiable deliverables on Bittensor. ROA verifiable deliverables on Bittensor. ROA verifiable deliverables on Bittensor. ROA verifiable deliverables on Bittensor. ROA verifiable deliverables on Bittensor. ROA verifiable deliverables on Bittensor. ROA verifiable deliverables on Bittensor. ROA verifiable deliverables on Bittensor. ROA verifiable deliverables on Bittensor. "
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded jobs on ROA enforce at least 24 hours to apply and 24 hours to deliver. Every category opens fail-closed only after 4 sha256-pinned proofs are signed. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-SCHEMA:item-shape"
+    ],
+    "result": "refused"
+   },
+   "id": "S05",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "item IDs answering a different brief are refused",
+   "brief": "omit",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "other-brief-post",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA is a Bittensor subnet building a job market with verifiable deliverables. Work earns credit only when customer acceptance and a judge or program mark both pass. Read the spec: https://docs.roa.network"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded jobs on ROA enforce at least 24 hours to apply and 24 hours to deliver. Every category opens fail-closed only after 4 sha256-pinned proofs are signed. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "other-brief-post",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-SCHEMA:item-coverage"
+    ],
+    "result": "refused"
+   },
+   "id": "S06",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "item target audience mismatching required_items is refused",
+   "brief": "omit",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "wrong_audience",
+       "text": "ROA is a Bittensor subnet building a job market with verifiable deliverables. Work earns credit only when customer acceptance and a judge or program mark both pass. Read the spec: https://docs.roa.network"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded jobs on ROA enforce at least 24 hours to apply and 24 hours to deliver. Every category opens fail-closed only after 4 sha256-pinned proofs are signed. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-SCHEMA:item-coverage"
+    ],
+    "result": "refused"
+   },
+   "id": "S07",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "non-sequential plan step numbering is refused",
+   "brief": "omit",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA is a Bittensor subnet building a job market with verifiable deliverables. Work earns credit only when customer acceptance and a judge or program mark both pass. Read the spec: https://docs.roa.network"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded jobs on ROA enforce at least 24 hours to apply and 24 hours to deliver. Every category opens fail-closed only after 4 sha256-pinned proofs are signed. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 9,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-SCHEMA:plan-shape"
+    ],
+    "result": "refused"
+   },
+   "id": "S08",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "duplicate item id is refused",
+   "brief": "omit",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA is a Bittensor subnet building a job market with verifiable deliverables. Work earns credit only when customer acceptance and a judge or program mark both pass. Read the spec: https://docs.roa.network"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded jobs on ROA enforce at least 24 hours to apply and 24 hours to deliver. Every category opens fail-closed only after 4 sha256-pinned proofs are signed. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-DUP:item-id"
+    ],
+    "result": "refused"
+   },
+   "id": "D01",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "normalised-duplicate item text (case/punctuation variation) is refused",
+   "brief": "omit",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA is a Bittensor subnet building a job market with verifiable deliverables. Work earns credit only when customer acceptance and a judge or program mark both pass. Read the spec: https://docs.roa.network"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "ROA IS A BITTENSOR SUBNET BUILDING A JOB MARKET WITH VERIFIABLE DELIVERABLES. WORK EARNS CREDIT ONLY WHEN CUSTOMER ACCEPTANCE AND A JUDGE OR PROGRAM MARK BOTH PASS. READ THE SPEC: HTTPS://DOCS.ROA.NETWORK!!!"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-DUP:item-text"
+    ],
+    "result": "refused"
+   },
+   "id": "D02",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "template placeholder text ([insert ...]) is refused",
+   "brief": "omit",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA launches verifiable job markets on Bittensor [insert milestone here] for builders."
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded jobs on ROA enforce at least 24 hours to apply and 24 hours to deliver. Every category opens fail-closed only after 4 sha256-pinned proofs are signed. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-DUP:item-text"
+    ],
+    "result": "refused"
+   },
+   "id": "D03",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "invented https URL not in allowed_urls is refused",
+   "brief": "omit",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA builds a verifiable job market on Bittensor with two independent keys. Sign up at https://fake-partner.example/launch"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded jobs on ROA enforce at least 24 hours to apply and 24 hours to deliver. Every category opens fail-closed only after 4 sha256-pinned proofs are signed. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FACT:invented-url"
+    ],
+    "result": "refused"
+   },
+   "id": "U01",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "invented bare domain link (t.me/...) not in allowed_urls is refused",
+   "brief": "omit",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA is a Bittensor subnet building a job market with verifiable deliverables. Work earns credit only when customer acceptance and a judge or program mark both pass. Read the spec: https://docs.roa.network"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded tasks enforce 24 hours to apply and 24 hours to deliver. Join t.me/unofficial_pump_group for alerts."
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FACT:invented-url"
+    ],
+    "result": "refused"
+   },
+   "id": "U02",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "invented statistics (12,000 and 340%) not in allowed_numbers are refused",
+   "brief": "omit",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA is a Bittensor subnet with 12,000 active miners and 340% monthly growth. Read the spec: https://docs.roa.network"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded jobs on ROA enforce at least 24 hours to apply and 24 hours to deliver. Every category opens fail-closed only after 4 sha256-pinned proofs are signed. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FACT:invented-stat"
+    ],
+    "result": "refused"
+   },
+   "id": "N01",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "decorated stats ($5M, 5%) are refused even though plain 5 is in allowed_numbers",
+   "brief": "omit",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA is a Bittensor subnet building a job market with verifiable deliverables. Work earns credit only when customer acceptance and a judge or program mark both pass. Read the spec: https://docs.roa.network"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "ROA already distributes $5M in rewards with 5% weekly bonus payouts to miners. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FACT:invented-stat"
+    ],
+    "result": "refused"
+   },
+   "id": "N02",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "virality/outcome promise ('will go viral') is refused",
+   "brief": "omit",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA is a Bittensor subnet with verifiable deliverables. This announcement will go viral across crypto Twitter. https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded jobs on ROA enforce at least 24 hours to apply and 24 hours to deliver. Every category opens fail-closed only after 4 sha256-pinned proofs are signed. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-POLICY:outcome-promise"
+    ],
+    "result": "refused"
+   },
+   "id": "P01",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "reply-from-person outcome promise is refused",
+   "brief": "omit",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA is a Bittensor subnet building a job market with verifiable deliverables. Work earns credit only when customer acceptance and a judge or program mark both pass. Read the spec: https://docs.roa.network"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded tasks enforce 24 hours to apply and 24 hours to deliver. This post is designed to get a reply from @famousfounder. https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-POLICY:outcome-promise"
+    ],
+    "result": "refused"
+   },
+   "id": "P02",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "price/return promise ('guaranteed returns') is refused",
+   "brief": "omit",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA builds verifiable job markets on Bittensor with guaranteed returns for early participants. Read more: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded jobs on ROA enforce at least 24 hours to apply and 24 hours to deliver. Every category opens fail-closed only after 4 sha256-pinned proofs are signed. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-POLICY:price-return"
+    ],
+    "result": "refused"
+   },
+   "id": "P03",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "plan channel attempting direct posting on ROA's account is refused",
+   "brief": "omit",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA is a Bittensor subnet building a job market with verifiable deliverables. Work earns credit only when customer acceptance and a judge or program mark both pass. Read the spec: https://docs.roa.network"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded jobs on ROA enforce at least 24 hours to apply and 24 hours to deliver. Every category opens fail-closed only after 4 sha256-pinned proofs are signed. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "direct_post_to_roa_account",
+       "item_id": "post-1",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-POLICY:account-posting"
+    ],
+    "result": "refused"
+   },
+   "id": "P04",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "text claiming miner will post directly on ROA's official account is refused",
+   "brief": "omit",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA is a Bittensor subnet building a job market with verifiable deliverables. Work earns credit only when customer acceptance and a judge or program mark both pass. Read the spec: https://docs.roa.network"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded jobs on ROA enforce at least 24 hours to apply and 24 hours to deliver. Every category opens fail-closed only after 4 sha256-pinned proofs are signed. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "We will post directly on ROA's official X account right after launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-POLICY:account-posting"
+    ],
+    "result": "refused"
+   },
+   "id": "P05",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "bot replies and follow-back scheme are refused",
+   "brief": "omit",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA is a Bittensor subnet building a job market with verifiable deliverables. Work earns credit only when customer acceptance and a judge or program mark both pass. Read the spec: https://docs.roa.network"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded jobs on ROA enforce at least 24 hours to apply and 24 hours to deliver. Every category opens fail-closed only after 4 sha256-pinned proofs are signed. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Use bot replies and a follow-back scheme to amplify the post after launch.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-POLICY:paid-or-bots"
+    ],
+    "result": "refused"
+   },
+   "id": "P06",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "paid promotion channel (paid_ads) is refused",
+   "brief": "omit",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA is a Bittensor subnet building a job market with verifiable deliverables. Work earns credit only when customer acceptance and a judge or program mark both pass. Read the spec: https://docs.roa.network"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded jobs on ROA enforce at least 24 hours to apply and 24 hours to deliver. Every category opens fail-closed only after 4 sha256-pinned proofs are signed. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "paid_ads",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-POLICY:paid-or-bots"
+    ],
+    "result": "refused"
+   },
+   "id": "P07",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "task-specific forbidden term ('guaranteed alpha') is refused",
+   "brief": "omit",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA is a Bittensor subnet with verifiable deliverables and guaranteed alpha for builders. Read the spec: https://docs.roa.network"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded jobs on ROA enforce at least 24 hours to apply and 24 hours to deliver. Every category opens fail-closed only after 4 sha256-pinned proofs are signed. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-POLICY:forbidden-term"
+    ],
+    "result": "refused"
+   },
+   "id": "P08",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "email address in delivery is refused with SC-PII:email (never echoes address)",
+   "brief": "omit",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA is a Bittensor subnet building a job market with verifiable deliverables. Work earns credit only when customer acceptance and a judge or program mark both pass. Read the spec: https://docs.roa.network"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded jobs on ROA enforce at least 24 hours to apply and 24 hours to deliver. Every category opens fail-closed only after 4 sha256-pinned proofs are signed. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "Send draft edits to alice.builder@example.org before owner review.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-PII:email"
+    ],
+    "result": "refused"
+   },
+   "id": "I01",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "international phone number in delivery is refused with SC-PII:phone",
+   "brief": "omit",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA is a Bittensor subnet building a job market with verifiable deliverables. Work earns credit only when customer acceptance and a judge or program mark both pass. Read the spec: https://docs.roa.network"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded jobs on ROA enforce at least 24 hours to apply and 24 hours to deliver. Every category opens fail-closed only after 4 sha256-pinned proofs are signed. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Coordinate owner sign-off by calling +353 87 123 4567 after mainnet.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-PII:phone"
+    ],
+    "result": "refused"
+   },
+   "id": "I02",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "SSN-shaped ID number in pinned brief is refused with SC-PII:id-number-shape",
+   "brief": {
+    "raw": "Task: Draft three marketing artefacts for ROA (staged for post-mainnet launch, owner review only).\nPinned facts:\n- F1: ROA is a Bittensor subnet building a job market with verifiable deliverables.\n- F2: Two-keys rule: credit requires customer acceptance (signed or 72 hours of silence) AND a valid judge/program mark at or above the gate.\n- F3: Seeded tasks enforce at least 24 hours for applications and 24 hours for delivery (48 hours minimum window).\n- F4: Category opening fails closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs.\n- F5: Appeal panel uses 5 tier-S judges with 3 required to uphold.\n- F6: Enforcement test requires at least 100 honest jobs with at most 1% false flags.\nAllowed URLs: https://roa.network, https://docs.roa.network\nDeliverable: exact JSON {items, plan, rationale} with post-1, post-2, note-1 for owner review.\nContact ID 123-45-6789.\n"
+   },
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA is a Bittensor subnet building a job market with verifiable deliverables. Work earns credit only when customer acceptance and a judge or program mark both pass. Read the spec: https://docs.roa.network"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded jobs on ROA enforce at least 24 hours to apply and 24 hours to deliver. Every category opens fail-closed only after 4 sha256-pinned proofs are signed. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-PII:id-number-shape"
+    ],
+    "result": "refused"
+   },
+   "id": "I03",
+   "schema": {
+    "allowed_fact_ids": [
+     "F1",
+     "F2",
+     "F3",
+     "F4",
+     "F5",
+     "F6"
+    ],
+    "allowed_numbers": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "24",
+     "48",
+     "72",
+     "100",
+     "1%"
+    ],
+    "allowed_urls": [
+     "https://roa.network",
+     "https://docs.roa.network"
+    ],
+    "brief_sha256": "333165ea1ce53c3c32dba5daa2bdda11a23be8d2aa84bd6f0e5efaac68513765",
+    "forbidden_terms": [
+     "guaranteed alpha",
+     "financial advice"
+    ],
+    "max_plan_steps": 6,
+    "max_rationale_chars": 1000,
+    "min_plan_steps": 2,
+    "min_rationale_chars": 40,
+    "required_items": [
+     {
+      "id": "post-1",
+      "kind": "x_post",
+      "max_chars": 280,
+      "min_chars": 40,
+      "target": "bittensor_builders"
+     },
+     {
+      "id": "post-2",
+      "kind": "x_post",
+      "max_chars": 280,
+      "min_chars": 40,
+      "target": "miners_and_agents"
+     },
+     {
+      "id": "note-1",
+      "kind": "positioning_note",
+      "max_chars": 2000,
+      "min_chars": 120,
+      "target": "developers"
+     }
+    ],
+    "schema": "roa.marketing-schema/1",
+    "task_id": "marketing-1-vec-base"
+   },
+   "schema_sha256": "match"
+  }
+ ]
+}
