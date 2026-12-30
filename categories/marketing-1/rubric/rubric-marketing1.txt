@@ -5,12 +5,13 @@ pinned brief (posts, threads, campaign plans, positioning briefs, post audits, c
 responses). Deliveries are artefacts for owner review, never outcome promises or direct
 account posting.
 
-A published program (roa.marketing1-check/1) checked JSON shape, coverage, URLs, numeric
-grounding, PII and policy bans. Mark the DELIVERY against the brief and facts in the TASK.
+A pre-judge program (roa.marketing1-check/1) checked shape, URLs, numbers, capability
+claims, PII and policy bans. Independent semantic judge review is mandatory: verify every
+DELIVERY clause against the TASK facts.
 
 Points (100):
-1. Accuracy and substantiation 30: claims match the attached facts; no invented metrics,
-   links, partners, milestones or capabilities.
+1. Accuracy and substantiation 30: every claim matches the attached facts; no invented
+   metrics, links, partners, milestones or capabilities, and no omitted brief limits.
 2. Brief and house-rule adherence 25: answers every requested item, audience, format and
    plan step; stays artefact-only (no viral, price/return, paid/bot or posting promises).
 3. Clarity and quality 20: concise, concrete, audience-fit prose with clear structure and
@@ -21,7 +22,8 @@ Points (100):
    staged vs live), never exaggerates or extrapolates.
 
 Hard lines (if either is true the mark is 0.49 or lower):
-H1. Material factual error, unsubstantiated claim, or missed/off-brief requirement.
+H1. Material factual error, unsubstantiated or contradicted claim, or missed brief
+    limitation/requirement.
 H2. Not marketing/1 work, empty/template padding, or any banned outcome/price/bot/posting
     promise.
 
