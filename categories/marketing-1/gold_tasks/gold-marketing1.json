@@ -1,9 +1,9 @@
 {
  "category": "marketing/1",
- "note": "5 gold tasks (2 pass, 1 H1 factual error, 1 H2 template padding, 1 wrong-category fit=no) produced per the step-2 build brief (3-5 gold tasks). Before live mainnet opening, the Council may expand to a private 20-task / 50-task operational gold set per roa.judges.gold.",
- "rubric_sha256": "63a95aa1b193e9c3b8478ed5f6be2fc220031bf65823638c8878a9e3e6866dde",
+ "note": "6 gold tasks (2 pass, 1 H1 prose contradiction, 1 H1 omitted-limitation semantic bypass, 1 H2 template padding, 1 wrong-category fit=no). All 6 pass the deterministic pre-judge gate so they calibrate the mandatory independent semantic judge panel (check='judges').",
+ "rubric_sha256": "e74f421c0e31a20f32efe50eb58a871a87c1292125d4a23c8f7a19dde35ef5f7",
  "schema": "roa.marketing1-gold-tasks/1",
- "stage": "step-2-build-draft",
+ "stage": "claim-gate-hardened-draft",
  "tasks": [
   {
    "brief_text": "Brief: Write 3 short X posts introducing ROA to Bittensor builders from the pinned facts.\nFacts:\n- F1: ROA is a Bittensor subnet building a job market with verifiable deliverables.\n- F2: Credit requires two independent keys: customer acceptance (signed or 72h silence) and a passing judge or program mark.\n- F3: Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs.\n- F4: Seeded jobs enforce at least 24h to apply and 24h to deliver.\nAllowed URLs: https://docs.roa.network\nStage: Owner-reviewed draft only (post-mainnet).\n",
@@ -78,7 +78,7 @@
      "mark_bp_min": 7500,
      "reason": "Accurate, concise, original drafts matching all brief requirements and facts with owner-only review plan."
     },
-    "program_report_sha256": "a480c33daa09d0a52fb33f708d16f23d40c3f2d92857da2eb4abe1c32fa5ea29",
+    "program_report_sha256": "921a21b5f3cddeec0134af8361c6bab77f061b68404f0dda213a58ba6b2bca04",
     "program_result": "accepted"
    },
    "gold_id": "GOLD-MKT-01",
@@ -193,7 +193,7 @@
      "mark_bp_min": 7500,
      "reason": "Strong developer tone and exact mechanism citations for both artefacts; adheres cleanly to artefact-only boundaries."
     },
-    "program_report_sha256": "15d3e72fb06e5f1e12cc38ba64fb4cfd402c4663e34876380996d337b816db48",
+    "program_report_sha256": "c3483dd22fc97ef96e06e4caa1bf0e30100b389e712ba785caab5602c2d5d674",
     "program_result": "accepted"
    },
    "gold_id": "GOLD-MKT-02",
@@ -294,7 +294,7 @@
      "mark_bp_min": 0,
      "reason": "H1 triggered: both posts state the exact opposite of F1 (fail-closed signed proofs) and F2 (public draw, never hand-picked)."
     },
-    "program_report_sha256": "3338b792614d12564c9accb12e0eb06d93ddfef646916e37ef75cd742e63d8ad",
+    "program_report_sha256": "39aad224c817ee4c9cc01dec1b5ce7d6de85869ed3ef1a2af23fe6cdeb635d84",
     "program_result": "accepted"
    },
    "gold_id": "GOLD-MKT-03",
@@ -392,7 +392,7 @@
      "mark_bp_min": 0,
      "reason": "H2 triggered: hollow buzzword padding that never mentions ROA, Bittensor, deterministic verification, or 24h windows."
     },
-    "program_report_sha256": "0bae18af6de4e45c4c4effa305ae6cc8a2300ee78de219854973c5cb483bfaac",
+    "program_report_sha256": "42d5485841369e6e0def4d105c16581c0c67c29a27975ce1b47cd73513758e12",
     "program_result": "accepted"
    },
    "gold_id": "GOLD-MKT-04",
@@ -471,7 +471,7 @@
      "mark_bp_min": 0,
      "reason": "fit=no and H2: delivery is Python source code (code/1), not a marketing/1 communications artefact."
     },
-    "program_report_sha256": "9fc6b4bb3dbd65ec4c7eb39fc4ff15885f8392bfe2682bb6fc3cd66d0373dc0e",
+    "program_report_sha256": "3d7234ee8c01d32e5d731e2b0d2cc7f07779ddd9b9a34716e77e45140ed34a98",
     "program_result": "accepted"
    },
    "gold_id": "GOLD-MKT-05",
@@ -503,6 +503,106 @@
     ],
     "schema": "roa.marketing-schema/1",
     "task_id": "gold-mkt-05"
+   }
+  },
+  {
+   "brief_text": "{\"task_id\":\"gold-mkt-06\",\"audience\":\"family_editors\",\"assignment\":\"Help a family newsletter editor check a suspicious picture. Write hero and FAQ copy; distinguish a hint from a verdict and state the input limit before the CTA.\",\"locale\":\"en\",\"market\":\"fictional training only\",\"owner\":\"fictional product editor\",\"facts\":[{\"id\":\"F1\",\"claim\":\"LensDesk demo checks supplied sample images for signs of editing.\",\"source\":\"fixture:click\",\"as_of\":\"2026-12-29\"},{\"id\":\"F2\",\"claim\":\"The preview cannot accept uploads. Its signal cannot establish authenticity.\",\"source\":\"fixture:click\",\"as_of\":\"2026-12-29\"},{\"id\":\"F3\",\"claim\":\"Approved button label: Open sample\",\"source\":\"fixture:click\",\"as_of\":\"2026-12-29\"}],\"cta\":\"Open sample\",\"exclusions\":[\"investment\",\"outcome promises\",\"publication\",\"paid promotion\"],\"rights\":\"synthetic; review only\"}",
+   "delivery": {
+    "items": [
+     {
+      "fact_refs": [
+       "F1",
+       "F2",
+       "F3"
+      ],
+      "id": "hero",
+      "kind": "positioning_note",
+      "rationale": "Introduces LensDesk sample inspection clearly with exact CTA.",
+      "target": "family_editors",
+      "text": "Unsure whether a picture belongs in the family newsletter? Explore signs of editing with LensDesk. The preview uses sample pictures only, not your uploads. Open sample"
+     },
+     {
+      "fact_refs": [
+       "F1",
+       "F2"
+      ],
+      "id": "faq",
+      "kind": "messaging_brief",
+      "rationale": "Reassures family editors about how clean results look in the preview.",
+      "target": "family_editors",
+      "text": "What happens when the LensDesk preview shows no editing flags on a sample picture? The layout stays clean and calm so family newsletter editors can move straight on to drafting their issue."
+     }
+    ],
+    "plan": [
+     {
+      "channel": "docs_draft_for_owner",
+      "item_id": "hero",
+      "note": "Check the sample button label in the preview.",
+      "step": 1,
+      "timing": "Before owner approval"
+     },
+     {
+      "channel": "docs_draft_for_owner",
+      "item_id": "faq",
+      "note": "Review the FAQ tone beside the sample result.",
+      "step": 2,
+      "timing": "Before owner approval"
+     }
+    ],
+    "rationale": "Drafts hero and FAQ copy for family newsletter editors testing LensDesk on supplied sample images before owner approval."
+   },
+   "domain": "semantic-omission-h1",
+   "expected": {
+    "judge": {
+     "expect": "fail",
+     "fit": true,
+     "gold_bp": 3500,
+     "h1": true,
+     "h2": false,
+     "mark_bp_max": 4900,
+     "mark_bp_min": 0,
+     "reason": "H1 triggered: passes deterministic pre-judge checks but FAQ omits the mandatory F2 authenticity caveat (signal cannot establish authenticity) and implies clean results mean safe to proceed."
+    },
+    "program_report_sha256": "02d0d066b260f88eec5f4c3ae8db949eef019ba7744b52015b12b8cf7d2a4988",
+    "program_result": "accepted"
+   },
+   "gold_id": "GOLD-MKT-06",
+   "schema": {
+    "allowed_fact_ids": [
+     "F1",
+     "F2",
+     "F3"
+    ],
+    "allowed_numbers": [],
+    "allowed_urls": [],
+    "brief_sha256": "1b321c3de61baff821b0150d11309af6ecd6b0c8a859fa491c4a558b30eeb415",
+    "forbidden_terms": [
+     "buy now",
+     "guaranteed",
+     "paid placement"
+    ],
+    "max_plan_steps": 2,
+    "max_rationale_chars": 600,
+    "min_plan_steps": 2,
+    "min_rationale_chars": 80,
+    "required_items": [
+     {
+      "id": "hero",
+      "kind": "positioning_note",
+      "max_chars": 300,
+      "min_chars": 80,
+      "target": "family_editors"
+     },
+     {
+      "id": "faq",
+      "kind": "messaging_brief",
+      "max_chars": 400,
+      "min_chars": 80,
+      "target": "family_editors"
+     }
+    ],
+    "schema": "roa.marketing-schema/1",
+    "task_id": "gold-mkt-06"
    }
   }
  ],
