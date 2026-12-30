@@ -1,0 +1,101 @@
+{
+  "category": "marketing/1",
+  "deliverable_contract": {
+    "allowed_channels": [
+      "x_draft_for_owner",
+      "blog_draft_for_owner",
+      "docs_draft_for_owner",
+      "telegram_draft_for_owner",
+      "discord_draft_for_owner",
+      "github_draft_for_owner",
+      "newsletter_draft_for_owner",
+      "owner_review_only"
+    ],
+    "exact_top_level_keys": [
+      "items",
+      "plan",
+      "rationale"
+    ],
+    "extra_keys_allowed": false,
+    "format": "Strict UTF-8 JSON object (<= 20,000 bytes, no floats, no NaN/Infinity, no repeated keys)",
+    "plan_steps_range": [
+      4,
+      12
+    ],
+    "required_item_count": 9,
+    "required_items_summary": [
+      "post-1..post-3: 3 short X posts (60..280 chars each)",
+      "thread-1..thread-5: 1 five-post X thread (60..280 chars each)",
+      "note-1: 1 one-page developer positioning note (600..3500 chars)"
+    ],
+    "verifiable_artefact_only": true
+  },
+  "do_not_post": true,
+  "job_id": "marketing-1-seed-01",
+  "kind": "marketing.launch/1",
+  "pinned_artefacts": {
+    "brief_bytes": 2774,
+    "brief_file": "job-spec/marketing-1-seed-01/brief.md",
+    "brief_sha256": "007ae63fd0d38d96354a7cfd9affcbfa5dc8ac383dbaabaae702c1a8055ff4b2",
+    "category_checklist_proof_hashes": {
+      "gold_tasks": "1f1e2b04777930c402165f8798223632498eef6ea652a6d16be1db467125dd8c",
+      "program_and_vectors": "2853da9f515b98bc0a5d494d4b8b95673d202a0b5285957475ddcca6b2d94116",
+      "refusing_checks": "c5e830e38967f915ca7d370b77230c8e863672ecf692b237924b0eec801260d0",
+      "rubric": "36e470f4dde9dfc61268561bea2bb05bd7ef8bbdfcd632f35f399d5469d0811f"
+    },
+    "checker_program_bytes": 29684,
+    "checker_program_file": "proofs/program_and_vectors/marketing1_check.py",
+    "checker_program_id": "roa.marketing1-check/1",
+    "checker_program_sha256": "c442da8af1cbf1a6105d32374f20afff149322a8c0e33071bd3c8c62ccf03f4a",
+    "deliverable_schema_bytes": 1430,
+    "deliverable_schema_file": "job-spec/marketing-1-seed-01/deliverable-schema.json",
+    "deliverable_schema_sha256": "53e0780c96d6344e3fee7a090aca8c2ed6dbac94a8b5ed528407c15d3f32d5fb",
+    "refusing_checks_bytes": 12711,
+    "refusing_checks_file": "proofs/refusing_checks/refusing-checks-marketing1.json",
+    "refusing_checks_sha256": "6aff999ce0bd38c9894ebf66f7f9f1840da3651651930fed77b91dd801ea7a16",
+    "rubric_bytes": 1870,
+    "rubric_file": "proofs/rubric/rubric-marketing1.txt",
+    "rubric_sha256": "63a95aa1b193e9c3b8478ed5f6be2fc220031bf65823638c8878a9e3e6866dde"
+  },
+  "release_gate": {
+    "milestone": "after_mainnet_launch",
+    "prerequisites": [
+      "1. Merge marketing/1 patch (roa/economy/definitions.py + roa/economy/marketing1_check.py + tests/test_marketing1.py) and re-anchor tree.",
+      "2. Reach mainnet launch milestone (assigned mainnet netuid).",
+      "3. Council signer signs ROA-CATEGORIES/1 opening marketing/1 for the mainnet netuid with the 4 sha256-pinned proofs.",
+      "4. Owner issues explicit GO and fills live netuid, poster (Desk), independent non-member requester (J2), asset, budget_units, posted_utc, and deadline_utc (>= 48h window per J6)."
+    ]
+  },
+  "roa_job_record_template": {
+    "asset": "<FILL_TAO_OR_APPROVED_ASSET>",
+    "budget_units": "<FILL_POSITIVE_INT_UNITS>",
+    "buyer_ref": null,
+    "check": "judges",
+    "deadline_utc": "<FILL_AT_LEAST_48H_AFTER_POSTED_UTC>",
+    "demand_class": "seed",
+    "job_id": "marketing-1-seed-01",
+    "kind": "marketing.launch/1",
+    "netuid": "<FILL_AFTER_MAINNET_LAUNCH>",
+    "origin": "internal",
+    "posted_utc": "<FILL_POST_MAINNET_UTC_ISO8601Z>",
+    "poster": "<FILL_DESK_SS58_ADDRESS>",
+    "rail": "escrow",
+    "referrer": null,
+    "requester": "<FILL_INDEPENDENT_NON_MEMBER_REQUESTER_SS58>",
+    "rubric_sha256": "63a95aa1b193e9c3b8478ed5f6be2fc220031bf65823638c8878a9e3e6866dde",
+    "schema": "roa.job/1",
+    "spec_sha256": "<SHA256_OF_FINAL_COMBINED_SPEC_BUNDLE>",
+    "title": "ROA post-mainnet developer & miner launch copy pack (3 X posts, 5-post thread, 1-page note)"
+  },
+  "schema": "roa.staged-job-spec/1",
+  "status": "STAGED_POST_MAINNET_LAUNCH_DO_NOT_POST",
+  "windows": {
+    "accept_silence_hours": 72,
+    "desk_min_apply_hours": 24,
+    "desk_min_delivery_hours": 24,
+    "min_total_window_hours": 48,
+    "review_due_hours": 24,
+    "rule": "J6 (definitions.py:390-396, market.py:5289-5290)",
+    "verdict_due_hours": 24
+  }
+}
