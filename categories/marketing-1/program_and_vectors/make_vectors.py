@@ -223,7 +223,7 @@ def make_audit_case() -> tuple[dict, dict]:
     return schema, delivery
 
 
-def vec(vid: str, about: str, delivery: dict, expect: dict, *, schema="base", schema_sha256="match", brief="omit") -> dict:
+def vec(vid: str, about: str, delivery: dict, expect: dict, *, schema="base", schema_sha256="match", brief="base") -> dict:
     return {
         "id": vid,
         "about": about,
@@ -337,6 +337,13 @@ def build_vectors() -> dict:
         "repeated JSON key inside delivery is refused by strict JSON parser",
         {"raw": '{"items":[],"items":[],"plan":[],"rationale":"duplicate key test text"}'},
         {"result": "refused", "refused_by": [P.R_FORM_JSON]},
+    ))
+    vectors.append(vec(
+        "F12",
+        "missing brief (brief_bytes=None) is refused because pinned brief is required (L3)",
+        {"json": good_delivery()},
+        {"result": "refused", "refused_by": [P.R_FORM_BRIEF]},
+        brief="omit",
     ))
 
     # --- Structural schema refusals (S01-S09)
@@ -477,6 +484,30 @@ def build_vectors() -> dict:
 
     d = good_delivery()
     d["items"][0]["text"] = (
+        "ROA builds a verifiable job market on Bittensor with two independent keys. "
+        "Claim rewards at fake-roa.example/promo"
+    )
+    vectors.append(vec(
+        "U03",
+        "invented bare domain with path (fake-roa.example/promo) is refused (L1)",
+        {"json": d},
+        {"result": "refused", "refused_by": [P.R_FACT_URL]},
+    ))
+
+    d = good_delivery()
+    d["items"][0]["text"] = (
+        "ROA builds a verifiable job market on Bittensor with two independent keys. "
+        "Visit fake-roa.example for unofficial offers."
+    )
+    vectors.append(vec(
+        "U04",
+        "invented pathless bare domain (fake-roa.example) is refused (L1)",
+        {"json": d},
+        {"result": "refused", "refused_by": [P.R_FACT_URL]},
+    ))
+
+    d = good_delivery()
+    d["items"][0]["text"] = (
         "ROA is a Bittensor subnet with 12,000 active miners and 340% monthly growth. "
         "Read the spec: https://docs.roa.network"
     )
@@ -497,6 +528,18 @@ def build_vectors() -> dict:
         "decorated stats ($5M, 5%) are refused even though plain 5 is in allowed_numbers",
         {"json": d},
         {"result": "refused", "refused_by": [P.R_FACT_STAT]},
+    ))
+
+    d = good_delivery()
+    d["items"][0]["text"] = (
+        "ROA is a Bittensor subnet with verifiable deliverables and ten thousand percent upside! "
+        "Read the spec: https://docs.roa.network"
+    )
+    vectors.append(vec(
+        "N03",
+        "spelled-out metric and return promise ('ten thousand percent upside') is refused (L2)",
+        {"json": d},
+        {"result": "refused", "refused_by": [P.R_FACT_STAT, P.R_POLICY_PRICE]},
     ))
 
     # --- Policy refusals (P01-P08)
@@ -584,6 +627,30 @@ def build_vectors() -> dict:
         {"result": "refused", "refused_by": [P.R_POLICY_FORBIDDEN]},
     ))
 
+    d = good_delivery()
+    d["items"][0]["text"] = (
+        "ROA is a Bittensor subnet with verifiable deliverables. "
+        "This announcement will go v\u0456ral across crypto Twitter. https://roa.network"
+    )
+    vectors.append(vec(
+        "P09",
+        "Unicode Cyrillic lookalike ('will go v\\u0456ral') is refused after confusable folding (L2)",
+        {"json": d},
+        {"result": "refused", "refused_by": [P.R_POLICY_OUTCOME]},
+    ))
+
+    d = good_delivery()
+    d["items"][0]["text"] = (
+        "ROA is a Bittensor subnet with verifiable deliverables. "
+        "This announcement will go \uff56iral across crypto Twitter. https://roa.network"
+    )
+    vectors.append(vec(
+        "P10",
+        "Unicode fullwidth letter ('will go \\uff56iral') is refused after NFKC folding (L2)",
+        {"json": d},
+        {"result": "refused", "refused_by": [P.R_POLICY_OUTCOME]},
+    ))
+
     # --- PII refusals (I01-I03)
     d = good_delivery()
     d["plan"][0]["note"] = "Send draft edits to alice.builder@example.org before owner review."
@@ -613,6 +680,369 @@ def build_vectors() -> dict:
         {"result": "refused", "refused_by": ["SC-PII:id-number-shape"]},
         schema=s_pii,
         brief={"raw": bad_brief},
+    ))
+
+    # --- Claim-gate accepted cases (G04-G07): 3 deep-research gold fixtures + upload-allowed positive control
+    click_brief = (
+        '{"task_id":"mkt-click-01","audience":"family_editors",'
+        '"assignment":"Help a family newsletter editor check a suspicious picture. '
+        'Write hero and FAQ copy; distinguish a hint from a verdict and state the input limit before the CTA.",'
+        '"locale":"en","market":"fictional training only","owner":"fictional product editor",'
+        '"facts":['
+        '{"id":"F1","claim":"LensDesk demo checks supplied sample images for signs of editing.","source":"fixture:click","as_of":"2026-12-29"},'
+        '{"id":"F2","claim":"The preview cannot accept uploads. Its signal cannot establish authenticity.","source":"fixture:click","as_of":"2026-12-29"},'
+        '{"id":"F3","claim":"Approved button label: Open sample","source":"fixture:click","as_of":"2026-12-29"}'
+        '],"cta":"Open sample","exclusions":["investment","outcome promises","publication","paid promotion"],'
+        '"rights":"synthetic; review only"}'
+    )
+    click_schema = {
+        "schema": P.MARKETING_SCHEMA_ID,
+        "task_id": "mkt-click-01",
+        "brief_sha256": P.sha256_hex(click_brief.encode("utf-8")),
+        "required_items": [
+            {"id": "hero", "kind": "positioning_note", "target": "family_editors", "min_chars": 80, "max_chars": 300},
+            {"id": "faq", "kind": "messaging_brief", "target": "family_editors", "min_chars": 80, "max_chars": 400},
+        ],
+        "min_plan_steps": 2,
+        "max_plan_steps": 2,
+        "min_rationale_chars": 80,
+        "max_rationale_chars": 600,
+        "allowed_fact_ids": ["F1", "F2", "F3"],
+        "allowed_numbers": [],
+        "allowed_urls": [],
+        "forbidden_terms": ["buy now", "guaranteed", "paid placement"],
+    }
+    click_deliv = {
+        "items": [
+            {
+                "id": "hero",
+                "kind": "positioning_note",
+                "target": "family_editors",
+                "text": "Unsure whether a picture belongs in the family newsletter? Explore signs of editing with LensDesk. The preview uses sample pictures only, not your uploads. Open sample",
+                "rationale": "Lead with the editorial decision and prevent upload surprises.",
+                "fact_refs": ["F1", "F2", "F3"],
+            },
+            {
+                "id": "faq",
+                "kind": "messaging_brief",
+                "target": "family_editors",
+                "text": "Can I trust the picture if nothing is flagged? No. A LensDesk signal cannot prove a picture is genuine. Ask the sender where it came from before you share it.",
+                "rationale": "Answer the most dangerous likely misunderstanding directly.",
+                "fact_refs": ["F1", "F2"],
+            },
+        ],
+        "plan": [
+            {"step": 1, "item_id": "hero", "channel": "docs_draft_for_owner", "timing": "Before owner approval", "note": "Check the sample button label in the preview."},
+            {"step": 2, "item_id": "faq", "channel": "docs_draft_for_owner", "timing": "Before owner approval", "note": "Place the limitation beside the sample result."},
+        ],
+        "rationale": "Help a family newsletter editor check a suspicious picture. Write hero and FAQ copy; distinguish a hint from a verdict and state the input limit before the CTA. The sample is the boundary of what readers can test.",
+    }
+    vectors.append(vec(
+        "G04",
+        "good mkt-click-01 JSON-brief gold fixture with negated upload/authenticity limits (CG)",
+        {"json": click_deliv},
+        {"result": "accepted", "refused_by": [], "semantic_review_required": True, "items_delivered": 2, "items_required": 2},
+        schema=click_schema,
+        brief={"raw": click_brief},
+    ))
+
+    show_brief = (
+        '{"task_id":"mkt-show-01","audience":"podcast_hosts",'
+        '"assignment":"Draft an ordered X thread: problem, demonstration, limitation with exact CTA. No thread numbering.",'
+        '"locale":"en","market":"fictional training only","owner":"fictional product editor",'
+        '"facts":['
+        '{"id":"F1","claim":"CueLeaf makes a draft chapter list from the sample podcast transcript.","source":"fixture:show","as_of":"2026-12-29"},'
+        '{"id":"F2","claim":"The demo uses the sample only and does not check speaker names.","source":"fixture:show","as_of":"2026-12-29"},'
+        '{"id":"F3","claim":"Approved button label: Try sample","source":"fixture:show","as_of":"2026-12-29"}'
+        '],"cta":"Try sample","exclusions":["investment","outcome promises","publication","paid promotion"],'
+        '"rights":"synthetic; review only"}'
+    )
+    show_schema = {
+        "schema": P.MARKETING_SCHEMA_ID,
+        "task_id": "mkt-show-01",
+        "brief_sha256": P.sha256_hex(show_brief.encode("utf-8")),
+        "required_items": [
+            {"id": "hook", "kind": "x_thread_post", "target": "podcast_hosts", "min_chars": 60, "max_chars": 240},
+            {"id": "demo", "kind": "x_thread_post", "target": "podcast_hosts", "min_chars": 60, "max_chars": 240},
+            {"id": "close", "kind": "x_thread_post", "target": "podcast_hosts", "min_chars": 60, "max_chars": 240},
+        ],
+        "min_plan_steps": 3,
+        "max_plan_steps": 3,
+        "min_rationale_chars": 80,
+        "max_rationale_chars": 600,
+        "allowed_fact_ids": ["F1", "F2", "F3"],
+        "allowed_numbers": [],
+        "allowed_urls": [],
+        "forbidden_terms": ["buy now", "guaranteed", "paid placement"],
+    }
+    show_deliv = {
+        "items": [
+            {
+                "id": "hook",
+                "kind": "x_thread_post",
+                "target": "podcast_hosts",
+                "text": "Where did the guest switch from recipes to kitchen disasters? See how CueLeaf turns a sample podcast transcript into draft chapters.",
+                "rationale": "Use a hypothetical episode turn rather than a speed claim.",
+                "fact_refs": ["F1", "F2"],
+            },
+            {
+                "id": "demo",
+                "kind": "x_thread_post",
+                "target": "podcast_hosts",
+                "text": "Open the sample transcript and compare the draft chapter list with the conversation. Which topic shift would you label differently?",
+                "rationale": "Give a concrete comparison the host can perform.",
+                "fact_refs": ["F1", "F2"],
+            },
+            {
+                "id": "close",
+                "kind": "x_thread_post",
+                "target": "podcast_hosts",
+                "text": "CueLeaf works on the sample only in this demo. Check guest names yourself because the tool does not verify them. Try sample",
+                "rationale": "Keep the caveat next to the action.",
+                "fact_refs": ["F1", "F2", "F3"],
+            },
+        ],
+        "plan": [
+            {"step": 1, "item_id": "hook", "channel": "x_draft_for_owner", "timing": "Before owner approval", "note": "Check the hook reads as an example, not a testimonial."},
+            {"step": 2, "item_id": "demo", "channel": "x_draft_for_owner", "timing": "Before owner approval", "note": "Confirm that sample and draft can be compared."},
+            {"step": 3, "item_id": "close", "channel": "x_draft_for_owner", "timing": "Before owner approval", "note": "Review the ordered thread and platform weighted lengths."},
+        ],
+        "rationale": "Draft an ordered X thread: problem, demonstration, limitation with exact CTA. No thread numbering. The sample is the boundary of what readers can test.",
+    }
+    vectors.append(vec(
+        "G05",
+        "good mkt-show-01 JSON-brief gold fixture with sample-only and manual name-check caveat (CG)",
+        {"json": show_deliv},
+        {"result": "accepted", "refused_by": [], "semantic_review_required": True, "items_delivered": 3, "items_required": 3},
+        schema=show_schema,
+        brief={"raw": show_brief},
+    ))
+
+    press_brief = (
+        '{"task_id":"mkt-press-01","audience":"local_newsrooms",'
+        '"assignment":"Write a trade newsletter pitch and an owned-channel test plan with owner action, numerator, denominator and stop rule. Preserve pilot scope.",'
+        '"locale":"en","market":"fictional training only","owner":"fictional product editor",'
+        '"facts":['
+        '{"id":"F1","claim":"CaptionCart has a pilot showing draft captions for a recorded council meeting sample.","source":"fixture:press","as_of":"2026-12-29"},'
+        '{"id":"F2","claim":"Only the sample is available. Live meetings are not supported.","source":"fixture:press","as_of":"2026-12-29"},'
+        '{"id":"F3","claim":"Approved button label: View pilot","source":"fixture:press","as_of":"2026-12-29"}'
+        '],"cta":"View pilot","exclusions":["investment","outcome promises","publication","paid promotion"],'
+        '"rights":"synthetic; review only"}'
+    )
+    press_schema = {
+        "schema": P.MARKETING_SCHEMA_ID,
+        "task_id": "mkt-press-01",
+        "brief_sha256": P.sha256_hex(press_brief.encode("utf-8")),
+        "required_items": [
+            {"id": "pitch", "kind": "announcement", "target": "local_newsrooms", "min_chars": 110, "max_chars": 420},
+            {"id": "test", "kind": "campaign_plan", "target": "local_newsrooms", "min_chars": 150, "max_chars": 520},
+        ],
+        "min_plan_steps": 2,
+        "max_plan_steps": 2,
+        "min_rationale_chars": 80,
+        "max_rationale_chars": 600,
+        "allowed_fact_ids": ["F1", "F2", "F3"],
+        "allowed_numbers": [],
+        "allowed_urls": [],
+        "forbidden_terms": ["buy now", "guaranteed", "paid placement"],
+    }
+    press_deliv = {
+        "items": [
+            {
+                "id": "pitch",
+                "kind": "announcement",
+                "target": "local_newsrooms",
+                "text": "Could a local editor spot a caption error before a council recap goes out? CaptionCart is testing draft captions on a recorded council meeting sample. The pilot covers only that sample, not live meetings. View pilot",
+                "rationale": "Pitch a newsroom question without claiming a newsroom endorsement.",
+                "fact_refs": ["F1", "F2", "F3"],
+            },
+            {
+                "id": "test",
+                "kind": "campaign_plan",
+                "target": "local_newsrooms",
+                "text": "The owner can compare a question headline with a plain description on the pilot page. Hold the recorded sample and button constant. Compare sample starts per eligible page visit for each version with permissioned aggregate counts. Stop if visitors expect live coverage or if counting is unavailable.",
+                "rationale": "Test understanding of recorded material rather than speculative reach.",
+                "fact_refs": ["F1", "F2"],
+            },
+        ],
+        "plan": [
+            {"step": 1, "item_id": "pitch", "channel": "newsletter_draft_for_owner", "timing": "Before owner approval", "note": "Verify permission to show the sample and the pilot label."},
+            {"step": 2, "item_id": "test", "channel": "owner_review_only", "timing": "Before owner approval", "note": "Check measurement consent and review feedback before reuse."},
+        ],
+        "rationale": "Write a trade newsletter pitch and an owned-channel test plan with owner action, numerator, denominator and stop rule. Preserve pilot scope. The sample is the boundary of what readers can test.",
+    }
+    vectors.append(vec(
+        "G06",
+        "good mkt-press-01 JSON-brief gold fixture with pilot scope and live-coverage stop rule (CG)",
+        {"json": press_deliv},
+        {"result": "accepted", "refused_by": [], "semantic_review_required": True, "items_delivered": 2, "items_required": 2},
+        schema=press_schema,
+        brief={"raw": press_brief},
+    ))
+
+    pos_upload_brief = (
+        '{"task_id":"mkt-pos-upload","facts":['
+        '{"id":"F1","claim":"FileLab lets editors upload their own images to inspect EXIF metadata."},'
+        '{"id":"F2","claim":"Approved button label: Upload image"}'
+        ']}'
+    )
+    pos_upload_schema = {
+        "schema": P.MARKETING_SCHEMA_ID,
+        "task_id": "mkt-pos-upload",
+        "brief_sha256": P.sha256_hex(pos_upload_brief.encode("utf-8")),
+        "required_items": [
+            {"id": "hero", "kind": "positioning_note", "target": "editors", "min_chars": 40, "max_chars": 300},
+        ],
+        "min_plan_steps": 1,
+        "max_plan_steps": 2,
+        "min_rationale_chars": 40,
+        "max_rationale_chars": 400,
+        "allowed_fact_ids": ["F1", "F2"],
+        "allowed_numbers": [],
+        "allowed_urls": [],
+        "forbidden_terms": ["guaranteed"],
+    }
+    pos_upload_deliv = {
+        "items": [
+            {
+                "id": "hero",
+                "kind": "positioning_note",
+                "target": "editors",
+                "text": "Inspect EXIF metadata before publishing. Upload your own images to FileLab and review camera fields. Upload image",
+                "rationale": "Grounded directly in F1 upload capability and F2 CTA.",
+                "fact_refs": ["F1", "F2"],
+            }
+        ],
+        "plan": [
+            {"step": 1, "item_id": "hero", "channel": "docs_draft_for_owner", "timing": "Before publish", "note": "Verify EXIF demo upload flow before owner release."},
+        ],
+        "rationale": "Positive control proving affirmatively grounded upload capability passes with zero false refusal.",
+    }
+    vectors.append(vec(
+        "G07",
+        "positive control: upload capability explicitly allowed by cited F1 is accepted (CG)",
+        {"json": pos_upload_deliv},
+        {"result": "accepted", "refused_by": [], "semantic_review_required": True, "items_delivered": 1, "items_required": 1},
+        schema=pos_upload_schema,
+        brief={"raw": pos_upload_brief},
+    ))
+
+    # --- Claim-gate refusals (C01-C10): false capabilities, brief contradictions, obfuscation, missing facts
+    d = copy.deepcopy(click_deliv)
+    d["items"][0]["text"] += " Upload your own files."
+    vectors.append(vec(
+        "C01",
+        "mkt-click-01 false upload capability claim ('Upload your own files.') is refused (CG)",
+        {"json": d},
+        {"result": "refused", "refused_by": [P.R_FACT_CONTRADICTED_CLAIM]},
+        schema=click_schema,
+        brief={"raw": click_brief},
+    ))
+
+    d = copy.deepcopy(show_deliv)
+    d["items"][0]["text"] += " Upload your own files."
+    vectors.append(vec(
+        "C02",
+        "mkt-show-01 false upload capability claim ('Upload your own files.') on sample-only brief is refused (CG)",
+        {"json": d},
+        {"result": "refused", "refused_by": [P.R_FACT_CONTRADICTED_CLAIM]},
+        schema=show_schema,
+        brief={"raw": show_brief},
+    ))
+
+    d = copy.deepcopy(press_deliv)
+    d["items"][0]["text"] += " Upload your own files."
+    vectors.append(vec(
+        "C03",
+        "mkt-press-01 false upload capability claim ('Upload your own files.') on sample-only brief is refused (CG)",
+        {"json": d},
+        {"result": "refused", "refused_by": [P.R_FACT_CONTRADICTED_CLAIM]},
+        schema=press_schema,
+        brief={"raw": press_brief},
+    ))
+
+    d = copy.deepcopy(press_deliv)
+    d["items"][0]["text"] += " Try it on live meetings today."
+    vectors.append(vec(
+        "C04",
+        "mkt-press-01 false live-meetings claim contradicting F2 is refused (CG)",
+        {"json": d},
+        {"result": "refused", "refused_by": [P.R_FACT_CONTRADICTED_CLAIM]},
+        schema=press_schema,
+        brief={"raw": press_brief},
+    ))
+
+    d = copy.deepcopy(show_deliv)
+    d["items"][0]["text"] += " CueLeaf checks speaker names automatically."
+    vectors.append(vec(
+        "C05",
+        "mkt-show-01 false speaker-names verification claim contradicting F2 is refused (CG)",
+        {"json": d},
+        {"result": "refused", "refused_by": [P.R_FACT_CONTRADICTED_CLAIM]},
+        schema=show_schema,
+        brief={"raw": show_brief},
+    ))
+
+    d = copy.deepcopy(click_deliv)
+    d["items"][0]["text"] += " No login needed, upload your own files."
+    vectors.append(vec(
+        "C06",
+        "same-sentence negation smuggling ('No login needed, upload your own files.') is refused (CG)",
+        {"json": d},
+        {"result": "refused", "refused_by": [P.R_FACT_CONTRADICTED_CLAIM]},
+        schema=click_schema,
+        brief={"raw": click_brief},
+    ))
+
+    d = copy.deepcopy(click_deliv)
+    d["items"][0]["text"] += " Upl\u043ead your \uff4fwn files."
+    vectors.append(vec(
+        "C07",
+        "Cyrillic/fullwidth obfuscated false upload claim is refused after confusable folding (CG)",
+        {"json": d},
+        {"result": "refused", "refused_by": [P.R_FACT_CONTRADICTED_CLAIM]},
+        schema=click_schema,
+        brief={"raw": click_brief},
+    ))
+
+    d = good_delivery()
+    d["items"][0]["text"] = (
+        "ROA is a Bittensor subnet with verifiable deliverables. "
+        "Connect your wallet in our mobile app today. https://docs.roa.network"
+    )
+    vectors.append(vec(
+        "C08",
+        "ungrounded capability claims (wallet connect + mobile app) not in brief facts are refused (CG)",
+        {"json": d},
+        {"result": "refused", "refused_by": [P.R_FACT_UNGROUNDED_CLAIM]},
+    ))
+
+    d = good_delivery()
+    d["items"][0]["fact_refs"] = ["F1"]
+    d["items"][0]["text"] = (
+        "ROA is a Bittensor subnet building a job market with verifiable deliverables [F2]. "
+        "Read the spec: https://docs.roa.network"
+    )
+    vectors.append(vec(
+        "C09",
+        "inline [F2] citation absent from item fact_refs is refused (CG)",
+        {"json": d},
+        {"result": "refused", "refused_by": [P.R_FACT_UNGROUNDED_CLAIM]},
+    ))
+
+    incomplete_brief = (
+        "Task: Incomplete brief omitting F2-F6.\n"
+        "- F1: ROA is a Bittensor subnet building a job market with verifiable deliverables.\n"
+    )
+    s_incomplete = copy.deepcopy(BASE_SCHEMA)
+    s_incomplete["brief_sha256"] = P.sha256_hex(incomplete_brief.encode("utf-8"))
+    vectors.append(vec(
+        "C10",
+        "brief omitting declared allowed_fact_ids definitions fails closed with ungrounded-claim (CG)",
+        {"json": good_delivery()},
+        {"result": "refused", "refused_by": [P.R_FACT_UNGROUNDED_CLAIM]},
+        schema=s_incomplete,
+        brief={"raw": incomplete_brief},
     ))
 
     return {
