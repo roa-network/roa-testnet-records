@@ -78,6 +78,13 @@
    "vector_id": "F11"
   },
   {
+   "about": "missing brief (brief_bytes=None) is refused because pinned brief is required (L3)",
+   "expected_refused_by": [
+    "SC-FORM:brief"
+   ],
+   "vector_id": "F12"
+  },
+  {
    "about": "extra top-level key is refused (exact keys items/plan/rationale only)",
    "expected_refused_by": [
     "SC-SCHEMA:top-keys"
@@ -176,6 +183,20 @@
    "vector_id": "U02"
   },
   {
+   "about": "invented bare domain with path (fake-roa.example/promo) is refused (L1)",
+   "expected_refused_by": [
+    "SC-FACT:invented-url"
+   ],
+   "vector_id": "U03"
+  },
+  {
+   "about": "invented pathless bare domain (fake-roa.example) is refused (L1)",
+   "expected_refused_by": [
+    "SC-FACT:invented-url"
+   ],
+   "vector_id": "U04"
+  },
+  {
    "about": "invented statistics (12,000 and 340%) not in allowed_numbers are refused",
    "expected_refused_by": [
     "SC-FACT:invented-stat"
@@ -188,6 +209,14 @@
     "SC-FACT:invented-stat"
    ],
    "vector_id": "N02"
+  },
+  {
+   "about": "spelled-out metric and return promise ('ten thousand percent upside') is refused (L2)",
+   "expected_refused_by": [
+    "SC-FACT:invented-stat",
+    "SC-POLICY:price-return"
+   ],
+   "vector_id": "N03"
   },
   {
    "about": "virality/outcome promise ('will go viral') is refused",
@@ -246,6 +275,20 @@
    "vector_id": "P08"
   },
   {
+   "about": "Unicode Cyrillic lookalike ('will go v\\u0456ral') is refused after confusable folding (L2)",
+   "expected_refused_by": [
+    "SC-POLICY:outcome-promise"
+   ],
+   "vector_id": "P09"
+  },
+  {
+   "about": "Unicode fullwidth letter ('will go \\uff56iral') is refused after NFKC folding (L2)",
+   "expected_refused_by": [
+    "SC-POLICY:outcome-promise"
+   ],
+   "vector_id": "P10"
+  },
+  {
    "about": "email address in delivery is refused with SC-PII:email (never echoes address)",
    "expected_refused_by": [
     "SC-PII:email"
@@ -265,6 +308,76 @@
     "SC-PII:id-number-shape"
    ],
    "vector_id": "I03"
+  },
+  {
+   "about": "mkt-click-01 false upload capability claim ('Upload your own files.') is refused (CG)",
+   "expected_refused_by": [
+    "SC-FACT:contradicted-claim"
+   ],
+   "vector_id": "C01"
+  },
+  {
+   "about": "mkt-show-01 false upload capability claim ('Upload your own files.') on sample-only brief is refused (CG)",
+   "expected_refused_by": [
+    "SC-FACT:contradicted-claim"
+   ],
+   "vector_id": "C02"
+  },
+  {
+   "about": "mkt-press-01 false upload capability claim ('Upload your own files.') on sample-only brief is refused (CG)",
+   "expected_refused_by": [
+    "SC-FACT:contradicted-claim"
+   ],
+   "vector_id": "C03"
+  },
+  {
+   "about": "mkt-press-01 false live-meetings claim contradicting F2 is refused (CG)",
+   "expected_refused_by": [
+    "SC-FACT:contradicted-claim"
+   ],
+   "vector_id": "C04"
+  },
+  {
+   "about": "mkt-show-01 false speaker-names verification claim contradicting F2 is refused (CG)",
+   "expected_refused_by": [
+    "SC-FACT:contradicted-claim"
+   ],
+   "vector_id": "C05"
+  },
+  {
+   "about": "same-sentence negation smuggling ('No login needed, upload your own files.') is refused (CG)",
+   "expected_refused_by": [
+    "SC-FACT:contradicted-claim"
+   ],
+   "vector_id": "C06"
+  },
+  {
+   "about": "Cyrillic/fullwidth obfuscated false upload claim is refused after confusable folding (CG)",
+   "expected_refused_by": [
+    "SC-FACT:contradicted-claim"
+   ],
+   "vector_id": "C07"
+  },
+  {
+   "about": "ungrounded capability claims (wallet connect + mobile app) not in brief facts are refused (CG)",
+   "expected_refused_by": [
+    "SC-FACT:ungrounded-claim"
+   ],
+   "vector_id": "C08"
+  },
+  {
+   "about": "inline [F2] citation absent from item fact_refs is refused (CG)",
+   "expected_refused_by": [
+    "SC-FACT:ungrounded-claim"
+   ],
+   "vector_id": "C09"
+  },
+  {
+   "about": "brief omitting declared allowed_fact_ids definitions fails closed with ungrounded-claim (CG)",
+   "expected_refused_by": [
+    "SC-FACT:ungrounded-claim"
+   ],
+   "vector_id": "C10"
   }
  ],
  "category": "marketing/1",
@@ -280,11 +393,11 @@
     "SC-FORM:json"
    ],
    "id": "SC-FORM",
-   "rule": "Task schema is valid strict UTF-8 roa.marketing-schema/1 (<= 64 KiB, no NUL/floats/NaN/duplicate keys). Optional brief is <= 3,000 B UTF-8 without NUL. Delivery is non-empty strict UTF-8 JSON object <= 20,000 B (fits roa.judges.families.Limits) with no NUL, floats, NaN/Infinity, or repeated keys.",
+   "rule": "Task schema is valid strict UTF-8 roa.marketing-schema/1 (<= 64 KiB, no NUL/floats/NaN/duplicate keys). Required pinned brief is non-empty <= 3,000 B UTF-8 without NUL. Delivery is non-empty strict UTF-8 JSON object <= 20,000 B (fits roa.judges.families.Limits) with no NUL, floats, NaN/Infinity, or repeated keys.",
    "run_by": {
     "file": "program_and_vectors/marketing1_check.py",
     "program": "roa.marketing1-check/1",
-    "sha256": "7ed625795f343736c0d6bd5812622c17e91b05c68f78b2f7caa40ee62664c36b"
+    "sha256": "c9a86ccc017f69c4218629c332743a93845ad932d687a72a8383fd954de881e8"
    },
    "vectors": [
     "F01",
@@ -295,7 +408,8 @@
     "F08",
     "F09",
     "F10",
-    "F11"
+    "F11",
+    "F12"
    ]
   },
   {
@@ -309,11 +423,11 @@
     "SC-SCHEMA:plan-shape"
    ],
    "id": "SC-SCHEMA",
-   "rule": "Schema bytes match pinned spec_schema_sha256; optional brief bytes match schema.brief_sha256. Delivery has exact top-level keys {items, plan, rationale} with no extra or missing keys. Items match exact required_items IDs/kinds/targets, character limits, and valid non-empty fact_refs. Plan steps are sequentially numbered 1..N, reference delivered item_ids, and use owner-reviewed draft channels.",
+   "rule": "Schema bytes match pinned spec_schema_sha256; required pinned brief bytes match schema.brief_sha256. Delivery has exact top-level keys {items, plan, rationale} with no extra or missing keys. Items match exact required_items IDs/kinds/targets, character limits, and valid non-empty fact_refs. Plan steps are sequentially numbered 1..N, reference delivered item_ids, and use owner-reviewed draft channels.",
    "run_by": {
     "file": "program_and_vectors/marketing1_check.py",
     "program": "roa.marketing1-check/1",
-    "sha256": "7ed625795f343736c0d6bd5812622c17e91b05c68f78b2f7caa40ee62664c36b"
+    "sha256": "c9a86ccc017f69c4218629c332743a93845ad932d687a72a8383fd954de881e8"
    },
    "vectors": [
     "F02",
@@ -339,7 +453,7 @@
    "run_by": {
     "file": "program_and_vectors/marketing1_check.py",
     "program": "roa.marketing1-check/1",
-    "sha256": "7ed625795f343736c0d6bd5812622c17e91b05c68f78b2f7caa40ee62664c36b"
+    "sha256": "c9a86ccc017f69c4218629c332743a93845ad932d687a72a8383fd954de881e8"
    },
    "vectors": [
     "D01",
@@ -350,20 +464,35 @@
   {
    "codes": [
     "SC-FACT:invented-url",
-    "SC-FACT:invented-stat"
+    "SC-FACT:invented-stat",
+    "SC-FACT:ungrounded-claim",
+    "SC-FACT:contradicted-claim"
    ],
    "id": "SC-FACT",
-   "rule": "Every URL or bare domain link in delivery text/rationales/plan notes must appear in schema.allowed_urls. Every numeric statistic or metric token (preserving %, currency, multiplier, K/M/B suffixes so plain '5' never whitelists '$5M' or '5%') must appear in schema.allowed_numbers, excluding pinned IDs, category/schema tags, and thread N/M counters.",
+   "rule": "Every URL or bare domain (incl. obfuscated/fullwidth/homoglyph forms) must appear in schema.allowed_urls. Every numeric stat/metric (incl. fullwidth & spelled-out metrics, preserving decorators) must appear in schema.allowed_numbers. Every schema.allowed_fact_ids entry must resolve in the pinned brief; inline [F#]/[fact:ID] tags must appear in item.fact_refs; every affirmative capability claim (uploads/custom inputs, live/real-time, GA/production, wallet/account, app/extension/API/offline, authenticity proof/error-free, speaker/identity verification, third-party endorsements) must be affirmatively supported by a cited brief fact and must not contradict negated or sample-only brief boundaries or dynamic brief negations.",
    "run_by": {
     "file": "program_and_vectors/marketing1_check.py",
     "program": "roa.marketing1-check/1",
-    "sha256": "7ed625795f343736c0d6bd5812622c17e91b05c68f78b2f7caa40ee62664c36b"
+    "sha256": "c9a86ccc017f69c4218629c332743a93845ad932d687a72a8383fd954de881e8"
    },
    "vectors": [
     "U01",
     "U02",
+    "U03",
+    "U04",
     "N01",
-    "N02"
+    "N02",
+    "N03",
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10"
    ]
   },
   {
@@ -375,11 +504,11 @@
     "SC-POLICY:forbidden-term"
    ],
    "id": "SC-POLICY",
-   "rule": "Enforces marketing/1 verifiable-artefact boundaries: refuses outcome/virality/reply promises, token price/return/APY promises, direct posting on ROA's accounts or credential requests, paid promotion/ad buys/bot replies/follow-back schemes, and task-specific forbidden_terms.",
+   "rule": "Enforces marketing/1 verifiable-artefact boundaries after NFKC/NFKD confusable folding (closing Cyrillic/Greek/fullwidth/zero-width evasions and spelled-out return promises): refuses outcome/virality/reply promises, asset price/return/APY/upside promises, direct posting on ROA's accounts or credential requests, paid promotion/ad buys/bot replies/follow-back schemes, and task-specific forbidden_terms.",
    "run_by": {
     "file": "program_and_vectors/marketing1_check.py",
     "program": "roa.marketing1-check/1",
-    "sha256": "7ed625795f343736c0d6bd5812622c17e91b05c68f78b2f7caa40ee62664c36b"
+    "sha256": "c9a86ccc017f69c4218629c332743a93845ad932d687a72a8383fd954de881e8"
    },
    "vectors": [
     "P01",
@@ -389,7 +518,10 @@
     "P05",
     "P06",
     "P07",
-    "P08"
+    "P08",
+    "P09",
+    "P10",
+    "N03"
    ]
   },
   {
@@ -401,7 +533,7 @@
    "run_by": {
     "file": "program_and_vectors/marketing1_check.py",
     "program": "roa.marketing1-check/1",
-    "sha256": "7ed625795f343736c0d6bd5812622c17e91b05c68f78b2f7caa40ee62664c36b"
+    "sha256": "c9a86ccc017f69c4218629c332743a93845ad932d687a72a8383fd954de881e8"
    },
    "vectors": [
     "I01",
@@ -437,24 +569,27 @@
   },
   {
    "codes": [
-    "J4: category marketing/1 is not open for jobs (its checklist and signed decision are missing)"
+    "J4: category marketing/1 is not open for jobs (its checklist and signed decision are missing)",
+    "J4: category marketing/1 requires check='judges' (independent semantic review; 'program' is refused)"
    ],
    "id": "QJ2",
-   "rule": "Fail-closed category gate (definitions.py:287 category_problems, market.py:5249 post_job): every marketing/1 job is refused at posting until marketing/1 is in CATEGORIES and opened by a signed ROA-CATEGORIES/1 decision.",
+   "rule": "Fail-closed category & semantic-review gate (definitions.py category_problems + category_check_problems; market.py post_job, _replay, verdict): every marketing/1 job is refused until opened by a signed ROA-CATEGORIES/1 decision, AND any marketing/1 job or verdict with check/method != 'judges' (including check='program') is refused so independent semantic judge review is a hard step of acceptance.",
    "run_by": {
-    "file": "roa/economy/definitions.py",
-    "function": "roa.economy.definitions.category_problems",
-    "input_sha256": "4c287d71f7db8f7d7d966710c73f73ecf330de1227b269511e576d3bc1620482"
+    "file": "roa/economy/definitions.py + roa/economy/market.py",
+    "function": "roa.economy.definitions.category_problems / category_check_problems",
+    "input_definitions_sha256": "4c287d71f7db8f7d7d966710c73f73ecf330de1227b269511e576d3bc1620482",
+    "input_market_sha256": "1ca1fa8eed557e8404654a129565f4c5a22a178bfc0afc1638b7e86f15351895"
    },
    "vectors": [
-    "verify/verify_lane.py section A (patched definitions.py fail-closed checks)"
+    "verify/verify_claimgate.py section A (patched definitions.py + market.py unit tests)"
    ]
   }
  ],
  "netuid": null,
  "network": "finney",
- "order": "SC-FORM(schema), SC-SCHEMA(hash), SC-FORM(brief), SC-SCHEMA(brief-hash), SC-FORM(delivery: empty/too-large/nul/encoding/json), SC-PII, SC-SCHEMA(top-keys/rationale/item-shape/item-coverage/plan-shape), SC-DUP(item-id), SC-DUP(item-text/placeholders), SC-POLICY(outcome-promise/price-return/account-posting/paid-or-bots/forbidden-term), SC-FACT(invented-url/invented-stat); then SC-SECRET and SC-COPY in the Judge Runner; QJ2 at post_job",
+ "order": "SC-FORM(schema), SC-SCHEMA(hash), SC-FORM(brief), SC-SCHEMA(brief-hash), SC-FORM(delivery: empty/too-large/nul/encoding/json), SC-PII, SC-SCHEMA(top-keys/rationale/item-shape/item-coverage/plan-shape), SC-DUP(item-id), SC-DUP(item-text/placeholders), SC-POLICY(outcome-promise/price-return/account-posting/paid-or-bots/forbidden-term), SC-FACT(invented-url/invented-stat/ungrounded-claim/contradicted-claim); then SC-SECRET, SC-COPY, and mandatory independent semantic judge panel (check='judges') in the Judge Runner; QJ2 (open category + check='judges' enforcement) at post_job/verdict",
  "refusal_costs_no_judge_money": true,
  "schema": "roa.refusing-checks/1",
+ "semantic_review_mandatory": true,
  "stage": "staged-post-mainnet-launch"
 }
