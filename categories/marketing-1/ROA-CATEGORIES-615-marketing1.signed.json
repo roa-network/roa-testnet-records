@@ -1,9 +1,9 @@
 {
- "domain": "ROA-CATEGORIES/1",
- "key_type": "sr25519",
- "payload": "{\"checklists\":{\"marketing/1\":{\"gold_tasks\":\"1f1e2b04777930c402165f8798223632498eef6ea652a6d16be1db467125dd8c\",\"program_and_vectors\":\"8b088e61b5be20df8672faea06d688dc88859e194ab7708a27f57a989ef1a103\",\"refusing_checks\":\"3217d5b91421a94441c478b06a39c547b4428b78c99c76800be971adc1405720\",\"rubric\":\"36e470f4dde9dfc61268561bea2bb05bd7ef8bbdfcd632f35f399d5469d0811f\"}},\"decided_utc\":\"2026-12-28T18:05:00Z\",\"enforced\":[],\"netuid\":615,\"open\":[\"marketing/1\"],\"schema\":\"roa.categories/1\",\"signer\":\"5FvgaWuZpjwRthXCAxVNKCTMzUyonaNczB9NU2VwDT1DhyNx\"}",
- "payload_sha256": "5b0810aa467e34857d0b9804603c4445164087bad51df45e9cff593cb8df56a1",
  "schema": "roa.signed/1",
- "signature": "0x389fa5c15b4fb4c65cd06ca25fd91ca046961fc515abe4c84f87d218cd7dc85dea0d89dcec4107ff2755ae6ee9ce076420c7877c01d7399cb872eacc2b37a481",
- "signer": "5FvgaWuZpjwRthXCAxVNKCTMzUyonaNczB9NU2VwDT1DhyNx"
+ "domain": "ROA-CATEGORIES/1",
+ "payload": "{\"checklists\":{\"marketing/1\":{\"gold_tasks\":\"065372ac0959dab5c8a49adfc098d4f48cd399719b168eb487222a6019fc1087\",\"program_and_vectors\":\"3ea2453c7ce70ca2d26952f076eac14217549b1b4da3e468aa166a7962315965\",\"refusing_checks\":\"addf2dbe8f9dae6982d1432c6291578c9ea0895cb11f676b2bc5c30b72d664e7\",\"rubric\":\"ada3c5ed742deeb9ac58789eabc7dbf57bece5c0171f75a3e2b99e0f7b923aed\"}},\"decided_utc\":\"2026-12-30T18:26:07Z\",\"enforced\":[],\"netuid\":615,\"open\":[\"marketing/1\"],\"schema\":\"roa.categories/1\",\"signer\":\"5FvgaWuZpjwRthXCAxVNKCTMzUyonaNczB9NU2VwDT1DhyNx\"}",
+ "payload_sha256": "356a53ca3e0d856bac3b2dae907cdf2e531057f6e75db71bbb968a34f6d5805d",
+ "signer": "5FvgaWuZpjwRthXCAxVNKCTMzUyonaNczB9NU2VwDT1DhyNx",
+ "key_type": "sr25519",
+ "signature": "0x484914355bdb4bcaaeba88e261b0b0d9e4ffbb7995032f9f0b7d739c4ebbc206e8c609bdc225dcef86c9944ed7b6429fab02ebea20cbc960955ffb3832fbe782"
 }
