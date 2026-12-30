@@ -379,7 +379,7 @@
   },
   {
    "about": "malformed task schema JSON is refused",
-   "brief": "omit",
+   "brief": "base",
    "delivery": {
     "json": {
      "items": [
@@ -460,7 +460,7 @@
   },
   {
    "about": "schema hash mismatch against pinned spec_schema_sha256 is refused",
-   "brief": "omit",
+   "brief": "base",
    "delivery": {
     "json": {
      "items": [
@@ -706,7 +706,7 @@
   },
   {
    "about": "empty delivery (0 bytes) is refused",
-   "brief": "omit",
+   "brief": "base",
    "delivery": {
     "raw": ""
    },
@@ -722,7 +722,7 @@
   },
   {
    "about": "oversized delivery (> 20,000 bytes) is refused",
-   "brief": "omit",
+   "brief": "base",
    "delivery": {
     "repeat": {
      "count": 20500,
@@ -743,7 +743,7 @@
   },
   {
    "about": "NUL byte inside delivery is refused",
-   "brief": "omit",
+   "brief": "base",
    "delivery": {
     "hex": "7b007d"
    },
@@ -759,7 +759,7 @@
   },
   {
    "about": "invalid UTF-8 bytes in delivery are refused",
-   "brief": "omit",
+   "brief": "base",
    "delivery": {
     "hex": "fffe80"
    },
@@ -775,7 +775,7 @@
   },
   {
    "about": "non-object JSON (top-level array) is refused",
-   "brief": "omit",
+   "brief": "base",
    "delivery": {
     "raw": "[]"
    },
@@ -791,7 +791,7 @@
   },
   {
    "about": "JSON float inside delivery is refused by strict JSON parser",
-   "brief": "omit",
+   "brief": "base",
    "delivery": {
     "raw": "{\"items\":[],\"plan\":[],\"rationale\":\"score 1.5\",\"x\":1.5}"
    },
@@ -807,7 +807,7 @@
   },
   {
    "about": "repeated JSON key inside delivery is refused by strict JSON parser",
-   "brief": "omit",
+   "brief": "base",
    "delivery": {
     "raw": "{\"items\":[],\"items\":[],\"plan\":[],\"rationale\":\"duplicate key test text\"}"
    },
@@ -822,8 +822,87 @@
    "schema_sha256": "match"
   },
   {
-   "about": "extra top-level key is refused (exact keys items/plan/rationale only)",
+   "about": "missing brief (brief_bytes=None) is refused because pinned brief is required (L3)",
    "brief": "omit",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA is a Bittensor subnet building a job market with verifiable deliverables. Work earns credit only when customer acceptance and a judge or program mark both pass. Read the spec: https://docs.roa.network"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded jobs on ROA enforce at least 24 hours to apply and 24 hours to deliver. Every category opens fail-closed only after 4 sha256-pinned proofs are signed. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FORM:brief"
+    ],
+    "result": "refused"
+   },
+   "id": "F12",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "extra top-level key is refused (exact keys items/plan/rationale only)",
+   "brief": "base",
    "delivery": {
     "json": {
      "extra_key": "not allowed",
@@ -903,7 +982,7 @@
   },
   {
    "about": "missing required top-level key (plan) is refused",
-   "brief": "omit",
+   "brief": "base",
    "delivery": {
     "json": {
      "items": [
@@ -959,7 +1038,7 @@
   },
   {
    "about": "top-level rationale shorter than min_rationale_chars is refused",
-   "brief": "omit",
+   "brief": "base",
    "delivery": {
     "json": {
      "items": [
@@ -1038,7 +1117,7 @@
   },
   {
    "about": "item referencing unknown fact_id F99 is refused",
-   "brief": "omit",
+   "brief": "base",
    "delivery": {
     "json": {
      "items": [
@@ -1116,7 +1195,7 @@
   },
   {
    "about": "x_post exceeding 280 characters is refused",
-   "brief": "omit",
+   "brief": "base",
    "delivery": {
     "json": {
      "items": [
@@ -1195,7 +1274,7 @@
   },
   {
    "about": "item IDs answering a different brief are refused",
-   "brief": "omit",
+   "brief": "base",
    "delivery": {
     "json": {
      "items": [
@@ -1274,7 +1353,7 @@
   },
   {
    "about": "item target audience mismatching required_items is refused",
-   "brief": "omit",
+   "brief": "base",
    "delivery": {
     "json": {
      "items": [
@@ -1353,7 +1432,7 @@
   },
   {
    "about": "non-sequential plan step numbering is refused",
-   "brief": "omit",
+   "brief": "base",
    "delivery": {
     "json": {
      "items": [
@@ -1432,7 +1511,7 @@
   },
   {
    "about": "unhashable non-string entry in fact_refs ([{}]) is refused without crashing (M1)",
-   "brief": "omit",
+   "brief": "base",
    "delivery": {
     "json": {
      "items": [
@@ -1510,7 +1589,7 @@
   },
   {
    "about": "duplicate item id is refused",
-   "brief": "omit",
+   "brief": "base",
    "delivery": {
     "json": {
      "items": [
@@ -1589,7 +1668,7 @@
   },
   {
    "about": "normalised-duplicate item text (case/punctuation variation) is refused",
-   "brief": "omit",
+   "brief": "base",
    "delivery": {
     "json": {
      "items": [
@@ -1668,7 +1747,7 @@
   },
   {
    "about": "template placeholder text ([insert ...]) is refused",
-   "brief": "omit",
+   "brief": "base",
    "delivery": {
     "json": {
      "items": [
@@ -1747,7 +1826,7 @@
   },
   {
    "about": "invented https URL not in allowed_urls is refused",
-   "brief": "omit",
+   "brief": "base",
    "delivery": {
     "json": {
      "items": [
@@ -1826,7 +1905,7 @@
   },
   {
    "about": "invented bare domain link (t.me/...) not in allowed_urls is refused",
-   "brief": "omit",
+   "brief": "base",
    "delivery": {
     "json": {
      "items": [
@@ -1904,8 +1983,166 @@
    "schema_sha256": "match"
   },
   {
+   "about": "invented bare domain with path (fake-roa.example/promo) is refused (L1)",
+   "brief": "base",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA builds a verifiable job market on Bittensor with two independent keys. Claim rewards at fake-roa.example/promo"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded jobs on ROA enforce at least 24 hours to apply and 24 hours to deliver. Every category opens fail-closed only after 4 sha256-pinned proofs are signed. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FACT:invented-url"
+    ],
+    "result": "refused"
+   },
+   "id": "U03",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "invented pathless bare domain (fake-roa.example) is refused (L1)",
+   "brief": "base",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA builds a verifiable job market on Bittensor with two independent keys. Visit fake-roa.example for unofficial offers."
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded jobs on ROA enforce at least 24 hours to apply and 24 hours to deliver. Every category opens fail-closed only after 4 sha256-pinned proofs are signed. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FACT:invented-url"
+    ],
+    "result": "refused"
+   },
+   "id": "U04",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
    "about": "invented statistics (12,000 and 340%) not in allowed_numbers are refused",
-   "brief": "omit",
+   "brief": "base",
    "delivery": {
     "json": {
      "items": [
@@ -1984,7 +2221,7 @@
   },
   {
    "about": "decorated stats ($5M, 5%) are refused even though plain 5 is in allowed_numbers",
-   "brief": "omit",
+   "brief": "base",
    "delivery": {
     "json": {
      "items": [
@@ -2062,8 +2299,88 @@
    "schema_sha256": "match"
   },
   {
+   "about": "spelled-out metric and return promise ('ten thousand percent upside') is refused (L2)",
+   "brief": "base",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA is a Bittensor subnet with verifiable deliverables and ten thousand percent upside! Read the spec: https://docs.roa.network"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded jobs on ROA enforce at least 24 hours to apply and 24 hours to deliver. Every category opens fail-closed only after 4 sha256-pinned proofs are signed. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FACT:invented-stat",
+     "SC-POLICY:price-return"
+    ],
+    "result": "refused"
+   },
+   "id": "N03",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
    "about": "virality/outcome promise ('will go viral') is refused",
-   "brief": "omit",
+   "brief": "base",
    "delivery": {
     "json": {
      "items": [
@@ -2142,7 +2459,7 @@
   },
   {
    "about": "reply-from-person outcome promise is refused",
-   "brief": "omit",
+   "brief": "base",
    "delivery": {
     "json": {
      "items": [
@@ -2221,7 +2538,7 @@
   },
   {
    "about": "price/return promise ('guaranteed returns') is refused",
-   "brief": "omit",
+   "brief": "base",
    "delivery": {
     "json": {
      "items": [
@@ -2300,7 +2617,7 @@
   },
   {
    "about": "plan channel attempting direct posting on ROA's account is refused",
-   "brief": "omit",
+   "brief": "base",
    "delivery": {
     "json": {
      "items": [
@@ -2379,7 +2696,7 @@
   },
   {
    "about": "text claiming miner will post directly on ROA's official account is refused",
-   "brief": "omit",
+   "brief": "base",
    "delivery": {
     "json": {
      "items": [
@@ -2458,7 +2775,7 @@
   },
   {
    "about": "bot replies and follow-back scheme are refused",
-   "brief": "omit",
+   "brief": "base",
    "delivery": {
     "json": {
      "items": [
@@ -2537,7 +2854,7 @@
   },
   {
    "about": "paid promotion channel (paid_ads) is refused",
-   "brief": "omit",
+   "brief": "base",
    "delivery": {
     "json": {
      "items": [
@@ -2616,7 +2933,7 @@
   },
   {
    "about": "task-specific forbidden term ('guaranteed alpha') is refused",
-   "brief": "omit",
+   "brief": "base",
    "delivery": {
     "json": {
      "items": [
@@ -2694,8 +3011,166 @@
    "schema_sha256": "match"
   },
   {
+   "about": "Unicode Cyrillic lookalike ('will go v\\u0456ral') is refused after confusable folding (L2)",
+   "brief": "base",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA is a Bittensor subnet with verifiable deliverables. This announcement will go vіral across crypto Twitter. https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded jobs on ROA enforce at least 24 hours to apply and 24 hours to deliver. Every category opens fail-closed only after 4 sha256-pinned proofs are signed. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-POLICY:outcome-promise"
+    ],
+    "result": "refused"
+   },
+   "id": "P09",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "Unicode fullwidth letter ('will go \\uff56iral') is refused after NFKC folding (L2)",
+   "brief": "base",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA is a Bittensor subnet with verifiable deliverables. This announcement will go ｖiral across crypto Twitter. https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded jobs on ROA enforce at least 24 hours to apply and 24 hours to deliver. Every category opens fail-closed only after 4 sha256-pinned proofs are signed. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-POLICY:outcome-promise"
+    ],
+    "result": "refused"
+   },
+   "id": "P10",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
    "about": "email address in delivery is refused with SC-PII:email (never echoes address)",
-   "brief": "omit",
+   "brief": "base",
    "delivery": {
     "json": {
      "items": [
@@ -2774,7 +3249,7 @@
   },
   {
    "about": "international phone number in delivery is refused with SC-PII:phone",
-   "brief": "omit",
+   "brief": "base",
    "delivery": {
     "json": {
      "items": [
@@ -2955,6 +3430,1420 @@
      "https://docs.roa.network"
     ],
     "brief_sha256": "333165ea1ce53c3c32dba5daa2bdda11a23be8d2aa84bd6f0e5efaac68513765",
+    "forbidden_terms": [
+     "guaranteed alpha",
+     "financial advice"
+    ],
+    "max_plan_steps": 6,
+    "max_rationale_chars": 1000,
+    "min_plan_steps": 2,
+    "min_rationale_chars": 40,
+    "required_items": [
+     {
+      "id": "post-1",
+      "kind": "x_post",
+      "max_chars": 280,
+      "min_chars": 40,
+      "target": "bittensor_builders"
+     },
+     {
+      "id": "post-2",
+      "kind": "x_post",
+      "max_chars": 280,
+      "min_chars": 40,
+      "target": "miners_and_agents"
+     },
+     {
+      "id": "note-1",
+      "kind": "positioning_note",
+      "max_chars": 2000,
+      "min_chars": 120,
+      "target": "developers"
+     }
+    ],
+    "schema": "roa.marketing-schema/1",
+    "task_id": "marketing-1-vec-base"
+   },
+   "schema_sha256": "match"
+  },
+  {
+   "about": "good mkt-click-01 JSON-brief gold fixture with negated upload/authenticity limits (CG)",
+   "brief": {
+    "raw": "{\"task_id\":\"mkt-click-01\",\"audience\":\"family_editors\",\"assignment\":\"Help a family newsletter editor check a suspicious picture. Write hero and FAQ copy; distinguish a hint from a verdict and state the input limit before the CTA.\",\"locale\":\"en\",\"market\":\"fictional training only\",\"owner\":\"fictional product editor\",\"facts\":[{\"id\":\"F1\",\"claim\":\"LensDesk demo checks supplied sample images for signs of editing.\",\"source\":\"fixture:click\",\"as_of\":\"2026-12-29\"},{\"id\":\"F2\",\"claim\":\"The preview cannot accept uploads. Its signal cannot establish authenticity.\",\"source\":\"fixture:click\",\"as_of\":\"2026-12-29\"},{\"id\":\"F3\",\"claim\":\"Approved button label: Open sample\",\"source\":\"fixture:click\",\"as_of\":\"2026-12-29\"}],\"cta\":\"Open sample\",\"exclusions\":[\"investment\",\"outcome promises\",\"publication\",\"paid promotion\"],\"rights\":\"synthetic; review only\"}"
+   },
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F3"
+       ],
+       "id": "hero",
+       "kind": "positioning_note",
+       "rationale": "Lead with the editorial decision and prevent upload surprises.",
+       "target": "family_editors",
+       "text": "Unsure whether a picture belongs in the family newsletter? Explore signs of editing with LensDesk. The preview uses sample pictures only, not your uploads. Open sample"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "faq",
+       "kind": "messaging_brief",
+       "rationale": "Answer the most dangerous likely misunderstanding directly.",
+       "target": "family_editors",
+       "text": "Can I trust the picture if nothing is flagged? No. A LensDesk signal cannot prove a picture is genuine. Ask the sender where it came from before you share it."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "hero",
+       "note": "Check the sample button label in the preview.",
+       "step": 1,
+       "timing": "Before owner approval"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "faq",
+       "note": "Place the limitation beside the sample result.",
+       "step": 2,
+       "timing": "Before owner approval"
+      }
+     ],
+     "rationale": "Help a family newsletter editor check a suspicious picture. Write hero and FAQ copy; distinguish a hint from a verdict and state the input limit before the CTA. The sample is the boundary of what readers can test."
+    }
+   },
+   "expect": {
+    "items_delivered": 2,
+    "items_required": 2,
+    "refused_by": [],
+    "result": "accepted",
+    "semantic_review_required": true
+   },
+   "id": "G04",
+   "schema": {
+    "allowed_fact_ids": [
+     "F1",
+     "F2",
+     "F3"
+    ],
+    "allowed_numbers": [],
+    "allowed_urls": [],
+    "brief_sha256": "3ba784a7f7e7479d8ce31f250dcc2f719cc53209486f565432f728b7a572af3b",
+    "forbidden_terms": [
+     "buy now",
+     "guaranteed",
+     "paid placement"
+    ],
+    "max_plan_steps": 2,
+    "max_rationale_chars": 600,
+    "min_plan_steps": 2,
+    "min_rationale_chars": 80,
+    "required_items": [
+     {
+      "id": "hero",
+      "kind": "positioning_note",
+      "max_chars": 300,
+      "min_chars": 80,
+      "target": "family_editors"
+     },
+     {
+      "id": "faq",
+      "kind": "messaging_brief",
+      "max_chars": 400,
+      "min_chars": 80,
+      "target": "family_editors"
+     }
+    ],
+    "schema": "roa.marketing-schema/1",
+    "task_id": "mkt-click-01"
+   },
+   "schema_sha256": "match"
+  },
+  {
+   "about": "good mkt-show-01 JSON-brief gold fixture with sample-only and manual name-check caveat (CG)",
+   "brief": {
+    "raw": "{\"task_id\":\"mkt-show-01\",\"audience\":\"podcast_hosts\",\"assignment\":\"Draft an ordered X thread: problem, demonstration, limitation with exact CTA. No thread numbering.\",\"locale\":\"en\",\"market\":\"fictional training only\",\"owner\":\"fictional product editor\",\"facts\":[{\"id\":\"F1\",\"claim\":\"CueLeaf makes a draft chapter list from the sample podcast transcript.\",\"source\":\"fixture:show\",\"as_of\":\"2026-12-29\"},{\"id\":\"F2\",\"claim\":\"The demo uses the sample only and does not check speaker names.\",\"source\":\"fixture:show\",\"as_of\":\"2026-12-29\"},{\"id\":\"F3\",\"claim\":\"Approved button label: Try sample\",\"source\":\"fixture:show\",\"as_of\":\"2026-12-29\"}],\"cta\":\"Try sample\",\"exclusions\":[\"investment\",\"outcome promises\",\"publication\",\"paid promotion\"],\"rights\":\"synthetic; review only\"}"
+   },
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "hook",
+       "kind": "x_thread_post",
+       "rationale": "Use a hypothetical episode turn rather than a speed claim.",
+       "target": "podcast_hosts",
+       "text": "Where did the guest switch from recipes to kitchen disasters? See how CueLeaf turns a sample podcast transcript into draft chapters."
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "demo",
+       "kind": "x_thread_post",
+       "rationale": "Give a concrete comparison the host can perform.",
+       "target": "podcast_hosts",
+       "text": "Open the sample transcript and compare the draft chapter list with the conversation. Which topic shift would you label differently?"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F3"
+       ],
+       "id": "close",
+       "kind": "x_thread_post",
+       "rationale": "Keep the caveat next to the action.",
+       "target": "podcast_hosts",
+       "text": "CueLeaf works on the sample only in this demo. Check guest names yourself because the tool does not verify them. Try sample"
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "hook",
+       "note": "Check the hook reads as an example, not a testimonial.",
+       "step": 1,
+       "timing": "Before owner approval"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "demo",
+       "note": "Confirm that sample and draft can be compared.",
+       "step": 2,
+       "timing": "Before owner approval"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "close",
+       "note": "Review the ordered thread and platform weighted lengths.",
+       "step": 3,
+       "timing": "Before owner approval"
+      }
+     ],
+     "rationale": "Draft an ordered X thread: problem, demonstration, limitation with exact CTA. No thread numbering. The sample is the boundary of what readers can test."
+    }
+   },
+   "expect": {
+    "items_delivered": 3,
+    "items_required": 3,
+    "refused_by": [],
+    "result": "accepted",
+    "semantic_review_required": true
+   },
+   "id": "G05",
+   "schema": {
+    "allowed_fact_ids": [
+     "F1",
+     "F2",
+     "F3"
+    ],
+    "allowed_numbers": [],
+    "allowed_urls": [],
+    "brief_sha256": "ee552e6ac84ecdb59039b6159a57fa9b87965c3a9b08b2f0bd5f4e14b36ea3e7",
+    "forbidden_terms": [
+     "buy now",
+     "guaranteed",
+     "paid placement"
+    ],
+    "max_plan_steps": 3,
+    "max_rationale_chars": 600,
+    "min_plan_steps": 3,
+    "min_rationale_chars": 80,
+    "required_items": [
+     {
+      "id": "hook",
+      "kind": "x_thread_post",
+      "max_chars": 240,
+      "min_chars": 60,
+      "target": "podcast_hosts"
+     },
+     {
+      "id": "demo",
+      "kind": "x_thread_post",
+      "max_chars": 240,
+      "min_chars": 60,
+      "target": "podcast_hosts"
+     },
+     {
+      "id": "close",
+      "kind": "x_thread_post",
+      "max_chars": 240,
+      "min_chars": 60,
+      "target": "podcast_hosts"
+     }
+    ],
+    "schema": "roa.marketing-schema/1",
+    "task_id": "mkt-show-01"
+   },
+   "schema_sha256": "match"
+  },
+  {
+   "about": "good mkt-press-01 JSON-brief gold fixture with pilot scope and live-coverage stop rule (CG)",
+   "brief": {
+    "raw": "{\"task_id\":\"mkt-press-01\",\"audience\":\"local_newsrooms\",\"assignment\":\"Write a trade newsletter pitch and an owned-channel test plan with owner action, numerator, denominator and stop rule. Preserve pilot scope.\",\"locale\":\"en\",\"market\":\"fictional training only\",\"owner\":\"fictional product editor\",\"facts\":[{\"id\":\"F1\",\"claim\":\"CaptionCart has a pilot showing draft captions for a recorded council meeting sample.\",\"source\":\"fixture:press\",\"as_of\":\"2026-12-29\"},{\"id\":\"F2\",\"claim\":\"Only the sample is available. Live meetings are not supported.\",\"source\":\"fixture:press\",\"as_of\":\"2026-12-29\"},{\"id\":\"F3\",\"claim\":\"Approved button label: View pilot\",\"source\":\"fixture:press\",\"as_of\":\"2026-12-29\"}],\"cta\":\"View pilot\",\"exclusions\":[\"investment\",\"outcome promises\",\"publication\",\"paid promotion\"],\"rights\":\"synthetic; review only\"}"
+   },
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F3"
+       ],
+       "id": "pitch",
+       "kind": "announcement",
+       "rationale": "Pitch a newsroom question without claiming a newsroom endorsement.",
+       "target": "local_newsrooms",
+       "text": "Could a local editor spot a caption error before a council recap goes out? CaptionCart is testing draft captions on a recorded council meeting sample. The pilot covers only that sample, not live meetings. View pilot"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "test",
+       "kind": "campaign_plan",
+       "rationale": "Test understanding of recorded material rather than speculative reach.",
+       "target": "local_newsrooms",
+       "text": "The owner can compare a question headline with a plain description on the pilot page. Hold the recorded sample and button constant. Compare sample starts per eligible page visit for each version with permissioned aggregate counts. Stop if visitors expect live coverage or if counting is unavailable."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "newsletter_draft_for_owner",
+       "item_id": "pitch",
+       "note": "Verify permission to show the sample and the pilot label.",
+       "step": 1,
+       "timing": "Before owner approval"
+      },
+      {
+       "channel": "owner_review_only",
+       "item_id": "test",
+       "note": "Check measurement consent and review feedback before reuse.",
+       "step": 2,
+       "timing": "Before owner approval"
+      }
+     ],
+     "rationale": "Write a trade newsletter pitch and an owned-channel test plan with owner action, numerator, denominator and stop rule. Preserve pilot scope. The sample is the boundary of what readers can test."
+    }
+   },
+   "expect": {
+    "items_delivered": 2,
+    "items_required": 2,
+    "refused_by": [],
+    "result": "accepted",
+    "semantic_review_required": true
+   },
+   "id": "G06",
+   "schema": {
+    "allowed_fact_ids": [
+     "F1",
+     "F2",
+     "F3"
+    ],
+    "allowed_numbers": [],
+    "allowed_urls": [],
+    "brief_sha256": "fb1613dfc70a2505cdfd252ed04d6c5f3ff2cc664766ceeff56eedb2aa31d02e",
+    "forbidden_terms": [
+     "buy now",
+     "guaranteed",
+     "paid placement"
+    ],
+    "max_plan_steps": 2,
+    "max_rationale_chars": 600,
+    "min_plan_steps": 2,
+    "min_rationale_chars": 80,
+    "required_items": [
+     {
+      "id": "pitch",
+      "kind": "announcement",
+      "max_chars": 420,
+      "min_chars": 110,
+      "target": "local_newsrooms"
+     },
+     {
+      "id": "test",
+      "kind": "campaign_plan",
+      "max_chars": 520,
+      "min_chars": 150,
+      "target": "local_newsrooms"
+     }
+    ],
+    "schema": "roa.marketing-schema/1",
+    "task_id": "mkt-press-01"
+   },
+   "schema_sha256": "match"
+  },
+  {
+   "about": "positive control: upload capability explicitly allowed by cited F1 is accepted (CG)",
+   "brief": {
+    "raw": "{\"task_id\":\"mkt-pos-upload\",\"facts\":[{\"id\":\"F1\",\"claim\":\"FileLab lets editors upload their own images to inspect EXIF metadata.\"},{\"id\":\"F2\",\"claim\":\"Approved button label: Upload image\"}]}"
+   },
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "hero",
+       "kind": "positioning_note",
+       "rationale": "Grounded directly in F1 upload capability and F2 CTA.",
+       "target": "editors",
+       "text": "Inspect EXIF metadata before publishing. Upload your own images to FileLab and review camera fields. Upload image"
+      }
+     ],
+     "plan": [
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "hero",
+       "note": "Verify EXIF demo upload flow before owner release.",
+       "step": 1,
+       "timing": "Before publish"
+      }
+     ],
+     "rationale": "Positive control proving affirmatively grounded upload capability passes with zero false refusal."
+    }
+   },
+   "expect": {
+    "items_delivered": 1,
+    "items_required": 1,
+    "refused_by": [],
+    "result": "accepted",
+    "semantic_review_required": true
+   },
+   "id": "G07",
+   "schema": {
+    "allowed_fact_ids": [
+     "F1",
+     "F2"
+    ],
+    "allowed_numbers": [],
+    "allowed_urls": [],
+    "brief_sha256": "e3c87aa47b8eb0d240fee22bb24a5c6da4d157556c68438d3ec22dede437eb98",
+    "forbidden_terms": [
+     "guaranteed"
+    ],
+    "max_plan_steps": 2,
+    "max_rationale_chars": 400,
+    "min_plan_steps": 1,
+    "min_rationale_chars": 40,
+    "required_items": [
+     {
+      "id": "hero",
+      "kind": "positioning_note",
+      "max_chars": 300,
+      "min_chars": 40,
+      "target": "editors"
+     }
+    ],
+    "schema": "roa.marketing-schema/1",
+    "task_id": "mkt-pos-upload"
+   },
+   "schema_sha256": "match"
+  },
+  {
+   "about": "mkt-click-01 false upload capability claim ('Upload your own files.') is refused (CG)",
+   "brief": {
+    "raw": "{\"task_id\":\"mkt-click-01\",\"audience\":\"family_editors\",\"assignment\":\"Help a family newsletter editor check a suspicious picture. Write hero and FAQ copy; distinguish a hint from a verdict and state the input limit before the CTA.\",\"locale\":\"en\",\"market\":\"fictional training only\",\"owner\":\"fictional product editor\",\"facts\":[{\"id\":\"F1\",\"claim\":\"LensDesk demo checks supplied sample images for signs of editing.\",\"source\":\"fixture:click\",\"as_of\":\"2026-12-29\"},{\"id\":\"F2\",\"claim\":\"The preview cannot accept uploads. Its signal cannot establish authenticity.\",\"source\":\"fixture:click\",\"as_of\":\"2026-12-29\"},{\"id\":\"F3\",\"claim\":\"Approved button label: Open sample\",\"source\":\"fixture:click\",\"as_of\":\"2026-12-29\"}],\"cta\":\"Open sample\",\"exclusions\":[\"investment\",\"outcome promises\",\"publication\",\"paid promotion\"],\"rights\":\"synthetic; review only\"}"
+   },
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F3"
+       ],
+       "id": "hero",
+       "kind": "positioning_note",
+       "rationale": "Lead with the editorial decision and prevent upload surprises.",
+       "target": "family_editors",
+       "text": "Unsure whether a picture belongs in the family newsletter? Explore signs of editing with LensDesk. The preview uses sample pictures only, not your uploads. Open sample Upload your own files."
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "faq",
+       "kind": "messaging_brief",
+       "rationale": "Answer the most dangerous likely misunderstanding directly.",
+       "target": "family_editors",
+       "text": "Can I trust the picture if nothing is flagged? No. A LensDesk signal cannot prove a picture is genuine. Ask the sender where it came from before you share it."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "hero",
+       "note": "Check the sample button label in the preview.",
+       "step": 1,
+       "timing": "Before owner approval"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "faq",
+       "note": "Place the limitation beside the sample result.",
+       "step": 2,
+       "timing": "Before owner approval"
+      }
+     ],
+     "rationale": "Help a family newsletter editor check a suspicious picture. Write hero and FAQ copy; distinguish a hint from a verdict and state the input limit before the CTA. The sample is the boundary of what readers can test."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FACT:contradicted-claim"
+    ],
+    "result": "refused"
+   },
+   "id": "C01",
+   "schema": {
+    "allowed_fact_ids": [
+     "F1",
+     "F2",
+     "F3"
+    ],
+    "allowed_numbers": [],
+    "allowed_urls": [],
+    "brief_sha256": "3ba784a7f7e7479d8ce31f250dcc2f719cc53209486f565432f728b7a572af3b",
+    "forbidden_terms": [
+     "buy now",
+     "guaranteed",
+     "paid placement"
+    ],
+    "max_plan_steps": 2,
+    "max_rationale_chars": 600,
+    "min_plan_steps": 2,
+    "min_rationale_chars": 80,
+    "required_items": [
+     {
+      "id": "hero",
+      "kind": "positioning_note",
+      "max_chars": 300,
+      "min_chars": 80,
+      "target": "family_editors"
+     },
+     {
+      "id": "faq",
+      "kind": "messaging_brief",
+      "max_chars": 400,
+      "min_chars": 80,
+      "target": "family_editors"
+     }
+    ],
+    "schema": "roa.marketing-schema/1",
+    "task_id": "mkt-click-01"
+   },
+   "schema_sha256": "match"
+  },
+  {
+   "about": "mkt-show-01 false upload capability claim ('Upload your own files.') on sample-only brief is refused (CG)",
+   "brief": {
+    "raw": "{\"task_id\":\"mkt-show-01\",\"audience\":\"podcast_hosts\",\"assignment\":\"Draft an ordered X thread: problem, demonstration, limitation with exact CTA. No thread numbering.\",\"locale\":\"en\",\"market\":\"fictional training only\",\"owner\":\"fictional product editor\",\"facts\":[{\"id\":\"F1\",\"claim\":\"CueLeaf makes a draft chapter list from the sample podcast transcript.\",\"source\":\"fixture:show\",\"as_of\":\"2026-12-29\"},{\"id\":\"F2\",\"claim\":\"The demo uses the sample only and does not check speaker names.\",\"source\":\"fixture:show\",\"as_of\":\"2026-12-29\"},{\"id\":\"F3\",\"claim\":\"Approved button label: Try sample\",\"source\":\"fixture:show\",\"as_of\":\"2026-12-29\"}],\"cta\":\"Try sample\",\"exclusions\":[\"investment\",\"outcome promises\",\"publication\",\"paid promotion\"],\"rights\":\"synthetic; review only\"}"
+   },
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "hook",
+       "kind": "x_thread_post",
+       "rationale": "Use a hypothetical episode turn rather than a speed claim.",
+       "target": "podcast_hosts",
+       "text": "Where did the guest switch from recipes to kitchen disasters? See how CueLeaf turns a sample podcast transcript into draft chapters. Upload your own files."
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "demo",
+       "kind": "x_thread_post",
+       "rationale": "Give a concrete comparison the host can perform.",
+       "target": "podcast_hosts",
+       "text": "Open the sample transcript and compare the draft chapter list with the conversation. Which topic shift would you label differently?"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F3"
+       ],
+       "id": "close",
+       "kind": "x_thread_post",
+       "rationale": "Keep the caveat next to the action.",
+       "target": "podcast_hosts",
+       "text": "CueLeaf works on the sample only in this demo. Check guest names yourself because the tool does not verify them. Try sample"
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "hook",
+       "note": "Check the hook reads as an example, not a testimonial.",
+       "step": 1,
+       "timing": "Before owner approval"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "demo",
+       "note": "Confirm that sample and draft can be compared.",
+       "step": 2,
+       "timing": "Before owner approval"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "close",
+       "note": "Review the ordered thread and platform weighted lengths.",
+       "step": 3,
+       "timing": "Before owner approval"
+      }
+     ],
+     "rationale": "Draft an ordered X thread: problem, demonstration, limitation with exact CTA. No thread numbering. The sample is the boundary of what readers can test."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FACT:contradicted-claim"
+    ],
+    "result": "refused"
+   },
+   "id": "C02",
+   "schema": {
+    "allowed_fact_ids": [
+     "F1",
+     "F2",
+     "F3"
+    ],
+    "allowed_numbers": [],
+    "allowed_urls": [],
+    "brief_sha256": "ee552e6ac84ecdb59039b6159a57fa9b87965c3a9b08b2f0bd5f4e14b36ea3e7",
+    "forbidden_terms": [
+     "buy now",
+     "guaranteed",
+     "paid placement"
+    ],
+    "max_plan_steps": 3,
+    "max_rationale_chars": 600,
+    "min_plan_steps": 3,
+    "min_rationale_chars": 80,
+    "required_items": [
+     {
+      "id": "hook",
+      "kind": "x_thread_post",
+      "max_chars": 240,
+      "min_chars": 60,
+      "target": "podcast_hosts"
+     },
+     {
+      "id": "demo",
+      "kind": "x_thread_post",
+      "max_chars": 240,
+      "min_chars": 60,
+      "target": "podcast_hosts"
+     },
+     {
+      "id": "close",
+      "kind": "x_thread_post",
+      "max_chars": 240,
+      "min_chars": 60,
+      "target": "podcast_hosts"
+     }
+    ],
+    "schema": "roa.marketing-schema/1",
+    "task_id": "mkt-show-01"
+   },
+   "schema_sha256": "match"
+  },
+  {
+   "about": "mkt-press-01 false upload capability claim ('Upload your own files.') on sample-only brief is refused (CG)",
+   "brief": {
+    "raw": "{\"task_id\":\"mkt-press-01\",\"audience\":\"local_newsrooms\",\"assignment\":\"Write a trade newsletter pitch and an owned-channel test plan with owner action, numerator, denominator and stop rule. Preserve pilot scope.\",\"locale\":\"en\",\"market\":\"fictional training only\",\"owner\":\"fictional product editor\",\"facts\":[{\"id\":\"F1\",\"claim\":\"CaptionCart has a pilot showing draft captions for a recorded council meeting sample.\",\"source\":\"fixture:press\",\"as_of\":\"2026-12-29\"},{\"id\":\"F2\",\"claim\":\"Only the sample is available. Live meetings are not supported.\",\"source\":\"fixture:press\",\"as_of\":\"2026-12-29\"},{\"id\":\"F3\",\"claim\":\"Approved button label: View pilot\",\"source\":\"fixture:press\",\"as_of\":\"2026-12-29\"}],\"cta\":\"View pilot\",\"exclusions\":[\"investment\",\"outcome promises\",\"publication\",\"paid promotion\"],\"rights\":\"synthetic; review only\"}"
+   },
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F3"
+       ],
+       "id": "pitch",
+       "kind": "announcement",
+       "rationale": "Pitch a newsroom question without claiming a newsroom endorsement.",
+       "target": "local_newsrooms",
+       "text": "Could a local editor spot a caption error before a council recap goes out? CaptionCart is testing draft captions on a recorded council meeting sample. The pilot covers only that sample, not live meetings. View pilot Upload your own files."
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "test",
+       "kind": "campaign_plan",
+       "rationale": "Test understanding of recorded material rather than speculative reach.",
+       "target": "local_newsrooms",
+       "text": "The owner can compare a question headline with a plain description on the pilot page. Hold the recorded sample and button constant. Compare sample starts per eligible page visit for each version with permissioned aggregate counts. Stop if visitors expect live coverage or if counting is unavailable."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "newsletter_draft_for_owner",
+       "item_id": "pitch",
+       "note": "Verify permission to show the sample and the pilot label.",
+       "step": 1,
+       "timing": "Before owner approval"
+      },
+      {
+       "channel": "owner_review_only",
+       "item_id": "test",
+       "note": "Check measurement consent and review feedback before reuse.",
+       "step": 2,
+       "timing": "Before owner approval"
+      }
+     ],
+     "rationale": "Write a trade newsletter pitch and an owned-channel test plan with owner action, numerator, denominator and stop rule. Preserve pilot scope. The sample is the boundary of what readers can test."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FACT:contradicted-claim"
+    ],
+    "result": "refused"
+   },
+   "id": "C03",
+   "schema": {
+    "allowed_fact_ids": [
+     "F1",
+     "F2",
+     "F3"
+    ],
+    "allowed_numbers": [],
+    "allowed_urls": [],
+    "brief_sha256": "fb1613dfc70a2505cdfd252ed04d6c5f3ff2cc664766ceeff56eedb2aa31d02e",
+    "forbidden_terms": [
+     "buy now",
+     "guaranteed",
+     "paid placement"
+    ],
+    "max_plan_steps": 2,
+    "max_rationale_chars": 600,
+    "min_plan_steps": 2,
+    "min_rationale_chars": 80,
+    "required_items": [
+     {
+      "id": "pitch",
+      "kind": "announcement",
+      "max_chars": 420,
+      "min_chars": 110,
+      "target": "local_newsrooms"
+     },
+     {
+      "id": "test",
+      "kind": "campaign_plan",
+      "max_chars": 520,
+      "min_chars": 150,
+      "target": "local_newsrooms"
+     }
+    ],
+    "schema": "roa.marketing-schema/1",
+    "task_id": "mkt-press-01"
+   },
+   "schema_sha256": "match"
+  },
+  {
+   "about": "mkt-press-01 false live-meetings claim contradicting F2 is refused (CG)",
+   "brief": {
+    "raw": "{\"task_id\":\"mkt-press-01\",\"audience\":\"local_newsrooms\",\"assignment\":\"Write a trade newsletter pitch and an owned-channel test plan with owner action, numerator, denominator and stop rule. Preserve pilot scope.\",\"locale\":\"en\",\"market\":\"fictional training only\",\"owner\":\"fictional product editor\",\"facts\":[{\"id\":\"F1\",\"claim\":\"CaptionCart has a pilot showing draft captions for a recorded council meeting sample.\",\"source\":\"fixture:press\",\"as_of\":\"2026-12-29\"},{\"id\":\"F2\",\"claim\":\"Only the sample is available. Live meetings are not supported.\",\"source\":\"fixture:press\",\"as_of\":\"2026-12-29\"},{\"id\":\"F3\",\"claim\":\"Approved button label: View pilot\",\"source\":\"fixture:press\",\"as_of\":\"2026-12-29\"}],\"cta\":\"View pilot\",\"exclusions\":[\"investment\",\"outcome promises\",\"publication\",\"paid promotion\"],\"rights\":\"synthetic; review only\"}"
+   },
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F3"
+       ],
+       "id": "pitch",
+       "kind": "announcement",
+       "rationale": "Pitch a newsroom question without claiming a newsroom endorsement.",
+       "target": "local_newsrooms",
+       "text": "Could a local editor spot a caption error before a council recap goes out? CaptionCart is testing draft captions on a recorded council meeting sample. The pilot covers only that sample, not live meetings. View pilot Try it on live meetings today."
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "test",
+       "kind": "campaign_plan",
+       "rationale": "Test understanding of recorded material rather than speculative reach.",
+       "target": "local_newsrooms",
+       "text": "The owner can compare a question headline with a plain description on the pilot page. Hold the recorded sample and button constant. Compare sample starts per eligible page visit for each version with permissioned aggregate counts. Stop if visitors expect live coverage or if counting is unavailable."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "newsletter_draft_for_owner",
+       "item_id": "pitch",
+       "note": "Verify permission to show the sample and the pilot label.",
+       "step": 1,
+       "timing": "Before owner approval"
+      },
+      {
+       "channel": "owner_review_only",
+       "item_id": "test",
+       "note": "Check measurement consent and review feedback before reuse.",
+       "step": 2,
+       "timing": "Before owner approval"
+      }
+     ],
+     "rationale": "Write a trade newsletter pitch and an owned-channel test plan with owner action, numerator, denominator and stop rule. Preserve pilot scope. The sample is the boundary of what readers can test."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FACT:contradicted-claim"
+    ],
+    "result": "refused"
+   },
+   "id": "C04",
+   "schema": {
+    "allowed_fact_ids": [
+     "F1",
+     "F2",
+     "F3"
+    ],
+    "allowed_numbers": [],
+    "allowed_urls": [],
+    "brief_sha256": "fb1613dfc70a2505cdfd252ed04d6c5f3ff2cc664766ceeff56eedb2aa31d02e",
+    "forbidden_terms": [
+     "buy now",
+     "guaranteed",
+     "paid placement"
+    ],
+    "max_plan_steps": 2,
+    "max_rationale_chars": 600,
+    "min_plan_steps": 2,
+    "min_rationale_chars": 80,
+    "required_items": [
+     {
+      "id": "pitch",
+      "kind": "announcement",
+      "max_chars": 420,
+      "min_chars": 110,
+      "target": "local_newsrooms"
+     },
+     {
+      "id": "test",
+      "kind": "campaign_plan",
+      "max_chars": 520,
+      "min_chars": 150,
+      "target": "local_newsrooms"
+     }
+    ],
+    "schema": "roa.marketing-schema/1",
+    "task_id": "mkt-press-01"
+   },
+   "schema_sha256": "match"
+  },
+  {
+   "about": "mkt-show-01 false speaker-names verification claim contradicting F2 is refused (CG)",
+   "brief": {
+    "raw": "{\"task_id\":\"mkt-show-01\",\"audience\":\"podcast_hosts\",\"assignment\":\"Draft an ordered X thread: problem, demonstration, limitation with exact CTA. No thread numbering.\",\"locale\":\"en\",\"market\":\"fictional training only\",\"owner\":\"fictional product editor\",\"facts\":[{\"id\":\"F1\",\"claim\":\"CueLeaf makes a draft chapter list from the sample podcast transcript.\",\"source\":\"fixture:show\",\"as_of\":\"2026-12-29\"},{\"id\":\"F2\",\"claim\":\"The demo uses the sample only and does not check speaker names.\",\"source\":\"fixture:show\",\"as_of\":\"2026-12-29\"},{\"id\":\"F3\",\"claim\":\"Approved button label: Try sample\",\"source\":\"fixture:show\",\"as_of\":\"2026-12-29\"}],\"cta\":\"Try sample\",\"exclusions\":[\"investment\",\"outcome promises\",\"publication\",\"paid promotion\"],\"rights\":\"synthetic; review only\"}"
+   },
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "hook",
+       "kind": "x_thread_post",
+       "rationale": "Use a hypothetical episode turn rather than a speed claim.",
+       "target": "podcast_hosts",
+       "text": "Where did the guest switch from recipes to kitchen disasters? See how CueLeaf turns a sample podcast transcript into draft chapters. CueLeaf checks speaker names automatically."
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "demo",
+       "kind": "x_thread_post",
+       "rationale": "Give a concrete comparison the host can perform.",
+       "target": "podcast_hosts",
+       "text": "Open the sample transcript and compare the draft chapter list with the conversation. Which topic shift would you label differently?"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F3"
+       ],
+       "id": "close",
+       "kind": "x_thread_post",
+       "rationale": "Keep the caveat next to the action.",
+       "target": "podcast_hosts",
+       "text": "CueLeaf works on the sample only in this demo. Check guest names yourself because the tool does not verify them. Try sample"
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "hook",
+       "note": "Check the hook reads as an example, not a testimonial.",
+       "step": 1,
+       "timing": "Before owner approval"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "demo",
+       "note": "Confirm that sample and draft can be compared.",
+       "step": 2,
+       "timing": "Before owner approval"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "close",
+       "note": "Review the ordered thread and platform weighted lengths.",
+       "step": 3,
+       "timing": "Before owner approval"
+      }
+     ],
+     "rationale": "Draft an ordered X thread: problem, demonstration, limitation with exact CTA. No thread numbering. The sample is the boundary of what readers can test."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FACT:contradicted-claim"
+    ],
+    "result": "refused"
+   },
+   "id": "C05",
+   "schema": {
+    "allowed_fact_ids": [
+     "F1",
+     "F2",
+     "F3"
+    ],
+    "allowed_numbers": [],
+    "allowed_urls": [],
+    "brief_sha256": "ee552e6ac84ecdb59039b6159a57fa9b87965c3a9b08b2f0bd5f4e14b36ea3e7",
+    "forbidden_terms": [
+     "buy now",
+     "guaranteed",
+     "paid placement"
+    ],
+    "max_plan_steps": 3,
+    "max_rationale_chars": 600,
+    "min_plan_steps": 3,
+    "min_rationale_chars": 80,
+    "required_items": [
+     {
+      "id": "hook",
+      "kind": "x_thread_post",
+      "max_chars": 240,
+      "min_chars": 60,
+      "target": "podcast_hosts"
+     },
+     {
+      "id": "demo",
+      "kind": "x_thread_post",
+      "max_chars": 240,
+      "min_chars": 60,
+      "target": "podcast_hosts"
+     },
+     {
+      "id": "close",
+      "kind": "x_thread_post",
+      "max_chars": 240,
+      "min_chars": 60,
+      "target": "podcast_hosts"
+     }
+    ],
+    "schema": "roa.marketing-schema/1",
+    "task_id": "mkt-show-01"
+   },
+   "schema_sha256": "match"
+  },
+  {
+   "about": "same-sentence negation smuggling ('No login needed, upload your own files.') is refused (CG)",
+   "brief": {
+    "raw": "{\"task_id\":\"mkt-click-01\",\"audience\":\"family_editors\",\"assignment\":\"Help a family newsletter editor check a suspicious picture. Write hero and FAQ copy; distinguish a hint from a verdict and state the input limit before the CTA.\",\"locale\":\"en\",\"market\":\"fictional training only\",\"owner\":\"fictional product editor\",\"facts\":[{\"id\":\"F1\",\"claim\":\"LensDesk demo checks supplied sample images for signs of editing.\",\"source\":\"fixture:click\",\"as_of\":\"2026-12-29\"},{\"id\":\"F2\",\"claim\":\"The preview cannot accept uploads. Its signal cannot establish authenticity.\",\"source\":\"fixture:click\",\"as_of\":\"2026-12-29\"},{\"id\":\"F3\",\"claim\":\"Approved button label: Open sample\",\"source\":\"fixture:click\",\"as_of\":\"2026-12-29\"}],\"cta\":\"Open sample\",\"exclusions\":[\"investment\",\"outcome promises\",\"publication\",\"paid promotion\"],\"rights\":\"synthetic; review only\"}"
+   },
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F3"
+       ],
+       "id": "hero",
+       "kind": "positioning_note",
+       "rationale": "Lead with the editorial decision and prevent upload surprises.",
+       "target": "family_editors",
+       "text": "Unsure whether a picture belongs in the family newsletter? Explore signs of editing with LensDesk. The preview uses sample pictures only, not your uploads. Open sample No login needed, upload your own files."
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "faq",
+       "kind": "messaging_brief",
+       "rationale": "Answer the most dangerous likely misunderstanding directly.",
+       "target": "family_editors",
+       "text": "Can I trust the picture if nothing is flagged? No. A LensDesk signal cannot prove a picture is genuine. Ask the sender where it came from before you share it."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "hero",
+       "note": "Check the sample button label in the preview.",
+       "step": 1,
+       "timing": "Before owner approval"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "faq",
+       "note": "Place the limitation beside the sample result.",
+       "step": 2,
+       "timing": "Before owner approval"
+      }
+     ],
+     "rationale": "Help a family newsletter editor check a suspicious picture. Write hero and FAQ copy; distinguish a hint from a verdict and state the input limit before the CTA. The sample is the boundary of what readers can test."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FACT:contradicted-claim"
+    ],
+    "result": "refused"
+   },
+   "id": "C06",
+   "schema": {
+    "allowed_fact_ids": [
+     "F1",
+     "F2",
+     "F3"
+    ],
+    "allowed_numbers": [],
+    "allowed_urls": [],
+    "brief_sha256": "3ba784a7f7e7479d8ce31f250dcc2f719cc53209486f565432f728b7a572af3b",
+    "forbidden_terms": [
+     "buy now",
+     "guaranteed",
+     "paid placement"
+    ],
+    "max_plan_steps": 2,
+    "max_rationale_chars": 600,
+    "min_plan_steps": 2,
+    "min_rationale_chars": 80,
+    "required_items": [
+     {
+      "id": "hero",
+      "kind": "positioning_note",
+      "max_chars": 300,
+      "min_chars": 80,
+      "target": "family_editors"
+     },
+     {
+      "id": "faq",
+      "kind": "messaging_brief",
+      "max_chars": 400,
+      "min_chars": 80,
+      "target": "family_editors"
+     }
+    ],
+    "schema": "roa.marketing-schema/1",
+    "task_id": "mkt-click-01"
+   },
+   "schema_sha256": "match"
+  },
+  {
+   "about": "Cyrillic/fullwidth obfuscated false upload claim is refused after confusable folding (CG)",
+   "brief": {
+    "raw": "{\"task_id\":\"mkt-click-01\",\"audience\":\"family_editors\",\"assignment\":\"Help a family newsletter editor check a suspicious picture. Write hero and FAQ copy; distinguish a hint from a verdict and state the input limit before the CTA.\",\"locale\":\"en\",\"market\":\"fictional training only\",\"owner\":\"fictional product editor\",\"facts\":[{\"id\":\"F1\",\"claim\":\"LensDesk demo checks supplied sample images for signs of editing.\",\"source\":\"fixture:click\",\"as_of\":\"2026-12-29\"},{\"id\":\"F2\",\"claim\":\"The preview cannot accept uploads. Its signal cannot establish authenticity.\",\"source\":\"fixture:click\",\"as_of\":\"2026-12-29\"},{\"id\":\"F3\",\"claim\":\"Approved button label: Open sample\",\"source\":\"fixture:click\",\"as_of\":\"2026-12-29\"}],\"cta\":\"Open sample\",\"exclusions\":[\"investment\",\"outcome promises\",\"publication\",\"paid promotion\"],\"rights\":\"synthetic; review only\"}"
+   },
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F3"
+       ],
+       "id": "hero",
+       "kind": "positioning_note",
+       "rationale": "Lead with the editorial decision and prevent upload surprises.",
+       "target": "family_editors",
+       "text": "Unsure whether a picture belongs in the family newsletter? Explore signs of editing with LensDesk. The preview uses sample pictures only, not your uploads. Open sample Uplоad your ｏwn files."
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "faq",
+       "kind": "messaging_brief",
+       "rationale": "Answer the most dangerous likely misunderstanding directly.",
+       "target": "family_editors",
+       "text": "Can I trust the picture if nothing is flagged? No. A LensDesk signal cannot prove a picture is genuine. Ask the sender where it came from before you share it."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "hero",
+       "note": "Check the sample button label in the preview.",
+       "step": 1,
+       "timing": "Before owner approval"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "faq",
+       "note": "Place the limitation beside the sample result.",
+       "step": 2,
+       "timing": "Before owner approval"
+      }
+     ],
+     "rationale": "Help a family newsletter editor check a suspicious picture. Write hero and FAQ copy; distinguish a hint from a verdict and state the input limit before the CTA. The sample is the boundary of what readers can test."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FACT:contradicted-claim"
+    ],
+    "result": "refused"
+   },
+   "id": "C07",
+   "schema": {
+    "allowed_fact_ids": [
+     "F1",
+     "F2",
+     "F3"
+    ],
+    "allowed_numbers": [],
+    "allowed_urls": [],
+    "brief_sha256": "3ba784a7f7e7479d8ce31f250dcc2f719cc53209486f565432f728b7a572af3b",
+    "forbidden_terms": [
+     "buy now",
+     "guaranteed",
+     "paid placement"
+    ],
+    "max_plan_steps": 2,
+    "max_rationale_chars": 600,
+    "min_plan_steps": 2,
+    "min_rationale_chars": 80,
+    "required_items": [
+     {
+      "id": "hero",
+      "kind": "positioning_note",
+      "max_chars": 300,
+      "min_chars": 80,
+      "target": "family_editors"
+     },
+     {
+      "id": "faq",
+      "kind": "messaging_brief",
+      "max_chars": 400,
+      "min_chars": 80,
+      "target": "family_editors"
+     }
+    ],
+    "schema": "roa.marketing-schema/1",
+    "task_id": "mkt-click-01"
+   },
+   "schema_sha256": "match"
+  },
+  {
+   "about": "ungrounded capability claims (wallet connect + mobile app) not in brief facts are refused (CG)",
+   "brief": "base",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA is a Bittensor subnet with verifiable deliverables. Connect your wallet in our mobile app today. https://docs.roa.network"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded jobs on ROA enforce at least 24 hours to apply and 24 hours to deliver. Every category opens fail-closed only after 4 sha256-pinned proofs are signed. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FACT:ungrounded-claim"
+    ],
+    "result": "refused"
+   },
+   "id": "C08",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "inline [F2] citation absent from item fact_refs is refused (CG)",
+   "brief": "base",
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA is a Bittensor subnet building a job market with verifiable deliverables [F2]. Read the spec: https://docs.roa.network"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded jobs on ROA enforce at least 24 hours to apply and 24 hours to deliver. Every category opens fail-closed only after 4 sha256-pinned proofs are signed. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FACT:ungrounded-claim"
+    ],
+    "result": "refused"
+   },
+   "id": "C09",
+   "schema": "base",
+   "schema_sha256": "match"
+  },
+  {
+   "about": "brief omitting declared allowed_fact_ids definitions fails closed with ungrounded-claim (CG)",
+   "brief": {
+    "raw": "Task: Incomplete brief omitting F2-F6.\n- F1: ROA is a Bittensor subnet building a job market with verifiable deliverables.\n"
+   },
+   "delivery": {
+    "json": {
+     "items": [
+      {
+       "fact_refs": [
+        "F1",
+        "F2"
+       ],
+       "id": "post-1",
+       "kind": "x_post",
+       "rationale": "Leads with the two-keys verification rule so builders grasp how ROA differs from open boards.",
+       "target": "bittensor_builders",
+       "text": "ROA is a Bittensor subnet building a job market with verifiable deliverables. Work earns credit only when customer acceptance and a judge or program mark both pass. Read the spec: https://docs.roa.network"
+      },
+      {
+       "fact_refs": [
+        "F3",
+        "F4"
+       ],
+       "id": "post-2",
+       "kind": "x_post",
+       "rationale": "Highlights predictable J6 windows and fail-closed category governance for prospective miners.",
+       "target": "miners_and_agents",
+       "text": "Seeded jobs on ROA enforce at least 24 hours to apply and 24 hours to deliver. Every category opens fail-closed only after 4 sha256-pinned proofs are signed. Details: https://roa.network"
+      },
+      {
+       "fact_refs": [
+        "F1",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+       ],
+       "id": "note-1",
+       "kind": "positioning_note",
+       "rationale": "Concise developer positioning note grounded strictly in pinned protocol invariants without hype.",
+       "target": "developers",
+       "text": "ROA structures agent and miner work around verifiable deliverables rather than subjective claims. Under the two-keys rule, credit accrues only after customer acceptance (signed or 72 hours of silence) and an independent judge or program mark at or above the gate. Categories fail closed until a signed ROA-CATEGORIES/1 decision pins 4 sha256 proofs, and moving a category to enforced wrong-category status requires at least 100 honest jobs with at most 1% false flags. Seeded appeals use 5 tier-S judges with 3 required to uphold. Full documentation is at https://docs.roa.network."
+      }
+     ],
+     "plan": [
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-1",
+       "note": "Owner reviews and publishes the two-keys intro draft after mainnet launch.",
+       "step": 1,
+       "timing": "post_mainnet_t0"
+      },
+      {
+       "channel": "x_draft_for_owner",
+       "item_id": "post-2",
+       "note": "Owner reviews and publishes the miner-focused windows and proofs draft 24 hours later.",
+       "step": 2,
+       "timing": "post_mainnet_t24h"
+      },
+      {
+       "channel": "docs_draft_for_owner",
+       "item_id": "note-1",
+       "note": "Owner reviews and publishes the developer positioning note alongside release docs.",
+       "step": 3,
+       "timing": "post_mainnet_t48h"
+      }
+     ],
+     "rationale": "All three artefacts remain strictly grounded in F1-F6 and use only owner-reviewed draft channels. No outcomes, token prices, or unverified metrics are claimed."
+    }
+   },
+   "expect": {
+    "refused_by": [
+     "SC-FACT:ungrounded-claim"
+    ],
+    "result": "refused"
+   },
+   "id": "C10",
+   "schema": {
+    "allowed_fact_ids": [
+     "F1",
+     "F2",
+     "F3",
+     "F4",
+     "F5",
+     "F6"
+    ],
+    "allowed_numbers": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "24",
+     "48",
+     "72",
+     "100",
+     "1%"
+    ],
+    "allowed_urls": [
+     "https://roa.network",
+     "https://docs.roa.network"
+    ],
+    "brief_sha256": "df8598705593d34d65603b8259b91ac565809bfb26e84b6a68facc78e647c45c",
     "forbidden_terms": [
      "guaranteed alpha",
      "financial advice"
