@@ -176,6 +176,8 @@ add("P10", "a long whole number as a JSON number (16 digits, card check passes) 
     schema={"schema": "roa.data-schema/1", "fields": [dict(f, max=10 ** 17) if f["name"] == "price_cents" else f for f in BASE["fields"]], "key": ["sku"]})
 add("P11", "an id with a letter prefix joined by a hyphen is not read as a card", measured(1, 10000, 101),
     [good(100), {"lines": [rec("id-4111111111111111", "plain")]}])
+add("P12", "an IBAN in ordinary print format (spaced groups): refused by the shared engine", refused("SC-PII:iban"),
+    [good(100), {"lines": [rec("p-12", "pay to GB82 WEST 1234 5698 7654 32")]}])
 
 doc = {"schema": "roa.data1-vectors/1", "program": "roa.data1-measure/1", "category": "data/1",
        "base_schema": BASE, "vectors": V}
