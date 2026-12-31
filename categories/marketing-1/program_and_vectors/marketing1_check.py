@@ -47,6 +47,16 @@ import sys
 import unicodedata
 from typing import Any
 
+try:  # the package layout (live tree, tests)
+    from roa.economy.pii_iban import iban_refusable, iban_refusable_verdict, iban_verdict
+except ImportError:  # published bundle: the engine sits BESIDE this file (proofs/program_and_vectors)
+    import os as _os
+
+    _sys_path = _os.path.dirname(_os.path.abspath(__file__))
+    if _sys_path not in sys.path:
+        sys.path.insert(0, _sys_path)
+    from pii_iban import iban_refusable, iban_refusable_verdict, iban_verdict  # type: ignore[no-redef]
+
 PROGRAM_ID = "roa.marketing1-check/1"
 REPORT_SCHEMA = "roa.marketing1-check-report/1"
 MARKETING_SCHEMA_ID = "roa.marketing-schema/1"
@@ -312,7 +322,18 @@ _PII_PHONE = re.compile(r"(?<![\w.+-])\+[0-9][0-9 ()-]{6,17}[0-9](?![\w-])")
 _PII_CARD = re.compile(r"(?<![\w-])[0-9](?:[ -]?[0-9]){12,18}(?![\w-])")
 _PII_SSN = re.compile(r"(?<![\w-])[0-9]{3}-[0-9]{2}-[0-9]{4}(?![\w-])")
 _PII_DOB = re.compile(r"(?i)(?<![a-z])(?:date[ _-]?of[ _-]?birth|birth[ _-]?date|dob)(?![a-z])")
-_PII_IBAN = re.compile(r"(?<![A-Za-z0-9])[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}(?![A-Za-z0-9])")
+#: SC-PII IBAN: the shared engine (roa.economy.pii_iban), not a contiguous regex. The regex
+#: caught NOTHING in ordinary print format ('GB82 WEST 1234 5698 7654 32'): AN IBAN IS A
+#: SEPARATOR-STRIPPED CHARACTER STREAM AND A REGISTRY-LENGTH CANDIDATE (the day-1 hole).
+#: OWNER SPLIT 98901: the deterministic refusal stays ONLY where the country's BBAN structure
+#: REQUIRES DIGITS (no collision with prose is then possible). For an ALPHANUMERIC structure
+#: (GT 4!c20!c and kin) a hit is ADVISORY ONLY: it does NOT refuse and it does not add the
+#: 'iban' shape. marketing/1 has NO flags field and its report field set is part of
+#: roa.marketing1-check-report/1, so the advisory is carried in the ONE place that is already
+#: prose: the report's `refused_by` list is untouched (it stays the refusal codes), and the
+#: advisory is exposed by pii_advisory_iban() -> 'iban:<CC>:<bucket>:<check>' for the caller
+#: (the judge prompt / clerk) to show. Nothing in the report's field set or any hash-pinned
+#: report is changed by an alphanumeric-structure IBAN hit.
 _CARD_PREFIX = re.compile(r"^(?:4|5[1-5]|2[2-7]|3[47]|6011|65)")
 PII_SHAPES = ("email", "phone", "payment-card", "id-number-shape", "birth-date-label", "iban")
 
@@ -327,14 +348,6 @@ def _luhn(digits: str) -> bool:
                 number -= 9
         total += number
     return total % 10 == 0
-
-
-def _iban_ok(text: str) -> bool:
-    if not 15 <= len(text) <= 34:
-        return False
-    moved = text[4:] + text[:4]
-    number = "".join(str(int(ch, 36)) for ch in moved)
-    return int(number) % 97 == 1
 
 
 def _pii_shapes_once(text: str) -> set[str]:
@@ -352,11 +365,32 @@ def _pii_shapes_once(text: str) -> set[str]:
         found.add("id-number-shape")
     if _PII_DOB.search(text):
         found.add("birth-date-label")
-    for match in _PII_IBAN.finditer(text):
-        if _iban_ok(match.group(0)):
-            found.add("iban")
-            break
+    # FIX ROUND (review SHARED-PII 2026-12-31, high): scan for ANY REFUSABLE hit, not the first
+    # hit.  iban_verdict() reports the FIRST definite/suspect candidate, and that first hit may
+    # be an ALPHANUMERIC-structure definite (GT and kin) which owner split 98901 makes advisory
+    # only - discarding it here hid a LATER digit-required definite in the same text
+    # ('... GB82WEST12345698765432').  iban_refusable_verdict() walks every candidate and
+    # returns the first one that may REFUSE, so order cannot mask a refusal.  film/1 keeps the
+    # first-hit verdict (iban_tier) unchanged.
+    if iban_refusable_verdict(text)[0]:
+        # DEFINITE + the country's structure REQUIRES DIGITS -> deterministic refusal, as before
+        found.add("iban")
     return found
+
+
+def pii_advisory_iban(text: str) -> str:
+    """The advisory IBAN reason for a hit that may NOT refuse (owner split 98901), or ''.
+
+    A DEFINITE hit in an ALPHANUMERIC BBAN structure (GT 4!c20!c and kin) is advisory only: an
+    alphanumeric account field of the registry length is indistinguishable from a phrase of
+    that length, so marketing/1 states the reason and does not refuse.  A SUSPECT hit is
+    advisory for the same reason.  A digit-required DEFINITE hit is a REFUSAL (pii_shapes),
+    not an advisory.  The reason string is 'iban:<CC>:<bucket>:<check>' and never echoes the
+    matched digits."""
+    verdict = iban_verdict(text)
+    if not verdict[0] or iban_refusable(verdict):
+        return ""
+    return verdict[1]
 
 
 def pii_shapes(text: str) -> set[str]:
