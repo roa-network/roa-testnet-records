@@ -1726,6 +1726,34 @@
    "schema": "base",
    "schema_sha256": "match",
    "spec_text": ""
+  },
+  {
+   "about": "an IBAN in ordinary print format (spaced groups): refused by the shared engine",
+   "declared_units": 1,
+   "delivery": {
+    "parts": [
+     {
+      "count": 100,
+      "start": 0,
+      "template": "{\"sku\":\"sku-@I@\",\"name\":\"Widget number @I@\",\"category\":\"tools\",\"price_cents\":@I@,\"in_stock\":true}"
+     },
+     {
+      "lines": [
+       "{\"sku\":\"p-12\",\"name\":\"pay to GB82 WEST 1234 5698 7654 32\",\"category\":\"tools\",\"price_cents\":1,\"in_stock\":true}"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "refused_by": [
+     "SC-PII:iban"
+    ],
+    "result": "refused"
+   },
+   "id": "P12",
+   "schema": "base",
+   "schema_sha256": "match",
+   "spec_text": ""
   }
  ]
 }
